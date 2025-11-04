@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BA Interview Prep Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #b0c4de;
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            color: #0a1628;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .nav-container {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-bottom: 2px solid #00FFD9;
+        }
+        
+        .nav-title {
+            font-size: 0.9em;
+            color: #00FFD9;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-btn {
+            padding: 10px 16px;
+            background: white;
+            border: 2px solid #00FFD9;
+            color: #00FFD9;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.85em;
+        }
+        
+        .nav-btn:hover {
+            background: #00FFD9;
+            color: #0a1628;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn.active {
+            background: #00FFD9;
+            color: #0a1628;
+        }
+        
+        main {
+            padding: 40px 30px;
+        }
+        
+        .interview-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .interview-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            color: #0a1628;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            font-size: 1.05em;
+            opacity: 0.95;
+        }
+        
+        .question-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .question-card:hover {
+            border-color: #00FFD9;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .question-text {
+            color: #00FFD9;
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .difficulty {
+            display: inline-block;
+            background: #00FFD9;
+            color: #0a1628;
+            padding: 4px 12px;
+            border-radius: 3px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .difficulty.easy {
+            background: #4caf50;
+        }
+        
+        .difficulty.medium {
+            background: #ff9800;
+        }
+        
+        .difficulty.hard {
+            background: #d32f2f;
+        }
+        
+        .why-they-ask {
+            background: #0a1628;
+            border-left: 4px solid #00FFD9;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+        
+        .why-they-ask strong {
+            color: #1565c0;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .sample-answer {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .sample-answer strong {
+            color: #2e7d32;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .sample-answer p {
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+        
+        .sample-answer em {
+            color: #2e7d32;
+            font-style: italic;
+        }
+        
+        .key-points {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+        
+        .key-points strong {
+            color: #e65100;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .key-points ul {
+            margin-left: 20px;
+        }
+        
+        .key-points li {
+            margin-bottom: 6px;
+            color: #555;
+            font-size: 0.95em;
+        }
+        
+        .avoid-box {
+            background: #ffebee;
+            border-left: 4px solid #d32f2f;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+        
+        .avoid-box strong {
+            color: #d32f2f;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .avoid-box p {
+            color: #555;
+            font-size: 0.95em;
+        }
+        
+        .interview-tip {
+            background: #e3f2fd;
+            border-left: 5px solid #00FFD9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        
+        .interview-tip strong {
+            color: #1565c0;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .interview-tip p {
+            color: #555;
+            margin-bottom: 8px;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #e0e0e0;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            nav {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            main {
+                padding: 20px 15px;
+            }
+            
+            .question-card {
+                padding: 15px;
+            }
+        }
+    
+        /* OMOJO COLOR HIERARCHY FIX */
+        /* Reduce lime intensity on learning modules */
+        
+        /* Headers: Bright cyan only */
+        header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%) !important;
+            color: #00FFD9 !important;
+        }
+        
+        header h1 {
+            color: #00FFD9 !important;
+        }
+        
+        header p {
+            color: #b0c4de !important;
+        }
+        
+        /* Category headers: Cyan + softer accent */
+        .category-header {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%) !important;
+            border: 2px solid #00FFD9 !important;
+        }
+        
+        .category-header h2 {
+            color: #00FFD9 !important;
+        }
+        
+        /* Body background: Dark navy */
+        body {
+            background: #0a1628 !important;
+            color: #b0c4de !important;
+        }
+        
+        .container {
+            background: #0a1628 !important;
+            color: #b0c4de !important;
+        }
+        
+        main {
+            background: #0a1628 !important;
+        }
+        
+        /* Cards: Dark with cyan border */
+        .skill-card, .component, .resource-card, .interview-card, .mistake-card {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%) !important;
+            border-left: 3px solid #00FFD9 !important;
+            color: #b0c4de !important;
+        }
+        
+        .skill-card h3, .component h3, .resource-card h3 {
+            color: #00FFD9 !important;
+        }
+        
+        /* Nav: Keep cyan border, dark background */
+        .nav-container {
+            background: #0a1628 !important;
+            border-bottom: 2px solid #00FFD9 !important;
+        }
+        
+        .nav-btn {
+            background: transparent !important;
+            border: 2px solid #00FFD9 !important;
+            color: #00FFD9 !important;
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            background: #00FFD9 !important;
+            color: #0a1628 !important;
+        }
+        
+        /* Buttons: Lime ONLY for CTAs */
+        button, .btn {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%) !important;
+            color: #0a1628 !important;
+        }
+        
+        /* Text: Light for readability */
+        p, li, span {
+            color: #b0c4de !important;
+        }
+        
+        h1, h2, h3, h4 {
+            color: #00FFD9 !important;
+        }
+
+</style>
+</head>
+<body>
+    <nav style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(10, 22, 40, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid #00FFD9;"><a href="index.html" style="font-size: 1.8em; font-weight: 700; color: #00FFD9; text-decoration: none; letter-spacing: 1px;">TheBAPortal</a><ul style="display: flex; gap: 30px; list-style: none;"><li><a href="index.html#features" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Learning</a></li><li><a href="index.htmlBA_Templates_Artifacts.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Templates</a></li><li><a href="BA_Career_Progression.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Career</a></li><li><a href="community-dashboard.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Community</a></li><li><a href="contact.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Contact</a></li></ul></nav>
+    <div class="container">
+        <header>
+            <h1>🎯 BA Interview Prep Guide</h1>
+            <p>Tough Questions. Real Answers. Get the Job.</p>
+        </header>
+        
+        <div class="nav-container">
+            <div class="nav-title">Select Question Type</div>
+            <nav>
+                <button class="nav-btn active" onclick="showSection('behavioral')">Behavioral</button>
+                <button class="nav-btn" onclick="showSection('technical')">Technical</button>
+                <button class="nav-btn" onclick="showSection('scenario')">Scenario</button>
+                <button class="nav-btn" onclick="showSection('tips')">Interview Tips</button>
+            </nav>
+        </div>
+        
+        <main>
+            <!-- BEHAVIORAL QUESTIONS -->
+            <div id="behavioral" class="interview-section active">
+                <div class="section-header">
+                    <h2>💬 Behavioral Questions</h2>
+                    <p>Tell me about a time when... How did you handle...? These questions show how you think and act.</p>
+                </div>
+                
+                <!-- Q1 -->
+                <div class="question-card">
+                    <div class="difficulty hard">Hard Question</div>
+                    <div class="question-text">Tell me about a time when requirements changed mid project. How did you handle it?</div>
+                    
+                    <div class="why-they-ask">
+                        <strong>Why They Ask:</strong>
+                        They want to know if you panic or adapt. If you protect the team or just accept chaos. 
+                        If you communicate clearly or let people figure things out on their own.
+                    </div>
+                    
+                    <div class="sample-answer">
+                        <strong>Sample Answer:</strong>
+                        <p>
+                            We were three weeks into a five week sprint on a customer portal. Friday, Finance came to us with a major change: 
+                            billing requirements needed to be different due to a new partnership. My first instinct was to protect the team's commitment.
+                        </p>
+                        <p>
+                            I did three things. First, I got detailed clarity on what exactly changed and why. Second, I analyzed the impact: 
+                            this would add about two weeks of work. Third, I facilitated a conversation with Product and Finance about options. 
+                            Could we defer some of it? Could we simplify? What's truly critical?
+                        </p>
+                        <p>
+                            We ended up deferring non critical requirements to the next phase and extending the timeline by one week instead of two. 
+                            The team understood the reasoning, felt heard, and delivered quality work. Finance got what they needed, just on a different timeline.
+                        </p>
+                        <p>
+                            <em>The lesson: Changes happen. Your job isn't to prevent them. It's to understand them, assess impact, 
+                            communicate clearly, and find the best path forward with the team.</em>
+                        </p>
+                    </div>
+                    
+                    <div class="key-points">
+                        <strong>Key Points to Hit:</strong>
+                        <ul>
+                            <li>You didn't panic or resist change automatically</li>
+                            <li>You took time to understand the requirement fully</li>
+                            <li>You thought about impact on the team</li>
+                            <li>You communicated with stakeholders</li>
+                            <li>You found a solution that worked for everyone</li>
+                            <li>You emphasized team and quality</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="avoid-box">
+                        <strong>Don't Say:</strong>
+                        <p>
+                            "Requirements always change so I just accept whatever they ask for." 
+                            This makes you sound like a doormat. Or "I told them no because we were committed" 
+                            which makes you sound rigid.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Q2 -->
+                <div class="question-card">
+                    <div class="difficulty hard">Hard Question</div>
+                    <div class="question-text">Tell me about a time when you had to say no to a stakeholder. How did that go?</div>
+                    
+                    <div class="why-they-ask">
+                        <strong>Why They Ask:</strong>
+                        Can you push back diplomatically? Do you have conviction in your analysis? 
+                        Can you say no without damaging relationships?
+                    </div>
+                    
+                    <div class="sample-answer">
+                        <strong>Sample Answer:</strong>
+                        <p>
+                            A VP wanted to add a brand new feature mid sprint that would have taken three weeks to build. 
+                            I didn't just say no. I asked why they felt it was urgent. Turned out they had heard customer feedback 
+                            and wanted to respond quickly. I understood the motivation.
+                        </p>
+                        <p>
+                            But I looked at our sprint capacity and current customer feedback data. Only 2% of customers mentioned this need. 
+                            Four features currently in flight had 30% customer request rate. So I proposed: let's finish what's in flight first, 
+                            track this request, and prioritize it next sprint if demand increases.
+                        </p>
+                        <p>
+                            I was saying no to the timing, not to the feature. And I backed it up with data. The VP appreciated the clear thinking. 
+                            The feature did go into the next sprint. But it wasn't rushed in.
+                        </p>
+                    </div>
+                    
+                    <div class="key-points">
+                        <strong>Key Points to Hit:</strong>
+                        <ul>
+                            <li>You understood their reasoning before saying no</li>
+                            <li>You had data or logic to back up your position</li>
+                            <li>You were respectful, not dismissive</li>
+                            <li>You offered an alternative path forward</li>
+                            <li>You preserved the relationship</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Q3 -->
+                <div class="question-card">
+                    <div class="difficulty medium">Medium Question</div>
+                    <div class="question-text">Tell me about a time when you resolved a conflict between two stakeholders.</div>
+                    
+                    <div class="why-they-ask">
+                        <strong>Why They Ask:</strong>
+                        Can you stay neutral? Can you get both sides heard? Can you find solutions where everyone wins a little?
+                    </div>
+                    
+                    <div class="sample-answer">
+                        <strong>Sample Answer:</strong>
+                        <p>
+                            Sales wanted to prioritize an "easy" feature to demo to potential customers. 
+                            Engineering wanted to fix technical debt that was slowing down development. Both made sense.
+                        </p>
+                        <p>
+                            I brought them together in a room. I had each explain their priority and why. 
+                            Then I asked: what's the intersection? We found a feature that would help sales 
+                            demo value AND solve part of the technical debt. We built that first. Everyone got something.
+                        </p>
+                    </div>
+                    
+                    <div class="key-points">
+                        <strong>Key Points to Hit:</strong>
+                        <ul>
+                            <li>You didn't pick sides immediately</li>
+                            <li>You got both people to explain their position</li>
+                            <li>You looked for win win solutions, not compromises</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Q4 -->
+                <div class="question-card">
+                    <div class="difficulty medium">Medium Question</div>
+                    <div class="question-text">Tell me about a time when you failed or made a mistake on a project. What did you learn?</div>
+                    
+                    <div class="why-they-ask">
+                        <strong>Why They Ask:</strong>
+                        Do you take responsibility? Can you learn? Or do you blame others? 
+                        This is the maturity question.
+                    </div>
+                    
+                    <div class="sample-answer">
+                        <strong>Sample Answer:</strong>
+                        <p>
+                            I wrote requirements that were too vague. I thought they were clear because I understood the context. 
+                            But the dev team interpreted them differently. We built the wrong thing.
+                        </p>
+                        <p>
+                            I could have blamed the developers for not asking questions. Instead I realized I hadn't made my assumptions explicit. 
+                            I had failed to make it easy to understand.
+                        </p>
+                        <p>
+                            Now I use a checklist: Can someone who doesn't know the context understand this? Are edge cases covered? 
+                            Do I have testable success criteria? It's saved rework multiple times since.
+                        </p>
+                        <p>
+                            <em>The lesson: My job is to be clear enough that there's only one way to interpret what I'm asking. 
+                            If it's ambiguous, that's on me.</em>
+                        </p>
+                    </div>
+                    
+                    <div class="key-points">
+                        <strong>Key Points to Hit:</strong>
+                        <ul>
+                            <li>You took responsibility (didn't blame others)</li>
+                            <li>You understood what went wrong</li>
+                            <li>You learned something from it</li>
+                            <li>You changed your behavior as a result</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TECHNICAL QUESTIONS -->
+            <div id="technical" class="interview-section">
+                <div class="section-header">
+                    <h2>🛠️ Technical BA Questions</h2>
+                    <p>These test your knowledge of BA practices, tools, and methodologies.</p>
+                </div>
+                
+                <!-- Q1 -->
+                <div class="question-card">
+                    <div class="difficulty medium">Medium Question</div>
+                    <div class="question-text">What is the difference between a requirement and an acceptance criterion?</div>
+                    
+                    <div class="why-they-ask">
+                        <strong>Why They Ask:</strong>
+                        Do you understand the fundamentals? Can you distinguish between different types of specifications?
+                    </div>
+                    
+                    <div class="sample-answer">
+                        <strong>Sample Answer:</strong>
+                        <p>
+                            A requirement is the "what" the system should do. "Users should be able to reset their password."
+                        </p>
+                        <p>
+                            Acceptance criteria are the specific conditions that define "done" for that requirement. 
+                            For password reset:
+                        </p>
+                        <ul style="margin-left: 20px; margin-top: 10px; margin-bottom: 10px;">
+                            <li>User enters email and clicks forgot password</li>
+                            <li>System sends reset link to that email within 2 seconds</li>
+                            <li>Link is valid for 24 hours</li>
+                            <li>User can set new password meeting minimum complexity</li>
+                            <li>System confirms reset success with email</li>
+                        </ul>
+                        <p>
+                            Requirements tell you what to build. Acceptance criteria tell you when it's built correctly.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Q2 -->
+                <div class="question-card">
+                    <div class="difficulty medium">Medium Question</div>
+                    <div class="question-text">How is Agile different from Waterfall, and when would you use each?</div>
+                    
+                    <div class="why-they-ask">
+                        <strong>Why They Ask:</strong>
+                        Do you understand different project methodologies? Can you choose the right one for different situations?
+                    </div>
+                    
+                    <div class="sample-answer">
+                        <strong>Sample Answer:</strong>
+                        <p>
+                            Waterfall: Plan everything upfront, execute to the plan, deliver at the end. 
+                            Good for regulated industries, fixed price contracts, hardware dependencies, or when requirements are very stable.
+                        </p>
+                        <p>
+                            Agile: Plan iteratively, deliver working software every sprint, adapt based on feedback. 
+                            Good for startups, customer centric products, when requirements evolve, or when you need speed.
+                        </p>
+                        <p>
+                            I worked on a healthcare compliance system using Waterfall because regulations were fixed and couldn't change. 
+                            I worked on a customer portal using Agile because we needed to gather feedback and adjust based on actual usage patterns.
+                        </p>
+                    </div>
+                    
+                    <div class="key-points">
+                        <strong>Key Points to Hit:</strong>
+                        <ul>
+                            <li>You can explain the core differences clearly</li>
+                            <li>You understand the trade offs</li>
+                            <li>You have examples of when you used each</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Q3 -->
+                <div class="question-card">
+                    <div class="difficulty easy">Easy Question</div>
+                    <div class="question-text">What is a use case and why is it useful?</div>
+                    
+                    <div class="why-they-ask">
+                        <strong>Why They Ask:</strong>
+                        Do you know your tools? Can you explain why you use them?
+                    </div>
+                    
+                    <div class="sample-answer">
+                        <strong>Sample Answer:</strong>
+                        <p>
+                            A use case is a detailed story of how an actor (user or system) interacts with the system to accomplish a goal. 
+                            It includes main flow, alternative flows, and error scenarios.
+                        </p>
+                        <p>
+                            They're useful because they show how a system actually gets used in practice. 
+                            They help you think through edge cases and error scenarios that simple requirements miss. 
+                            They also make great test cases.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SCENARIO QUESTIONS -->
+            <div id="scenario" class="interview-section">
+                <div class="section-header">
+                    <h2>🎬 Scenario Questions</h2>
+                    <p>These test your problem solving and decision making in real situations.</p>
+                </div>
+                
+                <!-- S1 -->
+                <div class="question-card">
+                    <div class="difficulty hard">Hard Question</div>
+                    <div class="question-text">You're asked to build a "better" customer dashboard. Nobody can define what "better" means. How do you start?</div>
+                    
+                    <div class="why-they-ask">
+                        <strong>Why They Ask:</strong>
+                        How do you handle ambiguity? Do you start building or start asking? Can you break down an unclear problem?
+                    </div>
+                    
+                    <div class="sample-answer">
+                        <strong>Sample Answer:</strong>
+                        <p>
+                            I wouldn't start building. I'd start asking:
+                        </p>
+                        <ul style="margin-left: 20px; margin-top: 10px; margin-bottom: 10px;">
+                            <li>Who is struggling with the current dashboard?</li>
+                            <li>What specifically is hard? Finding data? Understanding it? Acting on it?</li>
+                            <li>What would success look like? (quantify if possible)</li>
+                            <li>How often do they use it?</li>
+                            <li>What other tools do they use alongside this?</li>
+                        </ul>
+                        <p>
+                            Then I'd look at data: Which dashboard features are used most? Which are never used? 
+                            Is there a pattern in support tickets about the dashboard?
+                        </p>
+                        <p>
+                            From that, I'd narrow "better" to specific improvements based on actual usage and pain points. 
+                            "Better" becomes measurable.
+                        </p>
+                    </div>
+                    
+                    <div class="key-points">
+                        <strong>Key Points to Hit:</strong>
+                        <ul>
+                            <li>You didn't start building immediately</li>
+                            <li>You asked to clarify what "better" means</li>
+                            <li>You gathered data, not just opinions</li>
+                            <li>You made the problem specific and measurable</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- S2 -->
+                <div class="question-card">
+                    <div class="difficulty medium">Medium Question</div>
+                    <div class="question-text">You discover mid sprint that the team has built something different from what you specified. The code works well but isn't what was requested. What do you do?</div>
+                    
+                    <div class="why-they-ask">
+                        <strong>Why They Ask:</strong>
+                        Do you blame or collaborate? Do you understand root causes? 
+                        Can you make decisions with incomplete information?
+                    </div>
+                    
+                    <div class="sample-answer">
+                        <strong>Sample Answer:</strong>
+                        <p>
+                            First, I'd understand why. I'd ask the dev team: What made you interpret it this way? 
+                            What gap in my specification led you there?
+                        </p>
+                        <p>
+                            Then I'd think: Is what they built actually better than what I specified? 
+                            Does it solve the customer problem?
+                        </p>
+                        <p>
+                            If the answer is yes, I'd ask: Should we ship this and mark the original requirement as solved differently? 
+                            Or do we need the original version?
+                        </p>
+                        <p>
+                            If the answer is no, I'd ask: How much rework? Can we finish this sprint with both?
+                        </p>
+                        <p>
+                            I'd definitely not blame them. The spec was unclear. That's on me. I'd fix the spec 
+                            to prevent this next time.
+                        </p>
+                    </div>
+                    
+                    <div class="key-points">
+                        <strong>Key Points to Hit:</strong>
+                        <ul>
+                            <li>You took responsibility for unclear specs</li>
+                            <li>You didn't automatically demand rework</li>
+                            <li>You asked if the solution actually solved the problem</li>
+                            <li>You worked with the team to find the best path</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- INTERVIEW TIPS -->
+            <div id="tips" class="interview-section">
+                <div class="section-header">
+                    <h2>💡 Interview Tips & Strategies</h2>
+                    <p>How to answer questions effectively and leave a great impression.</p>
+                </div>
+                
+                <div class="interview-tip">
+                    <strong>1. Use the STAR Method (Situation, Task, Action, Result)</strong>
+                    <p>
+                        For behavioral questions, structure your answer clearly:
+                    </p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Situation: What was the context?</li>
+                        <li>Task: What was your responsibility?</li>
+                        <li>Action: What specifically did you do?</li>
+                        <li>Result: What was the outcome? (measurable if possible)</li>
+                    </ul>
+                </div>
+                
+                <div class="interview-tip">
+                    <strong>2. Show Your Thinking, Not Just Your Conclusion</strong>
+                    <p>
+                        "I decided X" is weak. "I considered A, B, and C. I chose B because [data/reasoning]. 
+                        The result was [outcome]" is strong.
+                    </p>
+                    <p>
+                        Interviewers want to see HOW you think, not just WHAT you decided.
+                    </p>
+                </div>
+                
+                <div class="interview-tip">
+                    <strong>3. Be Honest About Your Mistakes</strong>
+                    <p>
+                        Everyone makes mistakes. Not talking about them makes you look inexperienced or inauthentic. 
+                        Talking about them with what you learned makes you look mature and self aware.
+                    </p>
+                </div>
+                
+                <div class="interview-tip">
+                    <strong>4. Ask Good Questions About the Role</strong>
+                    <p>
+                        Don't just answer questions. Also ask:
+                    </p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>What does success look like in this role after 6 months?</li>
+                        <li>What's the biggest challenge your BA team is facing?</li>
+                        <li>How does your company decide between Agile and Waterfall?</li>
+                        <li>What BA tools do you use?</li>
+                    </ul>
+                    <p>
+                        This shows genuine interest and helps you assess if it's a good fit.
+                    </p>
+                </div>
+                
+                <div class="interview-tip">
+                    <strong>5. Prepare Stories, Not Speeches</strong>
+                    <p>
+                        Have 3 4 real project stories ready. A story about: handling conflict, managing scope, 
+                        dealing with ambiguity, learning from failure. Adjust which story you use based on what they ask.
+                    </p>
+                    <p>
+                        Stories are memorable. Generic answers are forgettable.
+                    </p>
+                </div>
+                
+                <div class="interview-tip">
+                    <strong>6. Know Your Tools</strong>
+                    <p>
+                        They might ask: What tools have you used? Why that tool for that job? 
+                        What do you like and dislike about it?
+                    </p>
+                    <p>
+                        Be specific. "Jira for user story management because it integrates with our dev tools and 
+                        gives visibility to the whole team" beats "I've used lots of tools".
+                    </p>
+                </div>
+                
+                <div class="interview-tip">
+                    <strong>7. Address the "Why BA?" Question</strong>
+                    <p>
+                        Know why you're excited about this role, this company, this industry. 
+                        Don't say "I just want a job". Say something like: "I'm drawn to this because [specific reason]. 
+                        I see your company [specific insight] and I think I can help with [specific value]."
+                    </p>
+                </div>
+                
+                <div class="interview-tip">
+                    <strong>8. During the Interview</strong>
+                    <p>
+                        Do this:
+                    </p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Listen fully before answering</li>
+                        <li>Ask clarifying questions if you're unsure</li>
+                        <li>Use examples and stories, not abstract concepts</li>
+                        <li>Be yourself, not a robot</li>
+                        <li>Show enthusiasm</li>
+                        <li>Make eye contact and smile (basic but important)</li>
+                    </ul>
+                </div>
+                
+                <div class="interview-tip">
+                    <strong>9. After the Interview</strong>
+                    <p>
+                        Send a thank you note within 24 hours. Mention something specific you discussed. 
+                        Keep it short. Example:
+                    </p>
+                    <p style="margin-left: 20px; margin-top: 10px; font-style: italic;">
+                        "Thanks for the conversation about your Agile transition. I enjoyed hearing about your BA team structure 
+                        and I'm excited about the possibility of contributing to that effort."
+                    </p>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p><strong>BA Interview Prep Guide</strong> Real questions, real answers, real preparation</p>
+            <p>The goal isn't to memorize these answers. It's to understand the thinking behind them. 
+            Use these as templates but make them your own with your own stories and examples.</p>
+            <p style="margin-top: 15px; font-style: italic;">
+                You've got this. Go get the job. 💪
+            </p>
+        </footer>
+    </div>
+    
+    <script>
+        function showSection(section) {
+            const sections = document.querySelectorAll('.interview-section');
+            sections.forEach(s => s.classList.remove('active'));
+            
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(section).classList.add('active');
+            event.target.classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>

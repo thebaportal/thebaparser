@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="Master essential BA skills: requirements gathering, stakeholder management, documentation, analysis. Build BA competencies.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Analyst Skills | Core BA Competencies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #b0c4de;
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            color: #0a1628;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .nav-container {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-bottom: 2px solid #00FFD9;
+        }
+        
+        .nav-title {
+            font-size: 0.9em;
+            color: #00FFD9;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-btn {
+            padding: 10px 16px;
+            background: white;
+            border: 2px solid #00FFD9;
+            color: #00FFD9;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.85em;
+        }
+        
+        .nav-btn:hover {
+            background: #00FFD9;
+            color: #0a1628;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn.active {
+            background: #00FFD9;
+            color: #0a1628;
+        }
+        
+        main {
+            padding: 40px 30px;
+        }
+        
+        .skill-category-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .skill-category-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .category-header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            color: #0a1628;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .category-header h2 {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+        
+        .category-header .tagline {
+            font-size: 1.05em;
+            opacity: 0.95;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        
+        .skill-card {
+            border-left: 5px solid #00FFD9;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .skill-card h3 {
+            color: #00FFD9;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skill-icon {
+            width: 35px;
+            height: 35px;
+            background: #00FFD9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a1628;
+            font-weight: bold;
+            font-size: 1.1em;
+            flex-shrink: 0;
+        }
+        
+        .skill-card-inner {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .skill-section {
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            color: #00FF66;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .skill-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .skill-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+            font-size: 0.95em;
+        }
+        
+        .skill-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00FFD9;
+            font-weight: bold;
+        }
+        
+        .real-world-example {
+            background: #e8eaf6;
+            border-left: 4px solid #00FF66;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+        
+        .real-world-example strong {
+            color: #00FF66;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .example-text {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        
+        .proficiency-levels {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+        
+        .proficiency-label {
+            color: #00FF66;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+        
+        .proficiency-items {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .proficiency-items li {
+            margin-bottom: 6px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.9em;
+            color: #555;
+        }
+        
+        .proficiency-items li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #00FFD9;
+            font-weight: bold;
+        }
+        
+        .tip-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+        
+        .tip-box strong {
+            color: #e65100;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .tip-box p {
+            color: #555;
+            font-size: 0.95em;
+            margin: 0;
+        }
+        
+        .skill-importance {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .importance-critical {
+            background: #ffccbc;
+            color: #d84315;
+        }
+        
+        .importance-high {
+            background: #ffe0b2;
+            color: #e65100;
+        }
+        
+        .importance-medium {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+        
+        .competency-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+        
+        .competency-table th {
+            background: #00FFD9;
+            color: #0a1628;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .competency-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        
+        .competency-table tr:nth-child(even) td {
+            background: #f9f9f9;
+        }
+        
+        .development-path {
+            background: #e3f2fd;
+            border-left: 4px solid #00FFD9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        
+        .development-path strong {
+            color: #1565c0;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .development-path ol {
+            margin-left: 20px;
+            color: #555;
+            font-size: 0.95em;
+        }
+        
+        .development-path li {
+            margin-bottom: 6px;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #e0e0e0;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            nav {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            main {
+                padding: 20px 15px;
+            }
+            
+            .skill-card {
+                padding: 15px;
+            }
+            
+            .category-header h2 {
+                font-size: 1.6em;
+            }
+        }
+    
+        /* OMOJO COLOR HIERARCHY FIX */
+        /* Reduce lime intensity on learning modules */
+        
+        /* Headers: Bright cyan only */
+        header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%) !important;
+            color: #00FFD9 !important;
+        }
+        
+        header h1 {
+            color: #00FFD9 !important;
+        }
+        
+        header p {
+            color: #b0c4de !important;
+        }
+        
+        /* Category headers: Cyan + softer accent */
+        .category-header {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%) !important;
+            border: 2px solid #00FFD9 !important;
+        }
+        
+        .category-header h2 {
+            color: #00FFD9 !important;
+        }
+        
+        /* Body background: Dark navy */
+        body {
+            background: #0a1628 !important;
+            color: #b0c4de !important;
+        }
+        
+        .container {
+            background: #0a1628 !important;
+            color: #b0c4de !important;
+        }
+        
+        main {
+            background: #0a1628 !important;
+        }
+        
+        /* Cards: Dark with cyan border */
+        .skill-card, .component, .resource-card, .interview-card, .mistake-card {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%) !important;
+            border-left: 3px solid #00FFD9 !important;
+            color: #b0c4de !important;
+        }
+        
+        .skill-card h3, .component h3, .resource-card h3 {
+            color: #00FFD9 !important;
+        }
+        
+        /* Nav: Keep cyan border, dark background */
+        .nav-container {
+            background: #0a1628 !important;
+            border-bottom: 2px solid #00FFD9 !important;
+        }
+        
+        .nav-btn {
+            background: transparent !important;
+            border: 2px solid #00FFD9 !important;
+            color: #00FFD9 !important;
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            background: #00FFD9 !important;
+            color: #0a1628 !important;
+        }
+        
+        /* Buttons: Lime ONLY for CTAs */
+        button, .btn {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%) !important;
+            color: #0a1628 !important;
+        }
+        
+        /* Text: Light for readability */
+        p, li, span {
+            color: #b0c4de !important;
+        }
+        
+        h1, h2, h3, h4 {
+            color: #00FFD9 !important;
+        }
+
+</style>
+</head>
+<body>
+    <nav style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(10, 22, 40, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid #00FFD9;"><a href="index.html" style="font-size: 1.8em; font-weight: 700; color: #00FFD9; text-decoration: none; letter-spacing: 1px;">TheBAPortal</a><ul style="display: flex; gap: 30px; list-style: none;"><li><a href="index.html#features" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Learning</a></li><li><a href="index.htmlBA_Templates_Artifacts.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Templates</a></li><li><a href="BA_Career_Progression.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Career</a></li><li><a href="community-dashboard.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Community</a></li><li><a href="contact.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Contact</a></li></ul></nav>
+    <div class="container">
+        <header>
+            <h1>🎯 BA Skills & Competencies</h1>
+            <p>Essential Skills for Success as a Business Analyst</p>
+        </header>
+        
+        <div class="nav-container">
+            <div class="nav-title">Select a Skill Category</div>
+            <nav>
+                <button class="nav-btn active" onclick="showCategory('technical')">Technical Skills</button>
+                <button class="nav-btn" onclick="showCategory('analysis')">Analysis Skills</button>
+                <button class="nav-btn" onclick="showCategory('communication')">Communication</button>
+                <button class="nav-btn" onclick="showCategory('leadership')">Leadership & Influence</button>
+                <button class="nav-btn" onclick="showCategory('tools')">BA Tools & Technologies</button>
+                <button class="nav-btn" onclick="showCategory('domain')">Domain Knowledge</button>
+            </nav>
+        </div>
+        
+        <main>
+            <!-- TECHNICAL SKILLS -->
+            <div id="technical" class="skill-category-section active">
+                <div class="category-header">
+                    <h2>💻 Technical Skills</h2>
+                    <p class="tagline">Understanding systems, databases, and technology concepts</p>
+                </div>
+                
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">🗄️</span>Data & Databases</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-high">HIGH Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Is</div>
+                                <p>Understanding how data is organized, stored, and retrieved in systems. This includes basic SQL knowledge, data modeling, and how databases work.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">What BAs Need to Know</div>
+                                <ul class="skill-list">
+                                    <li>Basic SQL queries (SELECT, WHERE, JOIN)</li>
+                                    <li>Database concepts (tables, relationships, normalization)</li>
+                                    <li>Data types and validation</li>
+                                    <li>Performance and indexing basics</li>
+                                    <li>Data migration and integration concepts</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">You're gathering requirements for a new reporting feature. You need to understand where the data lives, how it's structured, and what performance impact a new query might have. You write a simple SQL query to validate your assumptions about the data, then discuss findings with developers.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">🏗️</span>System Architecture</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-high">HIGH Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Is</div>
+                                <p>Understanding how software systems are designed, how components interact, and the trade-offs in different architectural approaches.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">What BAs Need to Know</div>
+                                <ul class="skill-list">
+                                    <li>Client-server vs. cloud architectures</li>
+                                    <li>Microservices vs. monolithic applications</li>
+                                    <li>API concepts and integrations</li>
+                                    <li>Scalability and performance implications</li>
+                                    <li>Security and infrastructure considerations</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">During a system upgrade project, the tech architect explains that moving to microservices will allow faster releases but requires new monitoring. You understand the implications and translate this into business context: faster features but higher operational costs. You help the business make an informed decision.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">🔐</span>Security & Compliance</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-critical">CRITICAL Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Is</div>
+                                <p>Understanding security principles, compliance requirements (GDPR, HIPAA, PCI), and how to build secure systems.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">What BAs Need to Know</div>
+                                <ul class="skill-list">
+                                    <li>Relevant compliance frameworks for your industry</li>
+                                    <li>Authentication and authorization concepts</li>
+                                    <li>Data privacy and encryption basics</li>
+                                    <li>Security requirements documentation</li>
+                                    <li>Risk assessment and mitigation</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">In a healthcare system project, you document HIPAA compliance requirements. You ensure user access is role-based, data is encrypted, and audit trails are maintained. You include these in requirements and test plans to ensure compliance before go-live.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">📊</span>APIs & Integrations</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-high">HIGH Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Is</div>
+                                <p>Understanding how systems communicate with each other through APIs (Application Programming Interfaces) and how to design integrations.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">What BAs Need to Know</div>
+                                <ul class="skill-list">
+                                    <li>API fundamentals (REST, SOAP, webhooks)</li>
+                                    <li>Request/response formats (JSON, XML)</li>
+                                    <li>Rate limiting and throttling</li>
+                                    <li>Error handling and retries</li>
+                                    <li>Integration testing strategies</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">You're integrating a new payment processor with your e-commerce system. You review the API documentation, understand the data format it expects, and work with developers to map your order data to the API requirements. You define how to handle payment failures and retries.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ANALYSIS SKILLS -->
+            <div id="analysis" class="skill-category-section">
+                <div class="category-header">
+                    <h2>🔍 Analysis Skills</h2>
+                    <p class="tagline">Decomposing problems and understanding complex business situations</p>
+                </div>
+                
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">🧩</span>Requirements Gathering</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-critical">CRITICAL Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Is</div>
+                                <p>The ability to extract, understand, and document what stakeholders need from a system. This is the foundation of BA work.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">Key Techniques</div>
+                                <ul class="skill-list">
+                                    <li>Conducting effective interviews and workshops</li>
+                                    <li>Active listening and asking clarifying questions</li>
+                                    <li>Identifying stated vs. actual needs</li>
+                                    <li>Capturing both functional and non-functional requirements</li>
+                                    <li>Prioritizing requirements with stakeholders</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">In a requirements gathering interview, a sales manager says "We need faster reporting." A good BA doesn't stop there. You ask: How fast? Which reports? Who uses them? What decisions does it drive? You uncover that they really need real-time dashboards for sales managers, not just faster reports. This distinction changes the entire solution.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">🔗</span>Systems Thinking</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-critical">CRITICAL Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Is</div>
+                                <p>Understanding how different parts of a business and its systems interconnect, and how changes in one area affect others.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">Key Techniques</div>
+                                <ul class="skill-list">
+                                    <li>Creating system diagrams showing dependencies</li>
+                                    <li>Identifying downstream impacts of changes</li>
+                                    <li>Understanding end-to-end processes</li>
+                                    <li>Thinking about edge cases and exceptions</li>
+                                    <li>Considering long-term implications</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">Finance department asks you to automate invoice processing. But you think: invoices feed into accounting, which impacts GL reports, which drives month-end close. You understand that automating invoicing will cascade through multiple systems. You identify all dependencies and coordinate across departments.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">📈</span>Root Cause Analysis</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-high">HIGH Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Is</div>
+                                <p>The ability to dig deep into problems to find the underlying cause rather than treating symptoms.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">Key Techniques</div>
+                                <ul class="skill-list">
+                                    <li>5 Whys analysis (ask "why" repeatedly)</li>
+                                    <li>Fishbone/Ishikawa diagrams</li>
+                                    <li>Data analysis to find patterns</li>
+                                    <li>Validating assumptions with evidence</li>
+                                    <li>Distinguishing correlation from causation</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">Sales complains their system is "slow." Instead of saying "We need faster servers," you analyze: Which operations are slow? At what time? For which users? You discover only monthly reporting is slow, specifically when year-end data is involved. The real issue is poor query optimization, not server capacity.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">📊</span>Data Analysis & Visualization</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-high">HIGH Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Is</div>
+                                <p>The ability to gather data, analyze it for insights, and present findings clearly to stakeholders.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">Key Techniques</div>
+                                <ul class="skill-list">
+                                    <li>Using Excel and BI tools (Tableau, Power BI)</li>
+                                    <li>Creating dashboards and reports</li>
+                                    <li>Identifying trends and patterns</li>
+                                    <li>Using data to support recommendations</li>
+                                    <li>Presenting findings to non-technical audiences</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">You're evaluating whether to implement a new customer portal. You gather data on customer support tickets, showing 60% are password resets that could be self-service. You create a dashboard showing time saved and cost reduction. With data backing your recommendation, executives approve the project.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- COMMUNICATION SKILLS -->
+            <div id="communication" class="skill-category-section">
+                <div class="category-header">
+                    <h2>💬 Communication Skills</h2>
+                    <p class="tagline">Effectively conveying information to diverse audiences</p>
+                </div>
+                
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">👂</span>Active Listening</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-critical">CRITICAL Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Is</div>
+                                <p>Truly hearing and understanding what someone is saying, including what they're not saying explicitly.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">Key Techniques</div>
+                                <ul class="skill-list">
+                                    <li>Making eye contact and giving full attention</li>
+                                    <li>Taking notes without interrupting</li>
+                                    <li>Asking clarifying questions</li>
+                                    <li>Summarizing to confirm understanding</li>
+                                    <li>Reading non-verbal cues (body language, tone)</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">A business user says "The system is too complicated." A poor listener might just make it simpler. An active listener asks: Which parts are complicated? For whom? What are they trying to accomplish? The real issue might be lack of training, not system design.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">📝</span>Clear Writing</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-critical">CRITICAL Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Is</div>
+                                <p>Documenting requirements, decisions, and processes in clear, unambiguous, professional language.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">Key Techniques</div>
+                                <ul class="skill-list">
+                                    <li>Using simple, direct language</li>
+                                    <li>Avoiding jargon (or defining it clearly)</li>
+                                    <li>Organizing logically with headers and sections</li>
+                                    <li>Using examples to clarify complex concepts</li>
+                                    <li>Proofreading for clarity and accuracy</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">Your requirements document is the contract between business and development. Ambiguous writing causes misunderstandings, delays, and rework. Clear writing like "Users can export reports to PDF, Excel, or CSV formats" prevents developers from guessing which formats to support.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">🎤</span>Presentation & Storytelling</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-high">HIGH Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Is</div>
+                                <p>Presenting findings, recommendations, and project updates in compelling, memorable ways.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">Key Techniques</div>
+                                <ul class="skill-list">
+                                    <li>Creating visual slides (not text walls)</li>
+                                    <li>Tailoring content to your audience</li>
+                                    <li>Starting with the key message upfront</li>
+                                    <li>Using data and stories to support points</li>
+                                    <li>Managing Q&A effectively</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">You're presenting a system upgrade to executives. Instead of diving into technical details, you start: "This upgrade will reduce our month-end close by 2 days, saving 40 hours of manual work monthly." You've led with business value. Then you present data supporting the recommendation.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">🤝</span>Facilitation</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-high">HIGH Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Is</div>
+                                <p>Guiding groups through discussions, workshops, and meetings to productive outcomes.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">Key Techniques</div>
+                                <ul class="skill-list">
+                                    <li>Setting clear agenda and objectives</li>
+                                    <li>Managing dominant personalities</li>
+                                    <li>Ensuring everyone is heard</li>
+                                    <li>Keeping discussions on track</li>
+                                    <li>Capturing decisions and action items</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">In a requirements workshop, the Finance Director keeps dominating while other departments stay quiet. A good facilitator says: "I want to make sure we hear from everyone. Sales, what are your requirements?" You ensure all perspectives are captured, not just the loudest voice.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- LEADERSHIP & INFLUENCE -->
+            <div id="leadership" class="skill-category-section">
+                <div class="category-header">
+                    <h2>🚀 Leadership & Influence</h2>
+                    <p class="tagline">Leading without formal authority and driving organizational change</p>
+                </div>
+                
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">🤝</span>Stakeholder Management</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-critical">CRITICAL Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Is</div>
+                                <p>Building and maintaining positive relationships with all project stakeholders, managing their expectations, and gaining their buy-in.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">Key Techniques</div>
+                                <ul class="skill-list">
+                                    <li>Identifying all stakeholders and their interests</li>
+                                    <li>Regular communication tailored to each group</li>
+                                    <li>Managing conflicting interests diplomatically</li>
+                                    <li>Building trust through transparency</li>
+                                    <li>Keeping stakeholders engaged and informed</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">You're managing a system implementation affecting three departments. Finance wants cost control, Operations wants speed, HR wants minimal disruption. You don't just report to executives; you actively manage each stakeholder's concerns, explain trade-offs, and gain buy-in for the final approach.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">⚖️</span>Conflict Resolution</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-high">HIGH Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Is</div>
+                                <p>Addressing disagreements between stakeholders and finding mutually beneficial solutions.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">Key Techniques</div>
+                                <ul class="skill-list">
+                                    <li>Listening to all sides without judgment</li>
+                                    <li>Finding common ground and shared interests</li>
+                                    <li>Proposing creative win-win solutions</li>
+                                    <li>Escalating only when necessary</li>
+                                    <li>Documenting agreements clearly</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">Development says a feature will take 6 weeks; Sales promised it in 2 weeks. Instead of picking sides, you analyze: Can we scope it smaller for Phase 1? Can we add features in Phase 2? You find a compromise: Launch MVP in 4 weeks, enhance in Phase 2. Both sides feel heard and agree.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">💡</span>Influence & Persuasion</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-high">HIGH Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Is</div>
+                                <p>The ability to convince others of your perspective without formal authority through logic, data, and credibility.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">Key Techniques</div>
+                                <ul class="skill-list">
+                                    <li>Building credibility through expertise</li>
+                                    <li>Using data and evidence to support positions</li>
+                                    <li>Understanding what motivates different stakeholders</li>
+                                    <li>Framing issues in terms of their priorities</li>
+                                    <li>Building alliances and consensus</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">You think the company should migrate to cloud infrastructure, but leadership is hesitant about cost. You don't argue emotionally; you present data: current infrastructure costs, maintenance burden, scalability limitations. You show how cloud enables new features and reduces long-term costs. Your data-driven approach persuades them.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">🎯</span>Change Management</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-high">HIGH Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Is</div>
+                                <p>Helping organizations and people adapt to new systems, processes, and ways of working.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">Key Techniques</div>
+                                <ul class="skill-list">
+                                    <li>Understanding and addressing resistance to change</li>
+                                    <li>Developing communication and training plans</li>
+                                    <li>Creating champions for change within the organization</li>
+                                    <li>Measuring and tracking adoption</li>
+                                    <li>Supporting users through transition</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">You're implementing new project management software. Users resist because "the old way worked fine." You don't dismiss them. You explain benefits (better visibility, fewer status meetings), provide training, identify power users who become advocates, and provide support during transition. Change happens when people understand "why," not just "what."</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- BA TOOLS & TECHNOLOGIES -->
+            <div id="tools" class="skill-category-section">
+                <div class="category-header">
+                    <h2>🛠️ BA Tools & Technologies</h2>
+                    <p class="tagline">Software and platforms that help BAs work effectively</p>
+                </div>
+                
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">📋</span>Project & Work Management Tools</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-high">HIGH Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">Common Tools</div>
+                                <ul class="skill-list">
+                                    <li><strong>Jira:</strong> Issue tracking, sprint planning, agile workflows</li>
+                                    <li><strong>Azure DevOps:</strong> Microsoft's platform for planning, tracking, delivery</li>
+                                    <li><strong>Monday.com, Asana:</strong> Visual project management platforms</li>
+                                    <li><strong>Confluence:</strong> Documentation and knowledge sharing</li>
+                                    <li><strong>Trello:</strong> Simple kanban boards for organizing work</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">You use Jira to create user stories, link them to epics, and track acceptance criteria. During sprint planning, you discuss with developers which stories are ready. You track progress, manage backlog, and communicate status to stakeholders through Jira dashboards.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">🎨</span>Diagramming & Wireframing Tools</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-high">HIGH Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">Common Tools</div>
+                                <ul class="skill-list">
+                                    <li><strong>Lucidchart, Draw.io:</strong> Flowcharts, process diagrams, system architecture</li>
+                                    <li><strong>Figma, Adobe XD:</strong> Wireframes and UI mockups</li>
+                                    <li><strong>Visio:</strong> Professional diagramming (enterprise standard)</li>
+                                    <li><strong>Miro:</strong> Collaborative whiteboarding and ideation</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">You use Lucidchart to create process flow diagrams showing current and future state workflows. You share them in workshops for stakeholder review. Developers use the diagrams to understand the process they need to automate. Wireframes in Figma show UI layout before development begins.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">📊</span>Analytics & BI Tools</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-medium">MEDIUM Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">Common Tools</div>
+                                <ul class="skill-list">
+                                    <li><strong>Tableau, Power BI:</strong> Dashboard creation and data visualization</li>
+                                    <li><strong>Excel:</strong> Data analysis, pivot tables, basic analytics</li>
+                                    <li><strong>Google Analytics:</strong> Web traffic and user behavior analysis</li>
+                                    <li><strong>SQL/Python:</strong> Data extraction and analysis for technical BAs</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">You use Power BI to create dashboards showing system usage, feature adoption, and performance metrics. You analyze support ticket data to identify which features cause the most problems. Data-driven insights help prioritize improvements.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">📝</span>Documentation Tools</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-high">HIGH Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">Common Tools</div>
+                                <ul class="skill-list">
+                                    <li><strong>Confluence, Notion:</strong> Documentation wikis and knowledge bases</li>
+                                    <li><strong>Microsoft Word, Google Docs:</strong> Formal documentation and specifications</li>
+                                    <li><strong>GitBook, Markdown:</strong> Technical documentation for developers</li>
+                                    <li><strong>Swagger/OpenAPI:</strong> API documentation standards</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">You maintain a Confluence wiki with requirements, process documentation, decisions made, and lessons learned. Team members reference this throughout the project. After project close, it serves as institutional knowledge for future initiatives.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DOMAIN KNOWLEDGE -->
+            <div id="domain" class="skill-category-section">
+                <div class="category-header">
+                    <h2>🏢 Domain Knowledge</h2>
+                    <p class="tagline">Understanding the business and industry you work in</p>
+                </div>
+                
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">💰</span>Industry-Specific Knowledge</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-high">HIGH Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Means</div>
+                                <p>Understanding the specific business domain you work in—its processes, terminology, regulations, and competitive landscape.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">Examples by Industry</div>
+                                <table class="competency-table">
+                                    <tr>
+                                        <th>Industry</th>
+                                        <th>Key Knowledge Areas</th>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Finance</strong></td>
+                                        <td>Accounting principles, regulatory compliance, financial instruments, risk management</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Healthcare</strong></td>
+                                        <td>HIPAA compliance, clinical workflows, patient care processes, medical terminology</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Retail</strong></td>
+                                        <td>Inventory management, supply chain, customer loyalty, pricing strategies</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Manufacturing</strong></td>
+                                        <td>Production planning, quality control, lean principles, supply chain</td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">In healthcare, understanding HIPAA means you know exactly what data you can and can't log. You know clinical workflows so you understand how a new system affects patient care delivery. This domain knowledge prevents you from proposing solutions that look good technically but don't work in practice.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">🎓</span>Continuous Learning</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-high">HIGH Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Means</div>
+                                <p>The mindset and practice of constantly learning new skills, tools, methodologies, and business knowledge.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">Ways BAs Learn</div>
+                                <ul class="skill-list">
+                                    <li>Reading industry blogs and publications</li>
+                                    <li>Attending conferences and webinars</li>
+                                    <li>Taking online courses (BA certifications, technical skills)</li>
+                                    <li>Learning from colleagues and mentors</li>
+                                    <li>Reading and analyzing case studies</li>
+                                    <li>Experimenting with new tools and methodologies</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">You notice your industry is shifting to AI/ML. You don't just ignore it. You take an online course on AI fundamentals, read about use cases in your industry, and start thinking about how AI could improve your products. When the company decides to add AI features, you're already knowledgeable and can speak intelligently with stakeholders.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h3><span class="skill-icon">🌍</span>Business Acumen</h3>
+                        <div class="skill-card-inner">
+                            <p><span class="skill-importance importance-high">HIGH Importance</span></p>
+                            <div class="skill-section">
+                                <div class="section-title">What It Means</div>
+                                <p>Understanding business fundamentals: how your company makes money, its competitive position, and what drives profitability.</p>
+                            </div>
+                            <div class="skill-section">
+                                <div class="section-title">Key Concepts</div>
+                                <ul class="skill-list">
+                                    <li>Revenue models and pricing strategies</li>
+                                    <li>Cost structure and unit economics</li>
+                                    <li>Customer segments and market positioning</li>
+                                    <li>Competitive landscape</li>
+                                    <li>Strategic goals and how projects support them</li>
+                                </ul>
+                            </div>
+                            <div class="real-world-example">
+                                <strong>Real-World Application:</strong>
+                                <div class="example-text">A new feature request comes in. You don't just ask "Is it technically feasible?" You ask: "Which customer segment will this serve? How many customers have this pain point? What's the ROI?" You understand which features drive revenue vs. which are nice-to-have. This business thinking makes you valuable.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p><strong>BA Skills & Competencies Guide</strong> | Comprehensive reference for skills needed for Business Analyst success</p>
+            <p>This guide covers 6 skill categories: Technical Skills, Analysis Skills, Communication, Leadership & Influence, BA Tools, and Domain Knowledge</p>
+            <p>Strong BAs combine technical knowledge, analytical thinking, communication excellence, and business acumen. Continuous learning is essential.</p>
+        </footer>
+    </div>
+    
+    <script>
+        function showCategory(category) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.skill-category-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(category).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>

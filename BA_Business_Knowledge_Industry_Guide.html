@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BA Business Knowledge Across Industries</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #b0c4de;
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            color: #0a1628;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        nav {
+            background: #f8f9fa;
+            padding: 15px 30px;
+            border-bottom: 2px solid #00FFD9;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-btn {
+            padding: 8px 16px;
+            background: white;
+            border: 2px solid #00FFD9;
+            color: #00FFD9;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+        
+        .nav-btn:hover {
+            background: #00FFD9;
+            color: #0a1628;
+        }
+        
+        .nav-btn.active {
+            background: #00FFD9;
+            color: #0a1628;
+        }
+        
+        main {
+            padding: 40px 30px;
+        }
+        
+        .industry-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .industry-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .industry-header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            color: #0a1628;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .industry-header h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .industry-header p {
+            font-size: 1.05em;
+            opacity: 0.95;
+        }
+        
+        .components-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        
+        .component {
+            border-left: 5px solid #00FFD9;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .component:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .component h3 {
+            color: #00FFD9;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .component-icon {
+            width: 30px;
+            height: 30px;
+            background: #00FFD9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a1628;
+            font-weight: bold;
+            font-size: 0.8em;
+        }
+        
+        .component-content {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .component-content strong {
+            color: #00FF66;
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 5px;
+        }
+        
+        .component-content strong:first-child {
+            margin-top: 0;
+        }
+        
+        .component-content p {
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 0.95em;
+        }
+        
+        .example-list {
+            list-style: none;
+            padding-left: 15px;
+        }
+        
+        .example-list li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+            color: #555;
+        }
+        
+        .example-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #00FFD9;
+            font-weight: bold;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #e0e0e0;
+            font-size: 0.9em;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #00FFD9;
+            color: #0a1628;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-right: 8px;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            nav {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            main {
+                padding: 20px 15px;
+            }
+            
+            .component {
+                padding: 15px;
+            }
+        }
+    
+        /* OMOJO COLOR HIERARCHY FIX */
+        /* Reduce lime intensity on learning modules */
+        
+        /* Headers: Bright cyan only */
+        header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%) !important;
+            color: #00FFD9 !important;
+        }
+        
+        header h1 {
+            color: #00FFD9 !important;
+        }
+        
+        header p {
+            color: #b0c4de !important;
+        }
+        
+        /* Category headers: Cyan + softer accent */
+        .category-header {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%) !important;
+            border: 2px solid #00FFD9 !important;
+        }
+        
+        .category-header h2 {
+            color: #00FFD9 !important;
+        }
+        
+        /* Body background: Dark navy */
+        body {
+            background: #0a1628 !important;
+            color: #b0c4de !important;
+        }
+        
+        .container {
+            background: #0a1628 !important;
+            color: #b0c4de !important;
+        }
+        
+        main {
+            background: #0a1628 !important;
+        }
+        
+        /* Cards: Dark with cyan border */
+        .skill-card, .component, .resource-card, .interview-card, .mistake-card {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%) !important;
+            border-left: 3px solid #00FFD9 !important;
+            color: #b0c4de !important;
+        }
+        
+        .skill-card h3, .component h3, .resource-card h3 {
+            color: #00FFD9 !important;
+        }
+        
+        /* Nav: Keep cyan border, dark background */
+        .nav-container {
+            background: #0a1628 !important;
+            border-bottom: 2px solid #00FFD9 !important;
+        }
+        
+        .nav-btn {
+            background: transparent !important;
+            border: 2px solid #00FFD9 !important;
+            color: #00FFD9 !important;
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            background: #00FFD9 !important;
+            color: #0a1628 !important;
+        }
+        
+        /* Buttons: Lime ONLY for CTAs */
+        button, .btn {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%) !important;
+            color: #0a1628 !important;
+        }
+        
+        /* Text: Light for readability */
+        p, li, span {
+            color: #b0c4de !important;
+        }
+        
+        h1, h2, h3, h4 {
+            color: #00FFD9 !important;
+        }
+
+</style>
+</head>
+<body>
+    <nav style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(10, 22, 40, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid #00FFD9;"><a href="index.html" style="font-size: 1.8em; font-weight: 700; color: #00FFD9; text-decoration: none; letter-spacing: 1px;">TheBAPortal</a><ul style="display: flex; gap: 30px; list-style: none;"><li><a href="index.html#features" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Learning</a></li><li><a href="index.htmlBA_Templates_Artifacts.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Templates</a></li><li><a href="BA_Career_Progression.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Career</a></li><li><a href="community-dashboard.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Community</a></li><li><a href="contact.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Contact</a></li></ul></nav>
+    <div class="container">
+        <header>
+            <h1>🎯 Business Analyst Business Knowledge Guide</h1>
+            <p>Comprehensive Industry-Specific Analysis for Aspiring Business Analysts</p>
+        </header>
+        
+        <nav>
+            <button class="nav-btn active" onclick="showIndustry('healthcare')">Healthcare</button>
+            <button class="nav-btn" onclick="showIndustry('finance')">Finance</button>
+            <button class="nav-btn" onclick="showIndustry('retail')">Retail</button>
+            <button class="nav-btn" onclick="showIndustry('manufacturing')">Manufacturing</button>
+            <button class="nav-btn" onclick="showIndustry('technology')">Technology</button>
+            <button class="nav-btn" onclick="showIndustry('education')">Education</button>
+            <button class="nav-btn" onclick="showIndustry('government')">Government</button>
+            <button class="nav-btn" onclick="showIndustry('energy')">Energy & Utilities</button>
+        </nav>
+        
+        <main>
+            <!-- HEALTHCARE -->
+            <div id="healthcare" class="industry-section active">
+                <div class="industry-header">
+                    <h2>🏥 Healthcare Industry</h2>
+                    <p>Complex regulatory environment with patient care as the core mission</p>
+                </div>
+                
+                <div class="components-grid">
+                    <div class="component">
+                        <h3><span class="component-icon">B</span>Business</h3>
+                        <div class="component-content">
+                            <strong>Business Structure & Processes:</strong>
+                            <ul class="example-list">
+                                <li>Hospital departments (Emergency, Surgery, Pediatrics, ICU)</li>
+                                <li>Outpatient clinics and diagnostic centers</li>
+                                <li>Pharmacy operations and medication management</li>
+                                <li>Patient admission, treatment, and discharge workflows</li>
+                            </ul>
+                            <strong>Core Stakeholders:</strong>
+                            <ul class="example-list">
+                                <li>Physicians, nurses, and clinical staff</li>
+                                <li>Patients and family members</li>
+                                <li>Insurance providers and payers</li>
+                                <li>Regulatory bodies (FDA, CMS, Joint Commission)</li>
+                            </ul>
+                            <strong>Unique Selling Position:</strong>
+                            <ul class="example-list">
+                                <li>Quality of care and patient outcomes</li>
+                                <li>Specialized services and cutting-edge treatments</li>
+                                <li>Reputation and accreditations</li>
+                                <li>Geographic accessibility and emergency response capabilities</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">I</span>Information</h3>
+                        <div class="component-content">
+                            <strong>Key Information Types:</strong>
+                            <ul class="example-list">
+                                <li>Electronic Health Records (EHR) with patient medical history</li>
+                                <li>Lab results, imaging reports, and diagnostic data</li>
+                                <li>Insurance claims and billing information</li>
+                                <li>Staffing schedules and resource allocation</li>
+                            </ul>
+                            <strong>Data Repositories:</strong>
+                            <ul class="example-list">
+                                <li>Electronic Medical Records (EMR) systems</li>
+                                <li>Picture Archiving and Communication Systems (PACS) for imaging</li>
+                                <li>Laboratory Information Systems (LIS)</li>
+                                <li>Pharmacy Management Systems</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">A</span>Application</h3>
+                        <div class="component-content">
+                            <strong>Current Software Systems:</strong>
+                            <ul class="example-list">
+                                <li>Electronic Health Records (Epic, Cerner, eClinicalWorks)</li>
+                                <li>Hospital Information Systems (HIS) for administrative management</li>
+                                <li>Radiology Information Systems (RIS)</li>
+                                <li>Patient Engagement Portals</li>
+                                <li>Billing and Revenue Cycle Management systems</li>
+                            </ul>
+                            <strong>Interoperability Needs:</strong>
+                            <ul class="example-list">
+                                <li>HL7 and FHIR standards for data exchange</li>
+                                <li>Integration with insurance verification systems</li>
+                                <li>Telemedicine platforms for remote consultations</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">T</span>Technology</h3>
+                        <div class="component-content">
+                            <strong>Infrastructure:</strong>
+                            <ul class="example-list">
+                                <li>Secure data centers with redundancy and disaster recovery</li>
+                                <li>Wireless networks for mobile clinical devices</li>
+                                <li>Servers for 24/7 critical operations</li>
+                                <li>Cloud infrastructure for scalability and backup</li>
+                            </ul>
+                            <strong>Devices & Systems:</strong>
+                            <ul class="example-list">
+                                <li>Hospital bedside monitors and vital sign sensors</li>
+                                <li>Medical imaging equipment (CT, MRI, X-ray)</li>
+                                <li>Mobile tablets and laptops for clinical workflows</li>
+                                <li>Internet of Things (IoT) devices for patient monitoring</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">S</span>Security</h3>
+                        <div class="component-content">
+                            <strong>Regulatory Compliance:</strong>
+                            <ul class="example-list">
+                                <li>HIPAA (Health Insurance Portability and Accountability Act)</li>
+                                <li>HITECH Act for breach notification</li>
+                                <li>State and federal privacy laws</li>
+                            </ul>
+                            <strong>Security Controls:</strong>
+                            <ul class="example-list">
+                                <li>End-to-end encryption for patient data transmission</li>
+                                <li>Role-based access control (RBAC) for clinical staff</li>
+                                <li>Multi-factor authentication for system access</li>
+                                <li>Audit logs for PHI (Protected Health Information) access</li>
+                                <li>Data de-identification for research purposes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FINANCE -->
+            <div id="finance" class="industry-section">
+                <div class="industry-header">
+                    <h2>💰 Finance & Banking Industry</h2>
+                    <p>Highly regulated sector focused on trust, compliance, and risk management</p>
+                </div>
+                
+                <div class="components-grid">
+                    <div class="component">
+                        <h3><span class="component-icon">B</span>Business</h3>
+                        <div class="component-content">
+                            <strong>Business Structure & Processes:</strong>
+                            <ul class="example-list">
+                                <li>Retail banking (deposits, savings, checking accounts)</li>
+                                <li>Commercial banking and business lending</li>
+                                <li>Investment and wealth management divisions</li>
+                                <li>Loan origination, underwriting, and servicing</li>
+                                <li>Mortgage processing and real estate financing</li>
+                            </ul>
+                            <strong>Core Customers & Segments:</strong>
+                            <ul class="example-list">
+                                <li>Individual consumers and retail customers</li>
+                                <li>Small and medium-sized businesses (SMBs)</li>
+                                <li>Large corporate clients and institutional investors</li>
+                                <li>Government entities</li>
+                            </ul>
+                            <strong>Regulatory Environment:</strong>
+                            <ul class="example-list">
+                                <li>Federal Reserve, OCC, FDIC oversight</li>
+                                <li>Anti-money laundering (AML) and KYC requirements</li>
+                                <li>Basel III capital adequacy standards</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">I</span>Information</h3>
+                        <div class="component-content">
+                            <strong>Key Information Types:</strong>
+                            <ul class="example-list">
+                                <li>Customer account data and transaction history</li>
+                                <li>Credit scores and risk assessments</li>
+                                <li>Financial statements and tax records</li>
+                                <li>Portfolio holdings and investment performance</li>
+                                <li>Compliance and regulatory reporting data</li>
+                            </ul>
+                            <strong>Data Repositories:</strong>
+                            <ul class="example-list">
+                                <li>Core banking systems (mainframe-based)</li>
+                                <li>Customer Relationship Management (CRM) platforms</li>
+                                <li>Credit risk modeling databases</li>
+                                <li>Data warehouses for analytics and reporting</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">A</span>Application</h3>
+                        <div class="component-content">
+                            <strong>Current Software Systems:</strong>
+                            <ul class="example-list">
+                                <li>Core Banking Systems (TEMENOS, FIS, Fiserv)</li>
+                                <li>Online and Mobile Banking platforms</li>
+                                <li>Loan Management Systems (LMS)</li>
+                                <li>Wealth Management platforms</li>
+                                <li>Risk Management and Compliance systems</li>
+                            </ul>
+                            <strong>Legacy Systems:</strong>
+                            <ul class="example-list">
+                                <li>Mainframe systems running COBOL applications</li>
+                                <li>Older ATM and POS networks</li>
+                            </ul>
+                            <strong>Integration Needs:</strong>
+                            <ul class="example-list">
+                                <li>API-based connectivity to payment networks (Visa, Mastercard)</li>
+                                <li>Real-time settlement systems</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">T</span>Technology</h3>
+                        <div class="component-content">
+                            <strong>Infrastructure:</strong>
+                            <ul class="example-list">
+                                <li>Mainframe systems for core transaction processing</li>
+                                <li>Secure cloud environments for scalable services</li>
+                                <li>Distributed data centers with high availability</li>
+                                <li>Private networks for secure interbank communication</li>
+                            </ul>
+                            <strong>Devices & Systems:</strong>
+                            <ul class="example-list">
+                                <li>ATMs and self-service kiosks</li>
+                                <li>POS terminals for merchant transactions</li>
+                                <li>Mobile devices for banking apps</li>
+                                <li>Biometric security systems</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">S</span>Security</h3>
+                        <div class="component-content">
+                            <strong>Regulatory Compliance:</strong>
+                            <ul class="example-list">
+                                <li>Gramm-Leach-Bliley Act (GLBA) for privacy</li>
+                                <li>PCI DSS (Payment Card Industry Data Security Standard)</li>
+                                <li>SOX (Sarbanes-Oxley) for financial reporting controls</li>
+                                <li>AML/KYC requirements</li>
+                            </ul>
+                            <strong>Security Measures:</strong>
+                            <ul class="example-list">
+                                <li>End-to-end encryption for transactions</li>
+                                <li>Multi-factor authentication (MFA) for all access</li>
+                                <li>Tokenization for payment card data</li>
+                                <li>Fraud detection and monitoring systems</li>
+                                <li>Role-based access with segregation of duties</li>
+                                <li>Regular penetration testing and vulnerability assessments</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- RETAIL -->
+            <div id="retail" class="industry-section">
+                <div class="industry-header">
+                    <h2>🛍️ Retail Industry</h2>
+                    <p>Fast-paced, customer-driven sector with omnichannel operations</p>
+                </div>
+                
+                <div class="components-grid">
+                    <div class="component">
+                        <h3><span class="component-icon">B</span>Business</h3>
+                        <div class="component-content">
+                            <strong>Business Structure & Processes:</strong>
+                            <ul class="example-list">
+                                <li>Physical store operations and store management</li>
+                                <li>E-commerce and online sales channels</li>
+                                <li>Inventory management and warehouse operations</li>
+                                <li>Supply chain and vendor relationships</li>
+                                <li>Customer loyalty and rewards programs</li>
+                                <li>Marketing campaigns and promotional strategies</li>
+                            </ul>
+                            <strong>Core Customers & Markets:</strong>
+                            <ul class="example-list">
+                                <li>Mass market retail or niche/specialty segments</li>
+                                <li>Geographic regions and international markets</li>
+                                <li>Online shoppers vs. in-store customers</li>
+                            </ul>
+                            <strong>Competitive Positioning:</strong>
+                            <ul class="example-list">
+                                <li>Price competitiveness and value proposition</li>
+                                <li>Product selection and brand partnerships</li>
+                                <li>Customer experience and convenience</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">I</span>Information</h3>
+                        <div class="component-content">
+                            <strong>Key Information Types:</strong>
+                            <ul class="example-list">
+                                <li>Product catalogs with SKU (Stock Keeping Unit) data</li>
+                                <li>Inventory levels across stores and warehouses</li>
+                                <li>Customer purchase history and preferences</li>
+                                <li>Pricing and promotional data</li>
+                                <li>Sales transactions and point-of-sale (POS) data</li>
+                            </ul>
+                            <strong>Data Repositories:</strong>
+                            <ul class="example-list">
+                                <li>POS systems for transaction capture</li>
+                                <li>Inventory Management Systems (IMS)</li>
+                                <li>Customer Data Platforms (CDP)</li>
+                                <li>Data warehouses for analytics</li>
+                                <li>E-commerce platforms (Shopify, Magento, custom solutions)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">A</span>Application</h3>
+                        <div class="component-content">
+                            <strong>Current Software Systems:</strong>
+                            <ul class="example-list">
+                                <li>POS systems and cash register software</li>
+                                <li>Enterprise Resource Planning (ERP) systems</li>
+                                <li>E-commerce platforms and shopping carts</li>
+                                <li>Inventory and warehouse management systems</li>
+                                <li>Customer Relationship Management (CRM) platforms</li>
+                                <li>Business Intelligence and analytics tools</li>
+                            </ul>
+                            <strong>Interoperability:</strong>
+                            <ul class="example-list">
+                                <li>Integration between online and offline channels</li>
+                                <li>Real-time inventory synchronization</li>
+                                <li>Payment gateway integrations</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">T</span>Technology</h3>
+                        <div class="component-content">
+                            <strong>Infrastructure:</strong>
+                            <ul class="example-list">
+                                <li>Cloud-based systems for scalability during peak seasons</li>
+                                <li>Content delivery networks (CDN) for fast website loading</li>
+                                <li>Mobile-first architecture for smartphone shoppers</li>
+                                <li>Data centers with redundancy for uptime</li>
+                            </ul>
+                            <strong>Devices & Systems:</strong>
+                            <ul class="example-list">
+                                <li>POS terminals and barcode scanners</li>
+                                <li>Mobile devices for in-store associates</li>
+                                <li>Self-checkout kiosks</li>
+                                <li>RFID technology for inventory tracking</li>
+                                <li>IoT sensors for store traffic and product monitoring</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">S</span>Security</h3>
+                        <div class="component-content">
+                            <strong>Compliance Standards:</strong>
+                            <ul class="example-list">
+                                <li>PCI DSS for payment card security</li>
+                                <li>GDPR and other data privacy regulations</li>
+                                <li>Industry-specific retail security standards</li>
+                            </ul>
+                            <strong>Security Controls:</strong>
+                            <ul class="example-list">
+                                <li>Encryption of customer payment data</li>
+                                <li>Tokenization at POS terminals</li>
+                                <li>Role-based access control for inventory and pricing</li>
+                                <li>Fraud detection systems for transactions</li>
+                                <li>Secure authentication for e-commerce logins</li>
+                                <li>Regular security audits and penetration testing</li>
+                                <li>CCTV and physical security integration with IT systems</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MANUFACTURING -->
+            <div id="manufacturing" class="industry-section">
+                <div class="industry-header">
+                    <h2>🏭 Manufacturing Industry</h2>
+                    <p>Operations-focused sector with emphasis on production efficiency and quality control</p>
+                </div>
+                
+                <div class="components-grid">
+                    <div class="component">
+                        <h3><span class="component-icon">B</span>Business</h3>
+                        <div class="component-content">
+                            <strong>Business Structure & Processes:</strong>
+                            <ul class="example-list">
+                                <li>Production planning and scheduling</li>
+                                <li>Supply chain management and procurement</li>
+                                <li>Quality assurance and quality control</li>
+                                <li>Maintenance and equipment management</li>
+                                <li>Lean manufacturing and continuous improvement (Six Sigma, Kaizen)</li>
+                                <li>Compliance with industry standards (ISO, FDA, etc.)</li>
+                            </ul>
+                            <strong>Core Stakeholders:</strong>
+                            <ul class="example-list">
+                                <li>Plant managers and operations teams</li>
+                                <li>Suppliers and vendors</li>
+                                <li>Customers and distributors</li>
+                                <li>Regulatory agencies</li>
+                            </ul>
+                            <strong>Competitive Positioning:</strong>
+                            <ul class="example-list">
+                                <li>Production capacity and lead times</li>
+                                <li>Quality certifications and standards</li>
+                                <li>Cost efficiency and pricing</li>
+                                <li>Innovation and product development</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">I</span>Information</h3>
+                        <div class="component-content">
+                            <strong>Key Information Types:</strong>
+                            <ul class="example-list">
+                                <li>Bill of Materials (BOM) and product specifications</li>
+                                <li>Production schedules and capacity planning data</li>
+                                <li>Equipment maintenance records and asset information</li>
+                                <li>Quality metrics and defect tracking</li>
+                                <li>Supply chain data and supplier performance</li>
+                            </ul>
+                            <strong>Data Repositories:</strong>
+                            <ul class="example-list">
+                                <li>Manufacturing Execution Systems (MES)</li>
+                                <li>Enterprise Resource Planning (ERP) systems</li>
+                                <li>Product Lifecycle Management (PLM) systems</li>
+                                <li>Computer-Aided Design (CAD) repositories</li>
+                                <li>Quality Management Systems (QMS)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">A</span>Application</h3>
+                        <div class="component-content">
+                            <strong>Current Software Systems:</strong>
+                            <ul class="example-list">
+                                <li>Manufacturing Execution Systems (MES) for production tracking</li>
+                                <li>Enterprise Resource Planning (ERP) for overall operations</li>
+                                <li>Supply Chain Management (SCM) systems</li>
+                                <li>Computer-Aided Design (CAD) and modeling software</li>
+                                <li>Maintenance Management systems (CMMS)</li>
+                                <li>Business Intelligence for analytics and reporting</li>
+                            </ul>
+                            <strong>Emerging Technologies:</strong>
+                            <ul class="example-list">
+                                <li>Industrial IoT for real-time equipment monitoring</li>
+                                <li>Predictive maintenance systems</li>
+                                <li>Robotic Process Automation (RPA)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">T</span>Technology</h3>
+                        <div class="component-content">
+                            <strong>Infrastructure:</strong>
+                            <ul class="example-list">
+                                <li>Industrial control networks and SCADA systems</li>
+                                <li>Manufacturing execution environments</li>
+                                <li>Hybrid cloud for operational data</li>
+                                <li>On-premises systems for critical operations</li>
+                            </ul>
+                            <strong>Devices & Systems:</strong>
+                            <ul class="example-list">
+                                <li>CNC machines and programmable logic controllers (PLC)</li>
+                                <li>Robots and automated assembly systems</li>
+                                <li>Sensors and IoT devices on production lines</li>
+                                <li>Barcode and RFID systems for tracking</li>
+                                <li>Industrial tablets for floor workers</li>
+                                <li>Environmental monitoring systems</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">S</span>Security</h3>
+                        <div class="component-content">
+                            <strong>Regulatory Compliance:</strong>
+                            <ul class="example-list">
+                                <li>ISO 9001 for quality management</li>
+                                <li>OSHA and workplace safety regulations</li>
+                                <li>Industry-specific standards (FDA for pharma, automotive standards)</li>
+                                <li>Environmental compliance regulations</li>
+                            </ul>
+                            <strong>Security Controls:</strong>
+                            <ul class="example-list">
+                                <li>Operational Technology (OT) security for industrial systems</li>
+                                <li>Access controls for production floor equipment</li>
+                                <li>Intellectual property protection for designs and processes</li>
+                                <li>Production data encryption</li>
+                                <li>Network segmentation between IT and OT systems</li>
+                                <li>Audit trails for configuration changes</li>
+                                <li>Physical security for sensitive manufacturing areas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TECHNOLOGY -->
+            <div id="technology" class="industry-section">
+                <div class="industry-header">
+                    <h2>💻 Technology & Software Industry</h2>
+                    <p>Innovation-driven sector focused on product development and digital transformation</p>
+                </div>
+                
+                <div class="components-grid">
+                    <div class="component">
+                        <h3><span class="component-icon">B</span>Business</h3>
+                        <div class="component-content">
+                            <strong>Business Structure & Processes:</strong>
+                            <ul class="example-list">
+                                <li>Product development and software engineering</li>
+                                <li>Agile/Scrum development methodologies</li>
+                                <li>DevOps and continuous integration/deployment (CI/CD)</li>
+                                <li>Sales and customer success management</li>
+                                <li>Technical support and customer support operations</li>
+                                <li>Licensing and subscription management</li>
+                            </ul>
+                            <strong>Core Business Models:</strong>
+                            <ul class="example-list">
+                                <li>SaaS (Software as a Service) with recurring revenue</li>
+                                <li>Perpetual licensing with maintenance fees</li>
+                                <li>Consulting and professional services</li>
+                                <li>Marketplace and ecosystem models</li>
+                            </ul>
+                            <strong>Market Positioning:</strong>
+                            <ul class="example-list">
+                                <li>Technology leadership and innovation</li>
+                                <li>Developer community and ecosystem</li>
+                                <li>Integration capabilities with other platforms</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">I</span>Information</h3>
+                        <div class="component-content">
+                            <strong>Key Information Types:</strong>
+                            <ul class="example-list">
+                                <li>Source code repositories and version control</li>
+                                <li>Product roadmaps and feature backlogs</li>
+                                <li>User analytics and product usage data</li>
+                                <li>Performance metrics and system monitoring data</li>
+                                <li>Customer subscription and licensing data</li>
+                                <li>Bug reports and issue tracking</li>
+                            </ul>
+                            <strong>Data Repositories:</strong>
+                            <ul class="example-list">
+                                <li>Git repositories (GitHub, GitLab, Bitbucket)</li>
+                                <li>Project management tools (Jira, Azure DevOps)</li>
+                                <li>Data warehouses and analytics platforms</li>
+                                <li>CRM systems for customer data</li>
+                                <li>Log aggregation and monitoring systems</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">A</span>Application</h3>
+                        <div class="component-content">
+                            <strong>Current Software Systems:</strong>
+                            <ul class="example-list">
+                                <li>Development tools and IDEs (VS Code, JetBrains)</li>
+                                <li>Continuous Integration/Continuous Deployment (CI/CD) platforms</li>
+                                <li>Cloud platforms (AWS, Azure, Google Cloud)</li>
+                                <li>Issue tracking and project management tools</li>
+                                <li>Customer analytics and telemetry platforms</li>
+                                <li>CRM and billing systems</li>
+                            </ul>
+                            <strong>Architecture Patterns:</strong>
+                            <ul class="example-list">
+                                <li>Microservices and containerization (Docker, Kubernetes)</li>
+                                <li>API-first design</li>
+                                <li>Serverless computing</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">T</span>Technology</h3>
+                        <div class="component-content">
+                            <strong>Infrastructure:</strong>
+                            <ul class="example-list">
+                                <li>Multi-cloud deployments for reliability</li>
+                                <li>Containerized microservices architecture</li>
+                                <li>CDN for global content delivery</li>
+                                <li>Distributed systems and data centers</li>
+                            </ul>
+                            <strong>Devices & Systems:</strong>
+                            <ul class="example-list">
+                                <li>Development workstations and laptops</li>
+                                <li>GPU clusters for AI/ML workloads</li>
+                                <li>High-performance computing resources</li>
+                                <li>IoT devices for connected products</li>
+                                <li>Mobile devices for testing</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">S</span>Security</h3>
+                        <div class="component-content">
+                            <strong>Regulatory Compliance:</strong>
+                            <ul class="example-list">
+                                <li>SOC 2 compliance for security and operations</li>
+                                <li>ISO 27001 for information security</li>
+                                <li>GDPR and data privacy regulations</li>
+                                <li>HIPAA for healthcare-related products</li>
+                            </ul>
+                            <strong>Security Controls:</strong>
+                            <ul class="example-list">
+                                <li>Secure code development practices (SSDLC)</li>
+                                <li>Regular security code reviews and scanning</li>
+                                <li>Penetration testing and vulnerability assessments</li>
+                                <li>End-to-end encryption for data in transit and at rest</li>
+                                <li>Multi-factor authentication for all access</li>
+                                <li>API authentication and rate limiting</li>
+                                <li>Intellectual property protection and DRM</li>
+                                <li>Incident response and breach notification procedures</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- EDUCATION -->
+            <div id="education" class="industry-section">
+                <div class="industry-header">
+                    <h2>🎓 Education Industry</h2>
+                    <p>Student-centric sector focused on learning outcomes and institutional effectiveness</p>
+                </div>
+                
+                <div class="components-grid">
+                    <div class="component">
+                        <h3><span class="component-icon">B</span>Business</h3>
+                        <div class="component-content">
+                            <strong>Business Structure & Processes:</strong>
+                            <ul class="example-list">
+                                <li>Curriculum development and course design</li>
+                                <li>Student enrollment and admissions management</li>
+                                <li>Academic advising and student success services</li>
+                                <li>Faculty hiring and development</li>
+                                <li>Financial aid and student financing</li>
+                                <li>Campus operations and facilities management</li>
+                                <li>Accreditation and compliance requirements</li>
+                            </ul>
+                            <strong>Core Stakeholders:</strong>
+                            <ul class="example-list">
+                                <li>Students and prospective students</li>
+                                <li>Faculty and instructional staff</li>
+                                <li>Alumni and donors</li>
+                                <li>Employers and industry partners</li>
+                                <li>Accrediting bodies and regulators</li>
+                            </ul>
+                            <strong>Competitive Positioning:</strong>
+                            <ul class="example-list">
+                                <li>Academic reputation and rankings</li>
+                                <li>Program offerings and specializations</li>
+                                <li>Student outcomes and employment rates</li>
+                                <li>Financial aid and affordability</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">I</span>Information</h3>
+                        <div class="component-content">
+                            <strong>Key Information Types:</strong>
+                            <ul class="example-list">
+                                <li>Student academic records and transcripts</li>
+                                <li>Course catalogs and degree requirements</li>
+                                <li>Faculty profiles and teaching loads</li>
+                                <li>Financial aid and tuition data</li>
+                                <li>Enrollment and demographic information</li>
+                                <li>Learning outcomes and assessment data</li>
+                            </ul>
+                            <strong>Data Repositories:</strong>
+                            <ul class="example-list">
+                                <li>Student Information Systems (SIS)</li>
+                                <li>Learning Management Systems (LMS) like Canvas or Blackboard</li>
+                                <li>Human Resources Information Systems (HRIS)</li>
+                                <li>Financial systems and accounting software</li>
+                                <li>Institutional research databases</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">A</span>Application</h3>
+                        <div class="component-content">
+                            <strong>Current Software Systems:</strong>
+                            <ul class="example-list">
+                                <li>Student Information Systems (Banner, Ellucian, PeopleSoft)</li>
+                                <li>Learning Management Systems (Canvas, Blackboard, Moodle)</li>
+                                <li>Admissions and enrollment management systems</li>
+                                <li>Financial aid and student accounting systems</li>
+                                <li>HR and payroll systems</li>
+                                <li>Library management systems</li>
+                            </ul>
+                            <strong>Emerging Technologies:</strong>
+                            <ul class="example-list">
+                                <li>Virtual and augmented reality for coursework</li>
+                                <li>Learning analytics and predictive analytics</li>
+                                <li>Synchronous and asynchronous learning platforms</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">T</span>Technology</h3>
+                        <div class="component-content">
+                            <strong>Infrastructure:</strong>
+                            <ul class="example-list">
+                                <li>Campus Wi-Fi and network infrastructure</li>
+                                <li>Cloud hosting for learning management systems</li>
+                                <li>Data centers for student information systems</li>
+                                <li>Lecture halls with AV and streaming capabilities</li>
+                            </ul>
+                            <strong>Devices & Systems:</strong>
+                            <ul class="example-list">
+                                <li>Student laptops and mobile devices</li>
+                                <li>Interactive whiteboards and smart classrooms</li>
+                                <li>Lecture capture systems</li>
+                                <li>Proctoring software for online exams</li>
+                                <li>Lab equipment and specialized software</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">S</span>Security</h3>
+                        <div class="component-content">
+                            <strong>Regulatory Compliance:</strong>
+                            <ul class="example-list">
+                                <li>FERPA (Family Educational Rights and Privacy Act)</li>
+                                <li>GDPR for international student data</li>
+                                <li>Title IX and civil rights compliance</li>
+                                <li>Accreditation standards and requirements</li>
+                            </ul>
+                            <strong>Security Controls:</strong>
+                            <ul class="example-list">
+                                <li>Student record privacy and access controls</li>
+                                <li>Role-based access for faculty, staff, and administrators</li>
+                                <li>Multi-factor authentication for system access</li>
+                                <li>Data encryption for student information in transit and at rest</li>
+                                <li>Audit trails for sensitive record access</li>
+                                <li>DLP (Data Loss Prevention) for sensitive information</li>
+                                <li>Network security and WiFi encryption</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GOVERNMENT -->
+            <div id="government" class="industry-section">
+                <div class="industry-header">
+                    <h2>🏛️ Government & Public Sector</h2>
+                    <p>Mission-driven sector focused on public service, transparency, and citizen engagement</p>
+                </div>
+                
+                <div class="components-grid">
+                    <div class="component">
+                        <h3><span class="component-icon">B</span>Business</h3>
+                        <div class="component-content">
+                            <strong>Business Structure & Processes:</strong>
+                            <ul class="example-list">
+                                <li>Agency mission and public service delivery</li>
+                                <li>Policy development and regulatory compliance</li>
+                                <li>Benefits administration (Social Security, unemployment, etc.)</li>
+                                <li>Licensing and permitting processes</li>
+                                <li>Law enforcement and public safety operations</li>
+                                <li>Infrastructure and transportation management</li>
+                                <li>Emergency response and disaster management</li>
+                            </ul>
+                            <strong>Core Stakeholders:</strong>
+                            <ul class="example-list">
+                                <li>Citizens and residents</li>
+                                <li>Elected officials and government leadership</li>
+                                <li>Interagency partners and other government entities</li>
+                                <li>Contractors and vendors</li>
+                                <li>Media and the public</li>
+                            </ul>
+                            <strong>Unique Challenges:</strong>
+                            <ul class="example-list">
+                                <li>Political dynamics and changing priorities</li>
+                                <li>Legacy system modernization</li>
+                                <li>Budget constraints and fiscal responsibility</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">I</span>Information</h3>
+                        <div class="component-content">
+                            <strong>Key Information Types:</strong>
+                            <ul class="example-list">
+                                <li>Citizen records and vital statistics</li>
+                                <li>Tax and revenue information</li>
+                                <li>Permit and license applications</li>
+                                <li>Crime statistics and incident reports</li>
+                                <li>Infrastructure and asset management data</li>
+                                <li>Budget and appropriations information</li>
+                            </ul>
+                            <strong>Data Repositories:</strong>
+                            <ul class="example-list">
+                                <li>Citizen services portals and databases</li>
+                                <li>Records management systems</li>
+                                <li>GIS (Geographic Information Systems) for mapping</li>
+                                <li>Financial management systems</li>
+                                <li>Enterprise resource planning (ERP) systems</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">A</span>Application</h3>
+                        <div class="component-content">
+                            <strong>Current Software Systems:</strong>
+                            <ul class="example-list">
+                                <li>Government-specific ERP systems</li>
+                                <li>Citizen services portals and websites</li>
+                                <li>Records management and document control systems</li>
+                                <li>Case management systems</li>
+                                <li>GIS and mapping platforms</li>
+                                <li>Financial and budget management systems</li>
+                                <li>Public safety and criminal justice systems</li>
+                            </ul>
+                            <strong>Legacy Systems:</strong>
+                            <ul class="example-list">
+                                <li>Mainframe-based systems for core services</li>
+                                <li>Older database systems</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">T</span>Technology</h3>
+                        <div class="component-content">
+                            <strong>Infrastructure:</strong>
+                            <ul class="example-list">
+                                <li>Government data centers with strict compliance</li>
+                                <li>Secure networks with high availability</li>
+                                <li>Cloud services (GovCloud, Azure Government)</li>
+                                <li>Disaster recovery and business continuity systems</li>
+                            </ul>
+                            <strong>Devices & Systems:</strong>
+                            <ul class="example-list">
+                                <li>Desktop computers for government employees</li>
+                                <li>Mobile devices for field work</li>
+                                <li>Surveillance and monitoring systems</li>
+                                <li>Communication systems (radio, phone)</li>
+                                <li>Public kiosks for citizen services</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">S</span>Security</h3>
+                        <div class="component-content">
+                            <strong>Regulatory Compliance:</strong>
+                            <ul class="example-list">
+                                <li>FISMA (Federal Information Security Management Act)</li>
+                                <li>NIST cybersecurity framework and standards</li>
+                                <li>FedRAMP for cloud services</li>
+                                <li>State and local privacy laws</li>
+                                <li>FOIA (Freedom of Information Act) requirements</li>
+                            </ul>
+                            <strong>Security Controls:</strong>
+                            <ul class="example-list">
+                                <li>Multi-factor authentication for all government systems</li>
+                                <li>Encryption of sensitive and classified information</li>
+                                <li>Role-based access control with clearance levels</li>
+                                <li>Extensive audit trails and logging</li>
+                                <li>Regular security assessments and compliance audits</li>
+                                <li>Cybersecurity incident response capabilities</li>
+                                <li>Data classification and handling protocols</li>
+                                <li>Background checks for system administrators</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ENERGY & UTILITIES -->
+            <div id="energy" class="industry-section">
+                <div class="industry-header">
+                    <h2>⚡ Energy & Utilities Industry</h2>
+                    <p>Critical infrastructure sector focused on reliability, safety, and sustainability</p>
+                </div>
+                
+                <div class="components-grid">
+                    <div class="component">
+                        <h3><span class="component-icon">B</span>Business</h3>
+                        <div class="component-content">
+                            <strong>Business Structure & Processes:</strong>
+                            <ul class="example-list">
+                                <li>Energy generation (fossil fuels, renewables, nuclear)</li>
+                                <li>Transmission and distribution infrastructure</li>
+                                <li>Customer billing and consumption management</li>
+                                <li>Maintenance and asset management</li>
+                                <li>Safety and compliance management</li>
+                                <li>Grid operations and load balancing</li>
+                                <li>Demand forecasting and capacity planning</li>
+                            </ul>
+                            <strong>Core Stakeholders:</strong>
+                            <ul class="example-list">
+                                <li>Residential, commercial, and industrial customers</li>
+                                <li>Regulatory agencies and public utility commissions</li>
+                                <li>Equipment manufacturers and vendors</li>
+                                <li>Employees and contractors</li>
+                            </ul>
+                            <strong>Market Factors:</strong>
+                            <ul class="example-list">
+                                <li>Renewable energy transition and sustainability goals</li>
+                                <li>Grid modernization and smart grid technologies</li>
+                                <li>Energy efficiency and conservation programs</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">I</span>Information</h3>
+                        <div class="component-content">
+                            <strong>Key Information Types:</strong>
+                            <ul class="example-list">
+                                <li>Customer metering and consumption data</li>
+                                <li>Infrastructure asset and equipment information</li>
+                                <li>Grid operations and real-time dispatch data</li>
+                                <li>Weather and forecasting data</li>
+                                <li>Maintenance schedules and work orders</li>
+                                <li>Billing and financial data</li>
+                            </ul>
+                            <strong>Data Repositories:</strong>
+                            <ul class="example-list">
+                                <li>Advanced Metering Infrastructure (AMI) systems</li>
+                                <li>SCADA (Supervisory Control and Data Acquisition) systems</li>
+                                <li>Enterprise resource planning (ERP) systems</li>
+                                <li>Customer information systems (CIS)</li>
+                                <li>GIS for infrastructure mapping</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">A</span>Application</h3>
+                        <div class="component-content">
+                            <strong>Current Software Systems:</strong>
+                            <ul class="example-list">
+                                <li>SCADA and energy management systems</li>
+                                <li>Customer information and billing systems</li>
+                                <li>Work order and maintenance management systems</li>
+                                <li>Asset management systems</li>
+                                <li>Grid operations and dispatch systems</li>
+                                <li>Demand response and demand-side management platforms</li>
+                                <li>GIS systems for infrastructure</li>
+                            </ul>
+                            <strong>Emerging Technologies:</strong>
+                            <ul class="example-list">
+                                <li>Smart meters and IoT sensors</li>
+                                <li>AI for grid optimization and demand forecasting</li>
+                                <li>Distributed energy resources (DER) management</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">T</span>Technology</h3>
+                        <div class="component-content">
+                            <strong>Infrastructure:</strong>
+                            <ul class="example-list">
+                                <li>SCADA networks for real-time grid control</li>
+                                <li>Data centers with redundancy and failover</li>
+                                <li>Wide-area networks (WAN) for multi-site operations</li>
+                                <li>Secure private networks for critical operations</li>
+                            </ul>
+                            <strong>Devices & Systems:</strong>
+                            <ul class="example-list">
+                                <li>Smart meters at customer locations</li>
+                                <li>Sensors and monitoring devices on infrastructure</li>
+                                <li>Transformers and switching equipment</li>
+                                <li>Communication networks for grid control</li>
+                                <li>Mobile devices for field technicians</li>
+                                <li>Generation control systems</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="component">
+                        <h3><span class="component-icon">S</span>Security</h3>
+                        <div class="component-content">
+                            <strong>Regulatory Compliance:</strong>
+                            <ul class="example-list">
+                                <li>NERC CIP (North American Electric Reliability Corporation Critical Infrastructure Protection)</li>
+                                <li>FERC (Federal Energy Regulatory Commission) standards</li>
+                                <li>State utility commission regulations</li>
+                                <li>Environmental regulations and sustainability mandates</li>
+                            </ul>
+                            <strong>Security Controls:</strong>
+                            <ul class="example-list">
+                                <li>Operational Technology (OT) security for critical infrastructure</li>
+                                <li>Network segmentation between IT and OT systems</li>
+                                <li>Multi-factor authentication for critical operations</li>
+                                <li>Encryption of customer data and operational information</li>
+                                <li>Firewalls and intrusion detection systems</li>
+                                <li>Cybersecurity training for all employees</li>
+                                <li>Incident response and recovery procedures</li>
+                                <li>Supply chain security for equipment and software</li>
+                                <li>Physical security for substations and generation facilities</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p><strong>BA Business Knowledge Industry Guide</strong> | Created as a comprehensive resource for Business Analysts</p>
+            <p>This guide covers eight major industries: Healthcare, Finance, Retail, Manufacturing, Technology, Education, Government, and Energy & Utilities</p>
+            <p>Use this as a reference for understanding industry-specific business components, information systems, applications, technology infrastructure, and security requirements.</p>
+        </footer>
+    </div>
+    
+    <script>
+        function showIndustry(industry) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.industry-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(industry).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BA Templates Library - Ready-to-Use Resources</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #b0c4de;
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            color: #0a1628;
+            padding: 50px 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        header p {
+            font-size: 1.15em;
+            opacity: 0.95;
+        }
+        
+        .tagline {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+            margin-top: 10px;
+        }
+        
+        .hero-banner {
+            background: #fff3e0;
+            border: 3px solid #ff9800;
+            padding: 25px;
+            margin: 30px 30px 0 30px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .hero-banner strong {
+            color: #e65100;
+            font-size: 1.1em;
+        }
+        
+        .hero-banner p {
+            margin: 8px 0 0 0;
+            color: #555;
+        }
+        
+        main {
+            padding: 40px 30px;
+        }
+        
+        .template-of-month {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            color: #0a1628;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .template-of-month::before {
+            content: "⭐ TEMPLATE OF THE MONTH ⭐";
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-15deg);
+            background: #ff9800;
+            color: #0a1628;
+            padding: 8px 30px;
+            font-weight: 700;
+            font-size: 0.9em;
+            letter-spacing: 2px;
+        }
+        
+        .template-of-month h2 {
+            margin-top: 20px;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .template-of-month p {
+            font-size: 1.05em;
+            margin-bottom: 15px;
+            opacity: 0.95;
+        }
+        
+        .featured-reason {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #ff9800;
+        }
+        
+        .featured-reason strong {
+            color: #ffeb3b;
+        }
+        
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .template-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .template-card:hover {
+            border-color: #00FFD9;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.25);
+            transform: translateY(-8px);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            color: #0a1628;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .card-icon {
+            font-size: 2.5em;
+        }
+        
+        .card-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            flex: 1;
+            margin-left: 15px;
+        }
+        
+        .difficulty-badge {
+            background: rgba(255,255,255,0.3);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: 600;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card-description {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+        
+        .use-case {
+            background: #f0f7ff;
+            border-left: 4px solid #00FFD9;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            color: #555;
+        }
+        
+        .use-case strong {
+            color: #1565c0;
+            display: block;
+            margin-bottom: 3px;
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+        }
+        
+        .btn-copy {
+            background: #00FFD9;
+            color: #0a1628;
+            flex: 1;
+        }
+        
+        .btn-copy:hover {
+            background: #5568d3;
+            transform: scale(1.05);
+        }
+        
+        .btn-download {
+            background: #4caf50;
+            color: #0a1628;
+            flex: 1;
+        }
+        
+        .btn-download:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+        
+        .btn-preview {
+            background: #ff9800;
+            color: #0a1628;
+            flex: 1;
+        }
+        
+        .btn-preview:hover {
+            background: #e68900;
+            transform: scale(1.05);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #00FFD9;
+            font-weight: bold;
+        }
+        
+        .close-btn:hover {
+            color: #00FF66;
+        }
+        
+        .template-preview {
+            background: #0a1628;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        
+        .tips-section {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .tips-section strong {
+            color: #e65100;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .tips-section ul {
+            margin-left: 20px;
+        }
+        
+        .tips-section li {
+            margin-bottom: 5px;
+            color: #555;
+        }
+        
+        .filter-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-label {
+            font-weight: 600;
+            color: #00FFD9;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #00FFD9;
+            background: white;
+            color: #00FFD9;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            font-size: 0.9em;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #00FFD9;
+            color: #0a1628;
+        }
+        
+        .template-category {
+            margin-bottom: 50px;
+        }
+        
+        .category-title {
+            color: #00FFD9;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #00FFD9;
+        }
+        
+        .copy-feedback {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #4caf50;
+            color: #0a1628;
+            padding: 15px 25px;
+            border-radius: 5px;
+            display: none;
+            z-index: 2000;
+            animation: slideUp 0.3s ease;
+        }
+        
+        .copy-feedback.show {
+            display: block;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #e0e0e0;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .template-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                min-width: unset;
+            }
+            
+            .modal-content {
+                max-width: 95%;
+                padding: 20px;
+            }
+        }
+    
+        /* OMOJO COLOR HIERARCHY FIX */
+        /* Reduce lime intensity on learning modules */
+        
+        /* Headers: Bright cyan only */
+        header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%) !important;
+            color: #00FFD9 !important;
+        }
+        
+        header h1 {
+            color: #00FFD9 !important;
+        }
+        
+        header p {
+            color: #b0c4de !important;
+        }
+        
+        /* Category headers: Cyan + softer accent */
+        .category-header {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%) !important;
+            border: 2px solid #00FFD9 !important;
+        }
+        
+        .category-header h2 {
+            color: #00FFD9 !important;
+        }
+        
+        /* Body background: Dark navy */
+        body {
+            background: #0a1628 !important;
+            color: #b0c4de !important;
+        }
+        
+        .container {
+            background: #0a1628 !important;
+            color: #b0c4de !important;
+        }
+        
+        main {
+            background: #0a1628 !important;
+        }
+        
+        /* Cards: Dark with cyan border */
+        .skill-card, .component, .resource-card, .interview-card, .mistake-card {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%) !important;
+            border-left: 3px solid #00FFD9 !important;
+            color: #b0c4de !important;
+        }
+        
+        .skill-card h3, .component h3, .resource-card h3 {
+            color: #00FFD9 !important;
+        }
+        
+        /* Nav: Keep cyan border, dark background */
+        .nav-container {
+            background: #0a1628 !important;
+            border-bottom: 2px solid #00FFD9 !important;
+        }
+        
+        .nav-btn {
+            background: transparent !important;
+            border: 2px solid #00FFD9 !important;
+            color: #00FFD9 !important;
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            background: #00FFD9 !important;
+            color: #0a1628 !important;
+        }
+        
+        /* Buttons: Lime ONLY for CTAs */
+        button, .btn {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%) !important;
+            color: #0a1628 !important;
+        }
+        
+        /* Text: Light for readability */
+        p, li, span {
+            color: #b0c4de !important;
+        }
+        
+        h1, h2, h3, h4 {
+            color: #00FFD9 !important;
+        }
+
+</style>
+</head>
+<body>
+    <nav style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(10, 22, 40, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid #00FFD9;"><a href="index.html" style="font-size: 1.8em; font-weight: 700; color: #00FFD9; text-decoration: none; letter-spacing: 1px;">TheBAPortal</a><ul style="display: flex; gap: 30px; list-style: none;"><li><a href="index.html#features" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Learning</a></li><li><a href="index.htmlBA_Templates_Artifacts.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Templates</a></li><li><a href="BA_Career_Progression.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Career</a></li><li><a href="community-dashboard.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Community</a></li><li><a href="contact.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Contact</a></li></ul></nav>
+    <div class="container">
+        <header>
+            <h1>📋 BA Templates Library</h1>
+            <p>Professional, Ready-to-Use Templates You Can Customize</p>
+            <p class="tagline">Copy, Download, Customize. Everything Free. Everything Professional.</p>
+        </header>
+        
+        <div class="hero-banner">
+            <strong>🎉 Why Download Expensive Templates When These Are Better & Free?</strong>
+            <p>25+ Professional Templates | Copy-Paste Ready | Interactive Previews | Expert Tips Included</p>
+        </div>
+        
+        <main>
+            <!-- TEMPLATE OF THE MONTH -->
+            <div class="template-of-month">
+                <h2>User Story Template</h2>
+                <p>The foundation of Agile work. Get it right, and your sprints flow smoothly.</p>
+                <div class="featured-reason">
+                    <strong>Why This Month?</strong> Most BAs struggle with acceptance criteria that are too vague or too technical. This template shows you how to write them clearly so developers know EXACTLY what done looks like.
+                </div>
+                <div style="display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap;">
+                    <button class="btn btn-copy" onclick="copyTemplate('user-story-featured')">📋 Copy Template</button>
+                    <button class="btn btn-preview" onclick="openModal('user-story-featured')">👁️ Preview</button>
+                </div>
+            </div>
+            
+            <!-- FILTER SECTION -->
+            <div class="filter-section">
+                <span class="filter-label">Filter by Type:</span>
+                <button class="filter-btn active" onclick="filterTemplates('all')">All</button>
+                <button class="filter-btn" onclick="filterTemplates('agile')">Agile</button>
+                <button class="filter-btn" onclick="filterTemplates('planning')">Planning</button>
+                <button class="filter-btn" onclick="filterTemplates('documentation')">Documentation</button>
+                <button class="filter-btn" onclick="filterTemplates('stakeholder')">Stakeholder</button>
+            </div>
+            
+            <!-- AGILE TEMPLATES -->
+            <div class="template-category" data-category="agile">
+                <div class="category-title">🚀 Agile & Sprint Templates</div>
+                <div class="category-grid">
+                    <!-- User Story -->
+                    <div class="template-card">
+                        <div class="card-header">
+                            <span class="card-icon">📖</span>
+                            <div class="card-title">User Story</div>
+                            <span class="difficulty-badge">Easy</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-description">The building block of Agile. Tells who, what, and why.</div>
+                            <div class="use-case">
+                                <strong>When to use:</strong> Sprint planning, Agile projects, backlog refinement
+                            </div>
+                            <div class="tips-section">
+                                <strong>💡 Pro Tip:</strong>
+                                <ul>
+                                    <li>Keep it small (1-5 story points)</li>
+                                    <li>Acceptance criteria must be testable</li>
+                                    <li>User type should be specific, not generic</li>
+                                </ul>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-copy" onclick="copyTemplate('user-story')">Copy</button>
+                                <button class="btn btn-preview" onclick="openModal('user-story')">Preview</button>
+                                <button class="btn btn-download" onclick="downloadTemplate('user-story')">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sprint Planning Checklist -->
+                    <div class="template-card">
+                        <div class="card-header">
+                            <span class="card-icon">✅</span>
+                            <div class="card-title">Sprint Planning Checklist</div>
+                            <span class="difficulty-badge">Easy</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-description">Never forget what to cover in sprint planning meetings.</div>
+                            <div class="use-case">
+                                <strong>When to use:</strong> At the start of every sprint
+                            </div>
+                            <div class="tips-section">
+                                <strong>💡 Pro Tip:</strong>
+                                <ul>
+                                    <li>Print this and use before every sprint planning</li>
+                                    <li>Takes ~5 minutes to verify everything</li>
+                                    <li>Prevents 80% of sprint problems</li>
+                                </ul>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-copy" onclick="copyTemplate('sprint-checklist')">Copy</button>
+                                <button class="btn btn-preview" onclick="openModal('sprint-checklist')">Preview</button>
+                                <button class="btn btn-download" onclick="downloadTemplate('sprint-checklist')">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sprint Retrospective -->
+                    <div class="template-card">
+                        <div class="card-header">
+                            <span class="card-icon">🔄</span>
+                            <div class="card-title">Sprint Retrospective Template</div>
+                            <span class="difficulty-badge">Medium</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-description">Structure your retros. Get actionable improvements.</div>
+                            <div class="use-case">
+                                <strong>When to use:</strong> End of every sprint (Friday afternoon)
+                            </div>
+                            <div class="tips-section">
+                                <strong>💡 Pro Tip:</strong>
+                                <ul>
+                                    <li>Keep retros to 45 minutes max</li>
+                                    <li>Focus on 1-2 action items, not 10</li>
+                                    <li>Celebrate wins first, then discuss improvements</li>
+                                </ul>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-copy" onclick="copyTemplate('retro')">Copy</button>
+                                <button class="btn btn-preview" onclick="openModal('retro')">Preview</button>
+                                <button class="btn btn-download" onclick="downloadTemplate('retro')">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PLANNING TEMPLATES -->
+            <div class="template-category" data-category="planning">
+                <div class="category-title">🎯 Planning & Discovery Templates</div>
+                <div class="category-grid">
+                    <!-- Requirements Document Template -->
+                    <div class="template-card">
+                        <div class="card-header">
+                            <span class="card-icon">📄</span>
+                            <div class="card-title">Requirements Document</div>
+                            <span class="difficulty-badge">Hard</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-description">Comprehensive specs for Waterfall or detailed planning.</div>
+                            <div class="use-case">
+                                <strong>When to use:</strong> Waterfall projects, fixed-price contracts, complex systems
+                            </div>
+                            <div class="tips-section">
+                                <strong>💡 Pro Tip:</strong>
+                                <ul>
+                                    <li>Get stakeholder sign-off on requirements upfront</li>
+                                    <li>Use requirement IDs (REQ-001) for traceability</li>
+                                    <li>Include non-functional requirements (performance, security)</li>
+                                </ul>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-copy" onclick="copyTemplate('req-doc')">Copy</button>
+                                <button class="btn btn-preview" onclick="openModal('req-doc')">Preview</button>
+                                <button class="btn btn-download" onclick="downloadTemplate('req-doc')">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Business Requirements Document -->
+                    <div class="template-card">
+                        <div class="card-header">
+                            <span class="card-icon">🏢</span>
+                            <div class="card-title">Business Requirements Doc (BRD)</div>
+                            <span class="difficulty-badge">Hard</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-description">What the business needs, not how to build it.</div>
+                            <div class="use-case">
+                                <strong>When to use:</strong> Project kickoff, stakeholder alignment, formal projects
+                            </div>
+                            <div class="tips-section">
+                                <strong>💡 Pro Tip:</strong>
+                                <ul>
+                                    <li>Write for business stakeholders, not technical people</li>
+                                    <li>Focus on business goals and outcomes</li>
+                                    <li>Include success metrics and ROI</li>
+                                </ul>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-copy" onclick="copyTemplate('brd')">Copy</button>
+                                <button class="btn btn-preview" onclick="openModal('brd')">Preview</button>
+                                <button class="btn btn-download" onclick="downloadTemplate('brd')">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Discovery Interview Guide -->
+                    <div class="template-card">
+                        <div class="card-header">
+                            <span class="card-icon">🎤</span>
+                            <div class="card-title">Discovery Interview Guide</div>
+                            <span class="difficulty-badge">Medium</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-description">Questions to ask during requirements gathering.</div>
+                            <div class="use-case">
+                                <strong>When to use:</strong> Project start, stakeholder interviews, requirements phase
+                            </div>
+                            <div class="tips-section">
+                                <strong>💡 Pro Tip:</strong>
+                                <ul>
+                                    <li>Ask open-ended questions first, then specific</li>
+                                    <li>Listen more than you talk (70/30 rule)</li>
+                                    <li>Record interviews (with permission) to review later</li>
+                                </ul>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-copy" onclick="copyTemplate('interview')">Copy</button>
+                                <button class="btn btn-preview" onclick="openModal('interview')">Preview</button>
+                                <button class="btn btn-download" onclick="downloadTemplate('interview')">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DOCUMENTATION TEMPLATES -->
+            <div class="template-category" data-category="documentation">
+                <div class="category-title">📊 Documentation & Analysis Templates</div>
+                <div class="category-grid">
+                    <!-- Use Case Template -->
+                    <div class="template-card">
+                        <div class="card-header">
+                            <span class="card-icon">🎬</span>
+                            <div class="card-title">Use Case Template</div>
+                            <span class="difficulty-badge">Medium</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-description">Detailed actor-system interactions with alternative paths.</div>
+                            <div class="use-case">
+                                <strong>When to use:</strong> Complex workflows, system design, test planning
+                            </div>
+                            <div class="tips-section">
+                                <strong>💡 Pro Tip:</strong>
+                                <ul>
+                                    <li>Include main flow AND alternative/error flows</li>
+                                    <li>Preconditions and postconditions matter</li>
+                                    <li>Use for test case creation</li>
+                                </ul>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-copy" onclick="copyTemplate('use-case')">Copy</button>
+                                <button class="btn btn-preview" onclick="openModal('use-case')">Preview</button>
+                                <button class="btn btn-download" onclick="downloadTemplate('use-case')">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Test Plan Template -->
+                    <div class="template-card">
+                        <div class="card-header">
+                            <span class="card-icon">✅</span>
+                            <div class="card-title">Test Plan Template</div>
+                            <span class="difficulty-badge">Hard</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-description">Comprehensive testing strategy and approach.</div>
+                            <div class="use-case">
+                                <strong>When to use:</strong> Before UAT, large projects, mission-critical systems
+                            </div>
+                            <div class="tips-section">
+                                <strong>💡 Pro Tip:</strong>
+                                <ul>
+                                    <li>Define success criteria upfront</li>
+                                    <li>Map test cases back to requirements</li>
+                                    <li>Include regression testing for existing features</li>
+                                </ul>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-copy" onclick="copyTemplate('test-plan')">Copy</button>
+                                <button class="btn btn-preview" onclick="openModal('test-plan')">Preview</button>
+                                <button class="btn btn-download" onclick="downloadTemplate('test-plan')">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Business Rules Template -->
+                    <div class="template-card">
+                        <div class="card-header">
+                            <span class="card-icon">⚖️</span>
+                            <div class="card-title">Business Rules Matrix</div>
+                            <span class="difficulty-badge">Medium</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-description">Capture all business logic in one place.</div>
+                            <div class="use-case">
+                                <strong>When to use:</strong> Complex systems, pricing logic, compliance rules
+                            </div>
+                            <div class="tips-section">
+                                <strong>💡 Pro Tip:</strong>
+                                <ul>
+                                    <li>Give each rule a unique ID (BR-001)</li>
+                                    <li>Explain the "why" behind the rule</li>
+                                    <li>Link to related requirements</li>
+                                </ul>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-copy" onclick="copyTemplate('business-rules')">Copy</button>
+                                <button class="btn btn-preview" onclick="openModal('business-rules')">Preview</button>
+                                <button class="btn btn-download" onclick="downloadTemplate('business-rules')">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- STAKEHOLDER TEMPLATES -->
+            <div class="template-category" data-category="stakeholder">
+                <div class="category-title">👥 Stakeholder & Communication Templates</div>
+                <div class="category-grid">
+                    <!-- RACI Matrix -->
+                    <div class="template-card">
+                        <div class="card-header">
+                            <span class="card-icon">👤</span>
+                            <div class="card-title">RACI Matrix Template</div>
+                            <span class="difficulty-badge">Easy</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-description">Clarify roles: Responsible, Accountable, Consulted, Informed.</div>
+                            <div class="use-case">
+                                <strong>When to use:</strong> Project kickoff, prevent role confusion, large teams
+                            </div>
+                            <div class="tips-section">
+                                <strong>💡 Pro Tip:</strong>
+                                <ul>
+                                    <li>Only ONE person should be Accountable per task</li>
+                                    <li>Share RACI with team to align expectations</li>
+                                    <li>Update if roles change mid-project</li>
+                                </ul>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-copy" onclick="copyTemplate('raci')">Copy</button>
+                                <button class="btn btn-preview" onclick="openModal('raci')">Preview</button>
+                                <button class="btn btn-download" onclick="downloadTemplate('raci')">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Status Report Template -->
+                    <div class="template-card">
+                        <div class="card-header">
+                            <span class="card-icon">📈</span>
+                            <div class="card-title">Weekly Status Report</div>
+                            <span class="difficulty-badge">Easy</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-description">Keep stakeholders informed with consistent updates.</div>
+                            <div class="use-case">
+                                <strong>When to use:</strong> Weekly stakeholder updates, executive visibility
+                            </div>
+                            <div class="tips-section">
+                                <strong>💡 Pro Tip:</strong>
+                                <ul>
+                                    <li>Keep it to 1 page (executive summary style)</li>
+                                    <li>Lead with key milestones and issues</li>
+                                    <li>Use red/yellow/green for status</li>
+                                </ul>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-copy" onclick="copyTemplate('status-report')">Copy</button>
+                                <button class="btn btn-preview" onclick="openModal('status-report')">Preview</button>
+                                <button class="btn btn-download" onclick="downloadTemplate('status-report')">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Stakeholder Communication Plan -->
+                    <div class="template-card">
+                        <div class="card-header">
+                            <span class="card-icon">📢</span>
+                            <div class="card-title">Stakeholder Communication Plan</div>
+                            <span class="difficulty-badge">Hard</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-description">Structured approach to keep everyone informed.</div>
+                            <div class="use-case">
+                                <strong>When to use:</strong> Complex projects, many stakeholders, high visibility
+                            </div>
+                            <div class="tips-section">
+                                <strong>💡 Pro Tip:</strong>
+                                <ul>
+                                    <li>Different stakeholders need different info</li>
+                                    <li>Tailor frequency to stakeholder type</li>
+                                    <li>Include format (email, meeting, dashboard)</li>
+                                </ul>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-copy" onclick="copyTemplate('comm-plan')">Copy</button>
+                                <button class="btn btn-preview" onclick="openModal('comm-plan')">Preview</button>
+                                <button class="btn btn-download" onclick="downloadTemplate('comm-plan')">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p><strong>BA Templates Library</strong> | Professional Templates Ready to Customize</p>
+            <p>All templates are free to use, modify, and share. No attribution required (but appreciated!).</p>
+            <p>These are real templates used in real projects by professional BAs.</p>
+        </footer>
+    </div>
+    
+    <!-- MODALS FOR PREVIEWS -->
+    <div id="previewModal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+    
+    <!-- COPY FEEDBACK -->
+    <div class="copy-feedback" id="copyFeedback">
+        ✓ Template copied to clipboard!
+    </div>
+    
+    <script>
+        const templates = {
+            'user-story': {
+                title: 'User Story Template',
+                content: `AS A [USER TYPE]
+I WANT TO [ACTION/FEATURE]
+SO THAT [BUSINESS VALUE/BENEFIT]
+
+ACCEPTANCE CRITERIA:
+✓ Criterion 1: [Specific testable condition]
+✓ Criterion 2: [Specific testable condition]
+✓ Criterion 3: [Specific testable condition]
+
+NOTES:
+- Any relevant context
+- Dependencies on other stories
+- Known constraints
+
+ESTIMATE: [Story Points]`
+            },
+            'user-story-featured': {
+                title: 'User Story Template (Featured)',
+                content: `AS A [USER TYPE]
+I WANT TO [ACTION/FEATURE]
+SO THAT [BUSINESS VALUE/BENEFIT]
+
+ACCEPTANCE CRITERIA:
+✓ Criterion 1: [Specific testable condition]
+✓ Criterion 2: [Specific testable condition]
+✓ Criterion 3: [Specific testable condition]
+
+NOTES:
+- Any relevant context
+- Dependencies on other stories
+- Known constraints
+
+ESTIMATE: [Story Points]`
+            },
+            'sprint-checklist': {
+                title: 'Sprint Planning Checklist',
+                content: `SPRINT PLANNING CHECKLIST
+
+☐ Backlog is refined (top items have enough detail)
+☐ Team capacity calculated (vacation, training, etc.)
+☐ Previous sprint retro items addressed
+☐ Stories have acceptance criteria
+☐ Team understands story dependencies
+☐ Story points align with team velocity
+☐ Sprint goal defined clearly
+☐ Any blocking issues identified and escalated
+☐ Team committed to sprint goals
+☐ Definition of Done reviewed and agreed
+
+Notes: _______________________`
+            },
+            'retro': {
+                title: 'Sprint Retrospective Template',
+                content: `SPRINT RETROSPECTIVE
+
+WHAT WENT WELL ✓
+- [Success 1]
+- [Success 2]
+- [Success 3]
+
+WHAT DIDN'T GO WELL ✗
+- [Issue 1]
+- [Issue 2]
+- [Issue 3]
+
+WHAT WE'LL IMPROVE
+1. [Action item 1] - Owner: [Name]
+2. [Action item 2] - Owner: [Name]
+3. [Action item 3] - Owner: [Name]
+
+APPRECIATION SHOUT-OUTS
+- [Person/Team] for [specific contribution]
+- [Person/Team] for [specific contribution]`
+            },
+            'req-doc': {
+                title: 'Requirements Document Template',
+                content: `REQUIREMENTS DOCUMENT
+
+1. EXECUTIVE SUMMARY
+[High-level overview of what's being built and why]
+
+2. BUSINESS GOALS
+- Goal 1: [Specific, measurable]
+- Goal 2: [Specific, measurable]
+
+3. FUNCTIONAL REQUIREMENTS
+FR-001: [User can do X]
+FR-002: [System validates Y]
+FR-003: [Data stored as Z]
+
+4. NON-FUNCTIONAL REQUIREMENTS
+NFR-001: System must load in < 2 seconds
+NFR-002: Support 1000+ concurrent users
+NFR-003: Uptime 99.9%
+
+5. CONSTRAINTS & ASSUMPTIONS
+- [Technical constraints]
+- [Business constraints]
+- [What we're assuming is true]
+
+6. ACCEPTANCE CRITERIA
+✓ [Test case 1]
+✓ [Test case 2]
+✓ [Test case 3]`
+            },
+            'brd': {
+                title: 'Business Requirements Document (BRD)',
+                content: `BUSINESS REQUIREMENTS DOCUMENT (BRD)
+
+PROJECT NAME: [X]
+DATE: [Date]
+PREPARED BY: [BA Name]
+
+1. BUSINESS OVERVIEW
+Current Situation: [What's happening now]
+Problem: [What's broken/inefficient]
+Opportunity: [What could improve]
+
+2. BUSINESS OBJECTIVES
+Objective 1: [Specific, measurable outcome]
+Success Metric: [How we measure]
+
+3. TARGET USERS/STAKEHOLDERS
+- [User type 1]: [Their needs]
+- [User type 2]: [Their needs]
+
+4. BUSINESS REQUIREMENTS
+BR-001: [Specific business need]
+BR-002: [Specific business need]
+
+5. EXPECTED BENEFITS
+Financial: [Cost savings/revenue increase]
+Operational: [Time saved/efficiency gains]
+Strategic: [Competitive advantage]
+
+6. SUCCESS METRICS
+Metric 1: [Current state] → [Target state]
+Metric 2: [Current state] → [Target state]`
+            },
+            'interview': {
+                title: 'Discovery Interview Guide',
+                content: `DISCOVERY INTERVIEW GUIDE
+
+WARM-UP
+"Tell me about your role and what you do."
+"What are your main responsibilities?"
+
+UNDERSTAND CURRENT STATE
+"Walk me through how you currently [process]?"
+"What works well in this process?"
+"What frustrates you most?"
+
+IDENTIFY PAIN POINTS
+"How much time do you spend on [task]?"
+"If you could change one thing, what would it be?"
+"What information do you wish you had?"
+
+EXPLORE REQUIREMENTS
+"If we built a system to [help with X], what would you want it to do?"
+"What would success look like?"
+"Any features that would save you time?"
+
+UNDERSTAND CONSTRAINTS
+"Are there any limitations we should know about?"
+"Any systems this needs to work with?"
+"Any compliance requirements?"
+
+CLOSE
+"Is there anything else I should know?"
+"Can I follow up if questions come up?"
+"Who else should I talk to?"`
+            },
+            'use-case': {
+                title: 'Use Case Template',
+                content: `USE CASE: [UC-001 Name]
+
+ACTOR: [Who performs this action]
+
+PRECONDITIONS: [What must be true before]
+- [Condition 1]
+- [Condition 2]
+
+MAIN FLOW:
+1. [Step 1]
+2. [Step 2]
+3. [Step 3]
+4. [System responds with: X]
+5. [Actor does: Y]
+
+ALTERNATIVE FLOW (If condition X):
+At step 3: If [condition], then:
+3a. [Alternative action]
+3b. [Alternative action]
+
+POSTCONDITIONS: [State after use case completes]
+- [Result 1]
+- [Result 2]
+
+NOTES:
+- Any assumptions
+- Any dependencies
+- Error handling approach`
+            },
+            'test-plan': {
+                title: 'Test Plan Template',
+                content: `TEST PLAN
+
+PROJECT: [Project Name]
+PREPARED BY: [QA Lead/BA]
+DATE: [Date]
+
+1. SCOPE
+What's included: [Features/components being tested]
+What's excluded: [Out of scope items]
+
+2. TEST STRATEGY
+Testing types: [Unit, integration, UAT, etc.]
+Test environment: [Dev, staging, production-like]
+
+3. TEST PHASES
+Phase 1 (Dev Testing): [Timeline, what to test]
+Phase 2 (UAT): [Timeline, who tests]
+Phase 3 (Regression): [Timeline]
+
+4. SUCCESS CRITERIA
+✓ 100% of critical path working
+✓ < 5 defects per feature
+✓ All business rules validated
+✓ Performance meets requirements
+
+5. RISKS & EXIT CRITERIA
+Risk: [If X, then we'll Y]
+Exit Criteria: When we stop testing and go live
+
+6. TEST SCHEDULE
+Week 1: [Activities]
+Week 2: [Activities]
+Week 3: [Activities]`
+            },
+            'business-rules': {
+                title: 'Business Rules Matrix',
+                content: `BUSINESS RULES MATRIX
+
+RULE ID | RULE NAME | DESCRIPTION | CONDITION | ACTION | EXCEPTION | OWNER
+BR-001  | [Name]    | [What rule] | [When]    | [Then] | [Exception] | [Owner]
+BR-002  | [Name]    | [What rule] | [When]    | [Then] | [Exception] | [Owner]
+BR-003  | [Name]    | [What rule] | [When]    | [Then] | [Exception] | [Owner]
+
+DETAILED RULES:
+
+BR-001: [Rule Name]
+Description: [What the business rule does]
+Logic: IF [condition] THEN [action]
+Exception: [What happens if X]
+Affected Systems: [Which systems implement this]
+Owner: [Business owner]`
+            },
+            'raci': {
+                title: 'RACI Matrix Template',
+                content: `RACI MATRIX
+
+TASK/DECISION | PROJECT MGR | BA | DEV LEAD | QA | STAKEHOLDER
+Requirements  | C            | R/A| C        | C  | C
+Design Review | I            | C  | R/A      | C  | C
+Development   | I            | I  | R/A      | I  | I
+Testing       | I            | C  | I        | R/A| C
+UAT           | C            | C  | I        | C  | R/A
+Go-Live       | A            | C  | C        | C  | I
+
+R = Responsible (does the work)
+A = Accountable (final authority)
+C = Consulted (provides input)
+I = Informed (kept in loop)`
+            },
+            'status-report': {
+                title: 'Weekly Status Report',
+                content: `WEEKLY STATUS REPORT
+
+PROJECT: [Project Name]
+WEEK ENDING: [Date]
+REPORTING: [BA Name]
+STATUS: 🟢 GREEN / 🟡 YELLOW / 🔴 RED
+
+KEY HIGHLIGHTS
+✓ [Major milestone completed]
+✓ [Key decision made]
+✓ [Team achievement]
+
+ON TRACK
+- [Activity 1]: Complete
+- [Activity 2]: In Progress
+- [Activity 3]: 75% done
+
+AT RISK ⚠️
+- [Issue 1]: Impact: [What], Resolution: [How]
+- [Issue 2]: Impact: [What], Resolution: [How]
+
+UPCOMING (Next Week)
+- [Planned activity 1]
+- [Planned activity 2]
+- [Planned activity 3]
+
+METRICS
+Timeline: On schedule
+Budget: On budget
+Scope: No changes
+
+Questions/Help Needed: [X]`
+            },
+            'comm-plan': {
+                title: 'Stakeholder Communication Plan',
+                content: `STAKEHOLDER COMMUNICATION PLAN
+
+STAKEHOLDER | INTEREST LEVEL | INFO NEEDED | FREQUENCY | METHOD | OWNER
+CFO         | High          | Budget/ROI  | Monthly   | Email  | BA
+VP Sales    | High          | Features    | Weekly    | Meeting| PM
+Support Mgr | Medium        | Status      | Bi-weekly | Email  | BA
+Dev Lead    | High          | Blocker/Dec | Daily     | Standup| PM
+Customers   | Medium        | Updates     | Monthly   | Email  | Mktg
+
+COMMUNICATION CALENDAR
+Week 1-4: Executive briefing (ROI, timeline)
+Weekly: Developer standups
+Bi-weekly: Full team sync
+Monthly: Customer newsletter
+
+ESCALATION PATH
+Issue Severity 1: Escalate to [Person]
+Issue Severity 2: Escalate to [Person]
+Issue Severity 3: Escalate to [Person]`
+            }
+        };
+        
+        function copyTemplate(templateId) {
+            const template = templates[templateId];
+            if (!template) return;
+            
+            navigator.clipboard.writeText(template.content).then(() => {
+                const feedback = document.getElementById('copyFeedback');
+                feedback.classList.add('show');
+                setTimeout(() => {
+                    feedback.classList.remove('show');
+                }, 3000);
+            });
+        }
+        
+        function openModal(templateId) {
+            const template = templates[templateId];
+            if (!template) return;
+            
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <h2>${template.title}</h2>
+                <p style="color: #666; margin: 15px 0;">Preview - Copy the text below to use in your projects</p>
+                <div class="template-preview">${template.content}</div>
+                <button class="btn btn-copy" onclick="copyTemplate('${templateId}')" style="margin-top: 15px;">📋 Copy to Clipboard</button>
+            `;
+            
+            document.getElementById('previewModal').classList.add('active');
+        }
+        
+        function closeModal() {
+            document.getElementById('previewModal').classList.remove('active');
+        }
+        
+        function downloadTemplate(templateId) {
+            const template = templates[templateId];
+            if (!template) return;
+            
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(template.content));
+            element.setAttribute('download', template.title.replace(/ /g, '_') + '.txt');
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+        
+        function filterTemplates(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const categories = document.querySelectorAll('.template-category');
+            categories.forEach(cat => {
+                if (category === 'all' || cat.dataset.category === category) {
+                    cat.style.display = 'block';
+                } else {
+                    cat.style.display = 'none';
+                }
+            });
+        }
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('previewModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheBAPortal - BA Learning Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            background: #0a1628;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 255, 200, 0.1);
+        }
+        
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #00ffc8;
+            text-decoration: none;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logo:hover {
+            color: #00e6b0;
+            text-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #b0c4de;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            color: #00ffc8;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 40px 20px;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 255, 200, 0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            max-width: 900px;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 255, 200, 0.1);
+            border: 1px solid #00ffc8;
+            color: #00ffc8;
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+            font-weight: 600;
+            animation: fadeInDown 0.8s ease;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-size: 4.5em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00ffc8 0%, #64d8e8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease 0.2s both;
+            line-height: 1.2;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero p {
+            font-size: 1.4em;
+            color: #b0c4de;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+            line-height: 1.8;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+        
+        .btn {
+            padding: 16px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #00ffc8 0%, #00d9a3 100%);
+            color: #0a1628;
+            box-shadow: 0 10px 30px rgba(0, 255, 200, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 255, 200, 0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #00ffc8;
+            border: 2px solid #00ffc8;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(0, 255, 200, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #1a3a52 0%, #0a1628 100%);
+            padding: 80px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        
+        .stat {
+            animation: slideUp 0.8s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: 800;
+            color: #00ffc8;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1em;
+            color: #b0c4de;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 100px 40px;
+            background: #0a1628;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 3em;
+            font-weight: 800;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #00ffc8 0%, #64d8e8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%);
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .feature-card:hover {
+            border-color: #00ffc8;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 255, 200, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.6em;
+            color: #00ffc8;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .feature-card p {
+            color: #b0c4de;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .learn-more {
+            color: #00ffc8;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .learn-more:hover {
+            transform: translateX(5px);
+        }
+        
+        /* Diagram Placeholders */
+        .diagrams-section {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #1a3a52 0%, #0a1628 100%);
+        }
+        
+        .templates-title {
+            text-align: center;
+            font-size: 2.8em;
+            font-weight: 800;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #00ffc8 0%, #64d8e8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .diagram-card {
+            background: linear-gradient(135deg, #0f2a3d 0%, #1a3a52 100%);
+            border: 2px dashed rgba(0, 255, 200, 0.4);
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .diagram-card:hover {
+            border-color: #00ffc8;
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%);
+            box-shadow: 0 10px 30px rgba(0, 255, 200, 0.15);
+        }
+        
+        .diagram-placeholder {
+            width: 100%;
+            height: 250px;
+            background: rgba(0, 255, 200, 0.05);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 3em;
+        }
+        
+        .diagram-card h4 {
+            font-size: 1.5em;
+            color: #00ffc8;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        
+        .diagram-card p {
+            color: #b0c4de;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .diagram-status {
+            display: inline-block;
+            background: rgba(0, 255, 200, 0.1);
+            color: #00ffc8;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #00ffc8 0%, #00d9a3 100%);
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.8em;
+            color: #0a1628;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        
+        .cta-section p {
+            font-size: 1.2em;
+            color: #0a1628;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            background: #0a1628;
+            color: #00ffc8;
+            padding: 16px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(10, 22, 40, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: #0a1628;
+            color: #b0c4de;
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid rgba(0, 255, 200, 0.2);
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+        }
+        
+        footer a {
+            color: #00ffc8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            
+            .hero p {
+                font-size: 1.1em;
+            }
+            
+            .section-title {
+                font-size: 2em;
+            }
+            
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">TheBAPortal</a>
+        <ul class="nav-links">
+            <li><a href="#features">Learning</a></li>
+            <li><a href="BA_Templates_Artifacts.html">Templates</a></li>
+            <li><a href="BA_Career_Progression.html">Career</a></li>
+                        <li><a href="FAQ.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🚀 Real World BA Knowledge</div>
+            <h1>Master Business Analysis</h1>
+            <p>
+                From junior analyst to BA leader. Learn real-world BA work with practical knowledge, 
+                interactive diagrams.
+            </p>
+            <div class="hero-cta">
+                <a href="BA_Career_Progression.html" class="btn btn-primary">Find Your BA Level →</a>
+                <a href="#features" class="btn btn-secondary">Explore Content</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat">
+            <div class="stat-number">14</div>
+            <div class="stat-label">Learning Modules</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">19</div>
+            <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">5</div>
+            <div class="stat-label">Major Industries</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Practical Content</div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">What You'll Master</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🏢</div>
+                <h3>Industry Knowledge</h3>
+                <p>Understand 8 major business sectors: banking, energy, telecom, healthcare, retail, tech, non-profit, and government.</p>
+                <a href="BA_Business_Knowledge_Industry_Guide.html" class="learn-more">Explore Industries →</a>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🛠️</div>
+                <h3>BA Fundamentals</h3>
+                <p>Master documentation, artifacts, skills, and competencies. Learn what every BA needs to know and do.</p>
+                <a href="BA_Documentation_Artifacts.html" class="learn-more">Learn Fundamentals →</a>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Real Case Study</h3>
+                <p>Follow a complete BA project from discovery to launch. See real decisions, challenges, and solutions.</p>
+                <a href="BA_Case_Study_Portal.html" class="learn-more">Read Case Study →</a>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Interview Prep</h3>
+                <p>Tough interview questions with real answers. Learn how experienced BAs think and respond.</p>
+                <a href="BA_Interview_Prep_Guide.html" class="learn-more">Get Interview Ready →</a>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">❌</div>
+                <h3>Lessons Learned</h3>
+                <p>Learn from 10 real BA mistakes. Understand what went wrong and how to prevent it.</p>
+                <a href="BA_Mistakes_to_Avoid.html" class="learn-more">Avoid Mistakes →</a>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Career Path</h3>
+                <p>Understand progression from junior to lead. Discover your level, skills needed, and next moves.</p>
+                <a href="BA_Career_Progression.html" class="learn-more">Plan Your Path →</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Templates Section -->
+    <section class="diagrams-section" id="diagrams">
+        <h2 class="templates-title">BA Templates & Resources (Coming Soon)</h2>
+        <p style="text-align: center; color: #b0c4de; margin-bottom: 60px; font-size: 1.1em;">
+            Visio diagrams showing real-world BA documentation. You'll replace these with your own later.
+        </p>
+        <div class="diagram-grid">
+            <div class="diagram-card">
+                <div class="diagram-placeholder">📊</div>
+                <h4>Process Flow Diagram</h4>
+                <p>Visual representation of business processes, workflows, and system interactions. Shows how work flows from start to finish.</p>
+                <span class="diagram-status">Placeholder for Visio</span>
+            </div>
+            
+            <div class="diagram-card">
+                <div class="diagram-placeholder">🔄</div>
+                <h4>Use Case Diagram</h4>
+                <p>Actors, use cases, and system boundaries. Shows what users can do with the system and how they interact.</p>
+                <span class="diagram-status">Placeholder for Visio</span>
+            </div>
+            
+            <div class="diagram-card">
+                <div class="diagram-placeholder">🏊</div>
+                <h4>Swimlane Diagram</h4>
+                <p>Cross-functional flowchart showing responsibilities across departments. Clear visualization of who does what.</p>
+                <span class="diagram-status">Placeholder for Visio</span>
+            </div>
+            
+            <div class="diagram-card">
+                <div class="diagram-placeholder">🔗</div>
+                <h4>Entity Relationship</h4>
+                <p>Database structure and data relationships. How data connects and flows through systems.</p>
+                <span class="diagram-status">Placeholder for Visio</span>
+            </div>
+            
+            <div class="diagram-card">
+                <div class="diagram-placeholder">📈</div>
+                <h4>System Architecture</h4>
+                <p>High-level system design, components, and integrations. How all pieces work together.</p>
+                <span class="diagram-status">Placeholder for Visio</span>
+            </div>
+            
+            <div class="diagram-card">
+                <div class="diagram-placeholder">🎯</div>
+                <h4>Data Flow Diagram</h4>
+                <p>Movement of data through systems and processes. Shows data sources, transformations, and destinations.</p>
+                <span class="diagram-status">Placeholder for Visio</span>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Advance Your BA Career?</h2>
+        <p>Start with finding your current level. Then dive into the content that matches your goals.</p>
+        <a href="BA_Career_Progression.html" class="cta-button">Find Your Level Now →</a>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p><strong>TheBAPortal</strong> - The BA Learning Portal</p>
+        <p>Professional development for Business Analysts at every stage</p>
+        <p>
+            <a href="About_the_Author.html">About</a> | 
+            <a href="contact.html">Contact</a> | 
+            <a href="BA_Career_Progression.html">Mentoring</a>
+        </p>
+        <p style="margin-top: 20px; font-size: 0.9em;">
+            © 2025 TheBAPortal. Built with passion for BA excellence.
+        </p>
+    </footer>
+</body>
+</html>

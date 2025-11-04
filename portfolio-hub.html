@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheBAPortal - Business Analyst Learning Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #b0c4de;
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+            padding: 60px 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        header p {
+            font-size: 1.25em;
+            opacity: 0.95;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        
+        main {
+            padding: 50px 30px;
+        }
+        
+        .intro-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .intro-section h2 {
+            color: #00FFD9;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        .intro-section p {
+            font-size: 1.05em;
+            color: #555;
+            max-width: 900px;
+            margin: 0 auto 15px;
+            line-height: 1.8;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        
+        .portfolio-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .portfolio-card:hover {
+            border-color: #00FFD9;
+            transform: translateY(-10px);
+            box-shadow: 0 8px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .card-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .card-title {
+            font-size: 1.35em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .card-subtitle {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .card-description {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        
+        .card-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95em;
+        }
+        
+        .card-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .mentoring-cta {
+            background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+            color: #0a1628;
+            padding: 50px 30px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 50px 0;
+        }
+        
+        .mentoring-cta h3 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .mentoring-cta p {
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            opacity: 0.95;
+            line-height: 1.6;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .mentoring-btn {
+            display: inline-block;
+            background: white;
+            color: #2e7d32;
+            padding: 16px 36px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            font-size: 1.05em;
+        }
+        
+        .mentoring-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cta-section {
+            text-align: center;
+            background: #f0f7ff;
+            border: 2px solid #00FFD9;
+            padding: 40px 30px;
+            border-radius: 10px;
+            margin: 60px 0;
+        }
+        
+        .cta-section h2 {
+            color: #00FFD9;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .cta-section p {
+            color: #555;
+            font-size: 1.05em;
+            margin-bottom: 30px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            font-size: 1em;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #00FFD9;
+            border: 2px solid #00FFD9;
+        }
+        
+        .btn-secondary:hover {
+            background: #00FFD9;
+            color: #0a1628;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        footer p {
+            margin-bottom: 12px;
+            font-size: 0.95em;
+        }
+        
+        .footer-links {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .footer-links a {
+            color: #0a1628;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.9em;
+            transition: all 0.2s ease;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+            opacity: 0.8;
+        }
+        
+        .contact-footer {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            font-size: 0.9em;
+        }
+        
+        .contact-footer a {
+            color: #0a1628;
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2em;
+            }
+            
+            main {
+                padding: 30px 15px;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 TheBAPortal</h1>
+            <p>Real World BA Knowledge. Practical Insights. Actual Impact.</p>
+            <p class="tagline">A comprehensive learning portal for Business Analysts at every level</p>
+        </header>
+        
+        <main>
+            <div class="intro-section">
+                <h2>Master Business Analysis</h2>
+                <p>
+                    Whether you're starting your BA career, preparing for interviews, or looking to deepen your expertise, 
+                    TheBAPortal provides practical, real-world knowledge built with proven expertise across banking, 
+                    non-profits, education, telecoms, and energy.
+                </p>
+                <p>
+                    No theory without practice. No frameworks without examples. Just honest, actionable BA knowledge.
+                </p>
+            </div>
+            
+            <div class="portfolio-grid">
+                <!-- 1: Industry Knowledge -->
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <div class="card-icon">🏢</div>
+                        <div class="card-title">Industry Knowledge</div>
+                        <div class="card-subtitle">8 Business Sectors</div>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">
+                            Understand business structures, information needs, and unique challenges across major industries. 
+                            Critical context for any BA role.
+                        </p>
+                        <a href="BA_Business_Knowledge_Industry_Guide.html" class="card-button">Explore Industries →</a>
+                    </div>
+                </div>
+                
+                <!-- 2: Project Types -->
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <div class="card-icon">📊</div>
+                        <div class="card-title">Project Types</div>
+                        <div class="card-subtitle">8 Project Categories</div>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">
+                            Learn the types of projects BAs work on. Know what to expect and how to approach planning.
+                        </p>
+                        <a href="BA_Project_Types_Guide.html" class="card-button">See Project Types →</a>
+                    </div>
+                </div>
+                
+                <!-- 3: Documentation & Artifacts -->
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <div class="card-icon">📋</div>
+                        <div class="card-title">Documentation</div>
+                        <div class="card-subtitle">8 Key Deliverables</div>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">
+                            Master the artifacts BAs create. These are your primary work products and how you communicate with stakeholders.
+                        </p>
+                        <a href="BA_Documentation_Artifacts.html" class="card-button">Master Artifacts →</a>
+                    </div>
+                </div>
+                
+                <!-- 4: Skills & Competencies -->
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <div class="card-icon">🎯</div>
+                        <div class="card-title">Skills</div>
+                        <div class="card-subtitle">Technical to Leadership</div>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">
+                            Build the diverse skill set required to be an excellent BA. Technical, analytical, and communication skills.
+                        </p>
+                        <a href="BA_Skills_Competencies.html" class="card-button">Build Skills →</a>
+                    </div>
+                </div>
+                
+                <!-- 5: Case Study -->
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <div class="card-icon">📚</div>
+                        <div class="card-title">Case Study</div>
+                        <div class="card-subtitle">Real Project Scenario</div>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">
+                            Follow a complete BA project from discovery to launch. See how all pieces fit together in realistic scenarios.
+                        </p>
+                        <a href="BA_Case_Study_Portal.html" class="card-button">Read Case Study →</a>
+                    </div>
+                </div>
+                
+                <!-- 6: Agile vs Waterfall -->
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <div class="card-icon">⚖️</div>
+                        <div class="card-title">Agile vs Waterfall</div>
+                        <div class="card-subtitle">Deep Comparison</div>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">
+                            Understand both methodologies deeply. When to use each. How BA work differs across approaches.
+                        </p>
+                        <a href="Agile_vs_Waterfall_DeepDive.html" class="card-button">Compare →</a>
+                    </div>
+                </div>
+                
+                <!-- 7: Templates Library -->
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <div class="card-icon">🛠️</div>
+                        <div class="card-title">Templates</div>
+                        <div class="card-subtitle">12 Ready to Use</div>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">
+                            Interactive templates for user stories, requirements docs, process maps, RACI matrices, and more. Copy and customize.
+                        </p>
+                        <a href="BA_Templates_Library.html" class="card-button">Use Templates →</a>
+                    </div>
+                </div>
+                
+                <!-- 8: A Day in the Life -->
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <div class="card-icon">📅</div>
+                        <div class="card-title">A Day in the Life</div>
+                        <div class="card-subtitle">Real BA Experience</div>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">
+                            Walk through an actual day as a BA. The real challenges, frustrations, wins, and why this work matters.
+                        </p>
+                        <a href="A_Day_in_the_Life_of_BA.html" class="card-button">Experience It →</a>
+                    </div>
+                </div>
+                
+                <!-- 9: Free Resources -->
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <div class="card-icon">📚</div>
+                        <div class="card-title">Free Resources</div>
+                        <div class="card-subtitle">Curated Learning</div>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">
+                            Best free courses, communities, tools, blogs, and resources. No paywalls. Real value for BAs everywhere.
+                        </p>
+                        <a href="Free_Resources_Hub.html" class="card-button">Discover Resources →</a>
+                    </div>
+                </div>
+                
+                <!-- 10: BA Mistakes -->
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <div class="card-icon">❌</div>
+                        <div class="card-title">Mistakes to Avoid</div>
+                        <div class="card-subtitle">10 Real Lessons</div>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">
+                            Learn from actual project failures. 10 common BA mistakes with real stories and how to prevent them.
+                        </p>
+                        <a href="BA_Mistakes_to_Avoid.html" class="card-button">Learn Lessons →</a>
+                    </div>
+                </div>
+                
+                <!-- 11: Interview Prep -->
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <div class="card-icon">🎯</div>
+                        <div class="card-title">Interview Prep</div>
+                        <div class="card-subtitle">Tough Questions Answered</div>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">
+                            Real interview questions with sample answers showing how experienced BAs think. Behavioral, technical, and scenario questions.
+                        </p>
+                        <a href="BA_Interview_Prep_Guide.html" class="card-button">Get Ready →</a>
+                    </div>
+                </div>
+                
+                <!-- 12: Career Progression -->
+                <div class="portfolio-card">
+                    <div class="card-header">
+                        <div class="card-icon">🚀</div>
+                        <div class="card-title">Career Progression</div>
+                        <div class="card-subtitle">Junior to Lead</div>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">
+                            Interactive career paths. Understand skills at each level, salary ranges, and your next move. Take the quiz to find your level.
+                        </p>
+                        <a href="BA_Career_Progression.html" class="card-button">Plan Your Path →</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MENTORING CTA -->
+            <div class="mentoring-cta">
+                <h3>🤝 Looking for BA Mentoring?</h3>
+                <p>
+                    I mentor BAs at every level. Whether you're starting out, preparing for interviews, or looking to grow into senior roles, 
+                    I can help you navigate the challenges and accelerate your career.
+                </p>
+                <p>
+                    Reach out with questions, portfolio reviews, career advice, or just to discuss BA strategies.
+                </p>
+                <a href="contact.html" class="mentoring-btn">Get in Touch →</a>
+            </div>
+            
+            <!-- CTA SECTION -->
+            <div class="cta-section">
+                <h2>Where Should You Start?</h2>
+                <p>Choose based on your goals or start from the beginning</p>
+                <div class="cta-buttons">
+                    <a href="BA_Business_Knowledge_Industry_Guide.html" class="btn btn-primary">Start Learning</a>
+                    <a href="BA_Career_Progression.html" class="btn btn-secondary">Find Your Level</a>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p><strong>TheBAPortal</strong> - Real World BA Knowledge</p>
+            <p>
+                A comprehensive learning portal built with proven methodology across banking, 
+                non-profits, education, telecoms, and energy sectors.
+            </p>
+            
+            <div class="footer-links">
+                <a href="About_the_Author.html">Building Your BA Path</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            
+            <div class="contact-footer">
+                <p>Questions? Ideas? Want to mentor together?</p>
+                <p><a href="contact.html">thebaportal@gmail.com</a></p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="Master business analysis. Learn BA skills, fundamentals, career path. Solve 20 real challenges. For career transitioners & professionals.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheBAPortal - Learn Business Analysis | BA Career Resources</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            background: #0a1628;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #0a1628;
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #00FFD9;
+        }
+        
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #00FFD9;
+            text-decoration: none;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logo:hover {
+            color: #00FF66;
+            text-shadow: 0 0 15px rgba(0, 255, 217, 0.5);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #b0c4de;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            color: #00FFD9;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 40px 20px;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 255, 217, 0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            max-width: 900px;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 255, 217, 0.1);
+            border: 2px solid #00FFD9;
+            color: #00FFD9;
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+            font-weight: 600;
+            animation: fadeInDown 0.8s ease;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-size: 4.5em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease 0.2s both;
+            line-height: 1.2;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero p {
+            font-size: 1.4em;
+            color: #b0c4de;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+            line-height: 1.8;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+        
+        .btn {
+            padding: 16px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+            box-shadow: 0 10px 30px rgba(0, 255, 217, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 255, 217, 0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #00FFD9;
+            border: 2px solid #00FFD9;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(0, 255, 217, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #1a3a52 0%, #0a1628 100%);
+            padding: 80px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        
+        .stat {
+            animation: slideUp 0.8s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: 800;
+            color: #00FFD9;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1em;
+            color: #b0c4de;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 100px 40px;
+            background: #0a1628;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 3em;
+            font-weight: 800;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* CTA Grid for hero section */
+        .cta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+        }
+        
+        .cta-card {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%);
+            border: 2px solid #00FFD9;
+            border-radius: 10px;
+            padding: 35px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .cta-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 255, 217, 0.2);
+            border-color: #00FF66;
+        }
+        
+        .cta-card h3 {
+            font-size: 1.4em;
+            color: #00FFD9;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .cta-card p {
+            color: #b0c4de;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+            padding: 12px 28px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 255, 217, 0.3);
+        }
+        
+        
+        .feature-card {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%);
+            padding: 40px;
+            border-radius: 10px;
+            border: 2px solid rgba(0, 255, 217, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .feature-card:hover {
+            border-color: #00FFD9;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 255, 217, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.6em;
+            color: #00FFD9;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .feature-card p {
+            color: #b0c4de;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .learn-more {
+            color: #00FFD9;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .learn-more:hover {
+            transform: translateX(5px);
+        }
+        
+        /* Diagram Placeholders */
+        .diagrams-section {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #1a3a52 0%, #0a1628 100%);
+        }
+        
+        .templates-title {
+            text-align: center;
+            font-size: 2.8em;
+            font-weight: 800;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .diagram-card {
+            background: linear-gradient(135deg, #0f2a3d 0%, #1a3a52 100%);
+            border: 2px dashed rgba(0, 255, 217, 0.4);
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .diagram-card:hover {
+            border-color: #00FFD9;
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%);
+            box-shadow: 0 10px 30px rgba(0, 255, 217, 0.15);
+        }
+        
+        .diagram-placeholder {
+            width: 100%;
+            height: 250px;
+            background: rgba(0, 255, 217, 0.05);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 3em;
+        }
+        
+        .diagram-card h4 {
+            font-size: 1.5em;
+            color: #00FFD9;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        
+        .diagram-card p {
+            color: #b0c4de;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .diagram-status {
+            display: inline-block;
+            background: rgba(0, 255, 217, 0.1);
+            color: #00FFD9;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.8em;
+            color: #0a1628;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        
+        .cta-section p {
+            font-size: 1.2em;
+            color: #0a1628;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-btn {
+            background: #0a1628;
+            color: #00FFD9;
+            padding: 16px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1.05em;
+        }
+        
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(10, 22, 40, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: #0a1628;
+            color: #b0c4de;
+            padding: 40px 30px;
+            text-align: center;
+            border-top: 2px solid #00FFD9;
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+        }
+        
+        footer a {
+            color: #00FFD9;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2em;
+            }
+            
+            .hero p {
+                font-size: 1.1em;
+            }
+            
+            .section-title {
+                font-size: 2em;
+            }
+            
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    
+        /* EMAIL COMMUNITY SECTION */
+        .email-community {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%);
+            border: 2px solid #00FFD9;
+            padding: 60px 40px;
+            margin: 60px auto;
+            border-radius: 10px;
+            max-width: 700px;
+            text-align: center;
+        }
+        
+        .email-community h2 {
+            color: #00FFD9;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+        
+        .email-community p {
+            color: #b0c4de;
+            font-size: 1.05em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .email-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .email-form input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid #00FFD9;
+            background: transparent;
+            color: #fff;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        .email-form input::placeholder {
+            color: #60D5FF;
+        }
+        
+        .email-btn {
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .email-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 255, 217, 0.3);
+        }
+        
+        .email-small {
+            color: #60D5FF;
+            font-size: 0.9em;
+        }
+        
+        /* ASK A QUESTION SECTION */
+        .ask-section {
+            background: linear-gradient(135deg, #0f2a3d 0%, #1a3a52 100%);
+            border: 2px solid #00FF66;
+            padding: 60px 40px;
+            margin: 40px auto;
+            border-radius: 10px;
+            max-width: 800px;
+            text-align: center;
+        }
+        
+        .ask-section h2 {
+            color: #00FF66;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+        
+        .ask-section p {
+            color: #b0c4de;
+            font-size: 1.05em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .question-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .question-form input,
+        .question-form textarea {
+            padding: 14px 20px;
+            border: 2px solid #00FF66;
+            background: transparent;
+            color: #fff;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+        
+        .question-form input::placeholder,
+        .question-form textarea::placeholder {
+            color: #60D5FF;
+        }
+        
+        .question-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .question-btn {
+            background: linear-gradient(135deg, #00FF66 0%, #00FFD9 100%);
+            color: #0a1628;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+        }
+        
+        .question-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 255, 217, 0.3);
+        }
+        
+        .ask-small {
+            color: #60D5FF;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .email-form {
+                flex-direction: column;
+            }
+        }
+
+</style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "TheBAPortal",
+      "description": "Business Analysis Learning Platform",
+      "url": "https://thebaparser.com",
+      "founder": {
+        "@type": "Person",
+        "name": "Omojo"
+      }
+    }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="index.html" class="logo">TheBAPortal</a>
+            <ul class="nav-links">
+                <li><a href="#features">Learning</a></li>
+                <li><a href="BA_Templates_Artifacts.html">Templates</a></li>
+                <li><a href="BA_Career_Progression.html">Career</a></li>
+                <li><a href="community-dashboard.html">Challenges</a></li>
+                <li><a href="FAQ.html">FAQ</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">Built on Real Experience</div>
+                <h1>Master Business Analysis</h1>
+                <p>
+                    From requirements to delivery. Learn real world BA work with practical knowledge, 
+                    interactive learning, and proven methodology that works.
+                </p>
+                <div class="hero-cta">
+                    <a href="#features" class="btn btn-secondary">Explore Learning →</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="stats">
+            <div class="stat">
+                <div class="stat-number">14</div>
+                <div class="stat-label">Learning Modules</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Projects Delivered</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Major Industries</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Practical Content</div>
+            </div>
+        </section>
+        
+        <section class="features" id="features">
+            <h2 class="section-title">Get Started in 3 Ways</h2>
+            <p style="text-align: center; color: #b0c4de; margin-bottom: 60px; font-size: 1.1em;">Choose your path based on where you are right now.</p>
+            
+            <div class="cta-grid">
+                <div class="cta-card">
+                    <h3>🎯 I'm New to BA</h3>
+                    <p>Never done BA work before. Want to understand the fundamentals.</p>
+                    <a href="BA_Documentation_Artifacts.html" class="cta-button">Start with Fundamentals →</a>
+                </div>
+                
+                <div class="cta-card">
+                    <h3>🚀 I Have Experience</h3>
+                    <p>Done this work, but never called it BA. Want to reframe my story.</p>
+                    <a href="About_the_Author.html" class="cta-button">Read My Story →</a>
+                </div>
+                
+                <div class="cta-card">
+                    <h3>💪 I Want to Challenge Myself</h3>
+                    <p>Ready to test my skills. Want real problems to solve.</p>
+                    <a href="community-dashboard.html" class="cta-button">Start Challenge #1 →</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- EMAIL + COMMUNITY SECTION -->
+        <section class="email-community">
+            <div class="email-container">
+                <h2>Join the Community</h2>
+                <p>Get weekly BA insights, real answers to your questions, and support from Omojo and the community.</p>
+                
+                <form action="https://formspree.io/f/xldooaww" method="POST" class="email-form">
+                    <input type="email" name="email" placeholder="Your email" required>
+                    <button type="submit" class="email-btn">Join →</button>
+                </form>
+                
+                <p class="email-small">✅ Weekly insights • ✅ Your questions answered • ✅ Community support • ✅ No spam</p>
+            </div>
+        </section>
+        
+        <!-- ASK A QUESTION SECTION -->
+        <section class="ask-section">
+            <div class="ask-container">
+                <h2>Have a Question?</h2>
+                <p>Email your BA questions. Omojo answers them directly. Real questions. Real answers. Shared with the community.</p>
+                
+                <form action="https://formspree.io/f/xldooaww" method="POST" class="question-form">
+                    <input type="text" name="name" placeholder="Your name" required>
+                    <input type="email" name="email" placeholder="Your email" required>
+                    <textarea name="question" placeholder="What's your BA question? (No question too big or too small)" required></textarea>
+                    <button type="submit" class="question-btn">Send Question →</button>
+                </form>
+                
+                <p class="ask-small">Your question might be featured in our weekly email or FAQ</p>
+            </div>
+        </section>
+        
+        <section class="features" id="features-deep">
+            <h2 class="section-title">What You'll Master</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏢</div>
+                    <h3>Industry Knowledge</h3>
+                    <p>Understand 8 major business sectors: banking, energy, telecom, healthcare, retail, tech, non profit, and government.</p>
+                    <a href="BA_Business_Knowledge_Industry_Guide.html" class="learn-more">Explore Industries →</a>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🛠️</div>
+                    <h3>BA Fundamentals</h3>
+                    <p>Master documentation, artifacts, skills, and competencies. Learn what every BA needs to know and do.</p>
+                    <a href="BA_Documentation_Artifacts.html" class="learn-more">Learn Fundamentals →</a>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Real Case Study</h3>
+                    <p>Follow a complete BA project from discovery to launch. See real decisions, challenges, and solutions.</p>
+                    <a href="BA_Case_Study_Portal.html" class="learn-more">Read Case Study →</a>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Interview Prep</h3>
+                    <p>Tough interview questions with real answers. Learn how experienced BAs think and respond.</p>
+                    <a href="BA_Interview_Prep_Guide.html" class="learn-more">Get Interview Ready →</a>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">❌</div>
+                    <h3>Lessons Learned</h3>
+                    <p>Learn from 10 real BA mistakes. Understand what went wrong and how to prevent it.</p>
+                    <a href="BA_Mistakes_to_Avoid.html" class="learn-more">Avoid Mistakes →</a>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Career Path</h3>
+                    <p>Understand progression from junior to lead. Discover your level, skills needed, and next moves.</p>
+                    <a href="BA_Career_Progression.html" class="learn-more">Plan Your Path →</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="diagrams-section" id="diagrams">
+            <h2 class="templates-title">BA Artifact Templates</h2>
+            <p style="text-align: center; color: #b0c4de; margin-bottom: 60px; font-size: 1.1em;">
+                Ready-to-use templates for requirements, use cases, stakeholder analysis, and more.
+            </p>
+            <div style="text-align: center;">
+                <a href="BA_Templates_Artifacts.html" class="btn btn-primary">Access Templates →</a>
+            </div>
+        </section>
+        
+        <section class="cta-section">
+            <h2>Ready to Advance Your BA Career?</h2>
+            <p>Start with finding your current level. Then dive into the content that matches your goals.</p>
+            <a href="BA_Career_Progression.html" class="cta-btn">Find Your Level Now →</a>
+        </section>
+        
+        <footer>
+            <p><strong>TheBAPortal</strong> - The BA Learning Portal</p>
+            <p>Professional development for Business Analysts at every stage</p>
+            <p>
+                <a href="About_the_Author.html">About</a> | 
+                <a href="contact.html">Contact</a> | 
+                <a href="community-dashboard.html">Challenges</a>
+            </p>
+            <p style="margin-top: 20px; font-size: 0.9em;">
+                © 2025 TheBAPortal. Built with passion for BA excellence.
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

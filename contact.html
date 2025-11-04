@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - TheBAPortal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            background: #0a1628;
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #00FFD9;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #00FFD9;
+            text-decoration: none;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logo:hover {
+            color: #00FF66;
+            text-shadow: 0 0 15px rgba(0, 255, 217, 0.5);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            color: #b0c4de;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            color: #00FFD9;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+        
+        /* Hero */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 1.1em;
+            color: #b0c4de;
+        }
+        
+        /* Form */
+        .contact-form {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%);
+            border: 2px solid #00FFD9;
+            border-radius: 10px;
+            padding: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #00FFD9;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #00FFD9;
+            border-radius: 5px;
+            background: rgba(0, 255, 217, 0.05);
+            color: #fff;
+            font-family: inherit;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(0, 255, 217, 0.3);
+            background: rgba(0, 255, 217, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #b0c4de;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 1.05em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(0, 255, 217, 0.3);
+        }
+        
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+        
+        /* Footer */
+        footer {
+            background: #0a1628;
+            color: #b0c4de;
+            padding: 40px 30px;
+            text-align: center;
+            border-top: 2px solid #00FFD9;
+            margin-top: 80px;
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+        }
+        
+        footer a {
+            color: #00FFD9;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8em;
+            }
+            
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .container {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">TheBAPortal</a>
+        <ul class="nav-links">
+            <li><a href="index.html#features">Learning</a></li>
+            <li><a href="BA_Templates_Artifacts.html">Templates</a></li>
+            <li><a href="BA_Career_Progression.html">Career</a></li>
+            <li><a href="community-dashboard.html">Challenges</a></li>
+                        <li><a href="FAQ.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <!-- Hero -->
+        <section class="hero">
+            <h1>Get In Touch</h1>
+            <p>Questions about BA work, the portal, or just want to chat? Send a message.</p>
+        </section>
+        
+        <!-- Contact Form -->
+        <form class="contact-form" action="https://formspree.io/f/xldooaww" method="POST">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" placeholder="What's this about?" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Tell me what's on your mind..." required></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+        
+        <p style="text-align: center; margin-top: 30px; color: #b0c4de;">
+            Or email directly: <a href="contact.html" style="color: #00FFD9;">thebaportal@gmail.com</a>
+        </p>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <p><strong>TheBAPortal</strong> - The BA Learning Portal</p>
+        <p>Professional development for Business Analysts at every stage</p>
+        <p>
+            <a href="About_the_Author.html">About</a> | 
+            <a href="contact.html">Contact</a> | 
+            <a href="community-dashboard.html">Challenges</a>
+        </p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="Common business analyst questions answered. Learn BA fundamentals, career tips, best practices from experienced BA.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BA FAQ | Business Analyst Questions Answered by Omojo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #b0c4de;
+            background: #0a1628;
+            line-height: 1.6;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(10, 22, 40, 0.95);
+            border-bottom: 2px solid #00FFD9;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #00FFD9;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #b0c4de;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #00FFD9;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            color: #00FFD9;
+            margin-bottom: 15px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            color: #b0c4de;
+        }
+        
+        .faq-section {
+            margin-bottom: 50px;
+        }
+        
+        .faq-category {
+            color: #00FF66;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        
+        .faq-item {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%);
+            border: 1px solid #00FFD9;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            border-color: #00FF66;
+            box-shadow: 0 5px 15px rgba(0, 255, 217, 0.1);
+        }
+        
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            color: #00FFD9;
+            font-size: 1.1em;
+        }
+        
+        .faq-toggle {
+            color: #00FF66;
+            font-size: 1.5em;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item.open .faq-toggle {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            display: none;
+            margin-top: 15px;
+            color: #b0c4de;
+            line-height: 1.8;
+        }
+        
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+        
+        .faq-answer p {
+            margin-bottom: 12px;
+        }
+        
+        .faq-answer ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .faq-answer li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        .faq-answer li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #00FF66;
+        }
+        
+        .question-prompt {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%);
+            border: 2px solid #00FFD9;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .question-prompt h3 {
+            color: #00FFD9;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .question-prompt p {
+            color: #b0c4de;
+            margin-bottom: 25px;
+        }
+        
+        .question-btn {
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .question-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        footer {
+            background: #0a1628;
+            color: #b0c4de;
+            padding: 40px 30px;
+            text-align: center;
+            border-top: 2px solid #00FFD9;
+            margin-top: 60px;
+        }
+        
+        footer a {
+            color: #00FFD9;
+            text-decoration: none;
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a Business Analyst, really?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Business Analyst bridges the gap between business needs and technical solutions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a certification to be a BA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Skills matter more than certifications. What matters is your ability to solve problems."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">TheBAPortal</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Learning</a></li>
+            <li><a href="BA_Templates_Artifacts.html">Templates</a></li>
+            <li><a href="BA_Career_Progression.html">Career</a></li>
+            <li><a href="community-dashboard.html">Challenges</a></li>
+                        <li><a href="FAQ.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Frequently Asked Questions</h1>
+            <p>Real questions from the community. Real answers from Omojo.</p>
+        </div>
+        
+        <!-- BA FUNDAMENTALS -->
+        <div class="faq-section">
+            <div class="faq-category">BA Fundamentals</div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What is a Business Analyst, really?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>A Business Analyst is someone who understands problems deeply and translates them into solutions. You bridge the gap between "what the business needs" and "what gets built."</p>
+                    <p>You ask the right questions, gather requirements, define what success looks like, and make sure the solution actually solves the problem.</p>
+                    <p>It's not a technical role. It's not a business role. It's BOTH. That's what makes it powerful.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Do I need a certification to be a BA?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>No. Certifications are nice but not required.</p>
+                    <p>What MATTERS:</p>
+                    <ul>
+                        <li>Can you ask the right questions?</li>
+                        <li>Can you understand complex problems?</li>
+                        <li>Can you communicate clearly?</li>
+                        <li>Can you deliver solutions that work?</li>
+                    </ul>
+                    <p>If you can do these things, you're a BA. The title and cert follow the skill, not the other way around.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What's the difference between requirements and user stories?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>Requirements:</strong> High-level what needs to happen. "The system must track inventory in real-time."</p>
+                    <p><strong>User Stories:</strong> Small, specific pieces. "As a store manager, I want to see current inventory on my phone, so I can order stock before it runs out."</p>
+                    <p>Requirements = big picture. User stories = one feature at a time. Both matter.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CAREER & GROWTH -->
+        <div class="faq-section">
+            <div class="faq-category">Career & Growth</div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>I have 5 years of experience but no BA title. Can I transition?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes. Absolutely yes.</p>
+                    <p>If you've been:</p>
+                    <ul>
+                        <li>Analyzing workflows</li>
+                        <li>Gathering requirements</li>
+                        <li>Bridging technical and business teams</li>
+                        <li>Solving problems across departments</li>
+                    </ul>
+                    <p>You've been doing BA work. You just need to reframe your experience and package it correctly.</p>
+                    <p>That's exactly what TheBAPortal teaches you to do.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What's the salary outlook for BAs?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Depends on: experience, location, industry, company size.</p>
+                    <p>Range: $60K-$150K+ depending on all these factors.</p>
+                    <p>Tech/Finance pay more. Non-profit/smaller companies pay less. Senior BAs earn significantly more.</p>
+                    <p>The real wealth is in the value you create, not just the title. Focus on skills first, salary follows.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What skills matter most for a BA?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>Top 5:</strong></p>
+                    <ul>
+                        <li>Communication (most important)</li>
+                        <li>Problem-solving</li>
+                        <li>Active listening</li>
+                        <li>Documentation</li>
+                        <li>Understanding stakeholders</li>
+                    </ul>
+                    <p>Technical skills are secondary. You can learn tools. You can't really teach someone to listen or think clearly.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ARTIFACTS & DELIVERABLES -->
+        <div class="faq-section">
+            <div class="faq-category">Artifacts & Deliverables</div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How do I write a good requirements document?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>Structure that works:</strong></p>
+                    <ul>
+                        <li>Executive Summary (what problem are we solving)</li>
+                        <li>Stakeholders (who cares about this)</li>
+                        <li>Current State (how does it work now)</li>
+                        <li>Functional Requirements (what the system must do)</li>
+                        <li>Non-Functional Requirements (performance, security, scale)</li>
+                        <li>Success Criteria (how will we know it worked)</li>
+                    </ul>
+                    <p>Be specific. Avoid vague language. Make it testable. If a dev can't build it based on your requirements, rewrite.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What's the difference between Functional and Non-Functional Requirements?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>Functional (FR):</strong> What the system DOES. Features. Actions. "Users can reset their password."</p>
+                    <p><strong>Non-Functional (NFR):</strong> HOW it performs. "Password reset must complete in under 2 seconds." "System must handle 1M users simultaneously."</p>
+                    <p>Functional = behavior. Non-Functional = performance/quality. Both are critical.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How many wireframes do I really need?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Depends on complexity. But start with the critical flows.</p>
+                    <p><strong>Minimum:</strong></p>
+                    <ul>
+                        <li>Home/Dashboard</li>
+                        <li>Main workflow screen</li>
+                        <li>Error states</li>
+                        <li>Success state</li>
+                    </ul>
+                    <p>Don't over-design. Wireframes show structure, not beauty. Get feedback EARLY, not after 50 wireframes.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CHALLENGES & STRUGGLES -->
+        <div class="faq-section">
+            <div class="faq-category">Challenges & Struggles</div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How do I handle stakeholders who have conflicting needs?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>Step 1:</strong> Understand each stakeholder's perspective separately. Don't let them influence each other yet.</p>
+                    <p><strong>Step 2:</strong> Document all requirements. Show them in writing where conflicts exist.</p>
+                    <p><strong>Step 3:</strong> Bring them together. Show them the conflicts. Make THEM choose priorities.</p>
+                    <p><strong>Step 4:</strong> Document the decision. Make it clear what you're building and what you're NOT.</p>
+                    <p>Your job isn't to make everyone happy. It's to make the conflicts visible and documented. Then let the business decide.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What do I do when requirements keep changing?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Changes happen. But document them.</p>
+                    <p><strong>Process:</strong></p>
+                    <ul>
+                        <li>New requirement comes in</li>
+                        <li>Document it clearly</li>
+                        <li>Show impact: "This changes X and Y, adds Z hours"</li>
+                        <li>Get approval before you proceed</li>
+                        <li>Update your requirements doc</li>
+                    </ul>
+                    <p>The key: Don't just absorb changes. Make them visible. Make the trade-offs clear. Then decide.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PROMPT FOR MORE QUESTIONS -->
+        <div class="question-prompt">
+            <h3>Your Question Here?</h3>
+            <p>Don't see your question answered? Email Omojo directly.</p>
+            <p>Real questions get real answers. Your question might be featured on this page.</p>
+            <a href="mailto:thebaportal@gmail.com?subject=BA Question" class="question-btn">Email Your Question →</a>
+        </div>
+    </div>
+    
+    <footer>
+        <p><strong>TheBAPortal</strong> - Community-powered BA learning</p>
+        <p>Questions? Insights? <a href="index.html#email-section">Join the community</a></p>
+    </footer>
+    
+    <script>
+        // FAQ Toggle
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>

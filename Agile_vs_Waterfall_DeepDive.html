@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agile vs. Waterfall: Deep Dive</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #b0c4de;
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .nav-container {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-bottom: 2px solid #00FFD9;
+        }
+        
+        .nav-title {
+            font-size: 0.9em;
+            color: #00FFD9;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-btn {
+            padding: 10px 16px;
+            background: white;
+            border: 2px solid #00FFD9;
+            color: #00FFD9;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.85em;
+        }
+        
+        .nav-btn:hover {
+            background: #00FFD9;
+            color: #0a1628;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn.active {
+            background: #00FFD9;
+            color: #0a1628;
+        }
+        
+        main {
+            padding: 40px 30px;
+        }
+        
+        .methodology-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .methodology-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+        
+        .section-header .tagline {
+            font-size: 1.05em;
+            opacity: 0.95;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        
+        .content-card {
+            border-left: 5px solid #00FFD9;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .content-card h3 {
+            color: #00FFD9;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-icon {
+            width: 35px;
+            height: 35px;
+            background: #00FFD9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a1628;
+            font-weight: bold;
+            font-size: 1.1em;
+            flex-shrink: 0;
+        }
+        
+        .card-inner {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .subsection {
+            margin-bottom: 20px;
+        }
+        
+        .subsection-title {
+            color: #00FF66;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .comparison-table th {
+            background: #00FFD9;
+            color: #0a1628;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            font-size: 0.9em;
+        }
+        
+        .comparison-table tr:nth-child(even) td {
+            background: #f9f9f9;
+        }
+        
+        .agile-row {
+            background: #e8f5e9 !important;
+        }
+        
+        .waterfall-row {
+            background: #e3f2fd !important;
+        }
+        
+        .info-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .info-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+            font-size: 0.95em;
+        }
+        
+        .info-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #00FFD9;
+            font-weight: bold;
+        }
+        
+        .example-box {
+            background: #0a1628;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+        
+        .example-title {
+            color: #00FF66;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .example-text {
+            color: #555;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        .timeline {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .timeline-item:not(:last-child):before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 40px;
+            width: 2px;
+            height: 30px;
+            background: #00FFD9;
+        }
+        
+        .timeline-marker {
+            width: 32px;
+            height: 32px;
+            background: #00FFD9;
+            border-radius: 50%;
+            color: #0a1628;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85em;
+            flex-shrink: 0;
+            margin-right: 15px;
+        }
+        
+        .timeline-content {
+            flex: 1;
+        }
+        
+        .timeline-content strong {
+            color: #00FF66;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-content p {
+            color: #555;
+            font-size: 0.9em;
+            margin: 0;
+        }
+        
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .pros {
+            background: #e8f5e9;
+            border-left: 4px solid #2e7d32;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .cons {
+            background: #ffebee;
+            border-left: 4px solid #d32f2f;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .pros-cons-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .pros-cons ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .pros-cons li {
+            font-size: 0.9em;
+            margin-bottom: 5px;
+            padding-left: 15px;
+            position: relative;
+            color: #555;
+        }
+        
+        .pros-cons li:before {
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .pros li:before {
+            content: "✓";
+            color: #2e7d32;
+        }
+        
+        .cons li:before {
+            content: "✗";
+            color: #d32f2f;
+        }
+        
+        .decision-tree {
+            background: white;
+            border: 2px solid #00FFD9;
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+        
+        .decision-question {
+            background: #0a1628;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #00FF66;
+        }
+        
+        .decision-answer {
+            padding: 8px 0 8px 15px;
+            border-left: 3px solid #00FFD9;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 0.9em;
+        }
+        
+        .scenario-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        
+        .scenario-title {
+            color: #e65100;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .scenario-content {
+            color: #555;
+            font-size: 0.95em;
+        }
+        
+        .ba-perspective {
+            background: #e3f2fd;
+            border-left: 4px solid #00FFD9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        
+        .ba-perspective-title {
+            color: #1565c0;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .ba-perspective-content {
+            color: #555;
+            font-size: 0.95em;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #e0e0e0;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            nav {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            main {
+                padding: 20px 15px;
+            }
+            
+            .content-card {
+                padding: 15px;
+            }
+            
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(10, 22, 40, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid #00FFD9;"><a href="index.html" style="font-size: 1.8em; font-weight: 700; color: #00FFD9; text-decoration: none; letter-spacing: 1px;">TheBAPortal</a><ul style="display: flex; gap: 30px; list-style: none;"><li><a href="index.html#features" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Learning</a></li><li><a href="index.htmlBA_Templates_Artifacts.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Templates</a></li><li><a href="BA_Career_Progression.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Career</a></li><li><a href="community-dashboard.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Community</a></li><li><a href="contact.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Contact</a></li></ul></nav>
+    <div class="container">
+        <header>
+            <h1>⚖️ Agile vs. Waterfall: Deep Dive</h1>
+            <p>Understanding Two Fundamentally Different Approaches to Project Delivery</p>
+        </header>
+        
+        <div class="nav-container">
+            <div class="nav-title">Select a Topic</div>
+            <nav>
+                <button class="nav-btn active" onclick="showSection('fundamentals')">Fundamentals</button>
+                <button class="nav-btn" onclick="showSection('comparison')">Head-to-Head Comparison</button>
+                <button class="nav-btn" onclick="showSection('agile-deep')">Agile Deep Dive</button>
+                <button class="nav-btn" onclick="showSection('waterfall-deep')">Waterfall Deep Dive</button>
+                <button class="nav-btn" onclick="showSection('real-examples')">Real Examples</button>
+                <button class="nav-btn" onclick="showSection('decision')">Decision Framework</button>
+                <button class="nav-btn" onclick="showSection('hybrid')">Hybrid Approaches</button>
+            </nav>
+        </div>
+        
+        <main>
+            <!-- FUNDAMENTALS -->
+            <div id="fundamentals" class="methodology-section active">
+                <div class="section-header">
+                    <h2>🎯 Fundamentals: The Core Difference</h2>
+                    <p class="tagline">What separates Agile and Waterfall at the philosophical level</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3><span class="card-icon">💧</span>Waterfall: Linear & Sequential</h3>
+                        <div class="card-inner">
+                            <p style="margin-bottom: 15px;"><strong>Core Philosophy:</strong> "Plan everything upfront, execute the plan, deliver at the end."</p>
+                            <p style="margin-bottom: 15px;">Waterfall is like building a house:</p>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">1</div>
+                                    <div class="timeline-content">
+                                        <strong>Requirements</strong>
+                                        <p>Design complete blueprints (all details locked in)</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">2</div>
+                                    <div class="timeline-content">
+                                        <strong>Design</strong>
+                                        <p>Create detailed architectural plans</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">3</div>
+                                    <div class="timeline-content">
+                                        <strong>Development</strong>
+                                        <p>Build following the plan exactly</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">4</div>
+                                    <div class="timeline-content">
+                                        <strong>Testing</strong>
+                                        <p>Inspect entire house for defects</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">5</div>
+                                    <div class="timeline-content">
+                                        <strong>Deployment</strong>
+                                        <p>Move in and use it</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <p style="margin-top: 15px; color: #555; font-size: 0.9em;"><strong>Key:</strong> Each phase must be complete before the next begins. Changes are expensive once you start building.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">🔄</span>Agile: Iterative & Flexible</h3>
+                        <div class="card-inner">
+                            <p style="margin-bottom: 15px;"><strong>Core Philosophy:</strong> "Adapt as you learn. Deliver working software quickly. Respond to change."</p>
+                            <p style="margin-bottom: 15px;">Agile is like cooking dinner:</p>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">1</div>
+                                    <div class="timeline-content">
+                                        <strong>Sprint 1 (2 weeks)</strong>
+                                        <p>Make appetizer, get feedback, adjust</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">2</div>
+                                    <div class="timeline-content">
+                                        <strong>Sprint 2 (2 weeks)</strong>
+                                        <p>Make main course based on feedback, iterate</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">3</div>
+                                    <div class="timeline-content">
+                                        <strong>Sprint 3 (2 weeks)</strong>
+                                        <p>Make dessert, adjust recipe based on taste tests</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">4</div>
+                                    <div class="timeline-content">
+                                        <strong>Continuous</strong>
+                                        <p>Get feedback, adjust, improve, repeat</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <p style="margin-top: 15px; color: #555; font-size: 0.9em;"><strong>Key:</strong> Deliver small pieces frequently. Get feedback constantly. Plans change based on learning.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- HEAD-TO-HEAD COMPARISON -->
+            <div id="comparison" class="methodology-section">
+                <div class="section-header">
+                    <h2>📊 Head-to-Head Comparison</h2>
+                    <p class="tagline">Direct comparison across key dimensions</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3><span class="card-icon">📋</span>Key Dimensions</h3>
+                        <div class="card-inner">
+                            <table class="comparison-table">
+                                <tr>
+                                    <th>Dimension</th>
+                                    <th>Waterfall</th>
+                                    <th>Agile</th>
+                                </tr>
+                                <tr>
+                                    <td><strong>Approach</strong></td>
+                                    <td class="waterfall-row">Linear, sequential phases</td>
+                                    <td class="agile-row">Iterative, cyclical sprints</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Requirements</strong></td>
+                                    <td class="waterfall-row">All defined upfront</td>
+                                    <td class="agile-row">Evolve over time</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Planning</strong></td>
+                                    <td class="waterfall-row">Detailed, locked plan</td>
+                                    <td class="agile-row">Continuous, flexible planning</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Delivery</strong></td>
+                                    <td class="waterfall-row">Everything at the end</td>
+                                    <td class="agile-row">Working software every sprint</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Testing</strong></td>
+                                    <td class="waterfall-row">After development complete</td>
+                                    <td class="agile-row">Continuous during sprints</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Change</strong></td>
+                                    <td class="waterfall-row">Expensive, requires formal change orders</td>
+                                    <td class="agile-row">Expected, embraced</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Stakeholder Involvement</strong></td>
+                                    <td class="waterfall-row">Upfront for requirements, then less active</td>
+                                    <td class="agile-row">Continuous throughout</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Team Structure</strong></td>
+                                    <td class="waterfall-row">Specialized roles, clear handoffs</td>
+                                    <td class="agile-row">Cross-functional, collaborative</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Documentation</strong></td>
+                                    <td class="waterfall-row">Comprehensive upfront</td>
+                                    <td class="agile-row">Just enough, evolving</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Risk Management</strong></td>
+                                    <td class="waterfall-row">Identify risks upfront</td>
+                                    <td class="agile-row">Discover and adapt to risks</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AGILE DEEP DIVE -->
+            <div id="agile-deep" class="methodology-section">
+                <div class="section-header">
+                    <h2>🚀 Agile: The Deep Dive</h2>
+                    <p class="tagline">Understanding Agile philosophy, practices, and when it shines</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3><span class="card-icon">🎯</span>Agile Manifesto (What Agile Values)</h3>
+                        <div class="card-inner">
+                            <div class="example-box">
+                                <div class="example-title">The 4 Core Values:</div>
+                                <ul class="info-list" style="margin-top: 10px;">
+                                    <li><strong>Individuals & interactions</strong> over processes and tools</li>
+                                    <li><strong>Working software</strong> over comprehensive documentation</li>
+                                    <li><strong>Customer collaboration</strong> over contract negotiation</li>
+                                    <li><strong>Responding to change</strong> over following a plan</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">📍</span>Agile Sprint Cycle (Typical 2-Week Sprint)</h3>
+                        <div class="card-inner">
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">1</div>
+                                    <div class="timeline-content">
+                                        <strong>Monday AM: Sprint Planning</strong>
+                                        <p>Team selects work for the sprint. BA explains user stories and acceptance criteria.</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">2</div>
+                                    <div class="timeline-content">
+                                        <strong>Mon-Fri: Development & Daily Stand-ups</strong>
+                                        <p>Team builds features. 15-min daily stand-ups: "What I did, what I'm doing, blockers?"</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">3</div>
+                                    <div class="timeline-content">
+                                        <strong>During Sprint: Continuous Testing</strong>
+                                        <p>QA tests continuously. BA answers clarification questions. No surprises at the end.</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">4</div>
+                                    <div class="timeline-content">
+                                        <strong>Friday PM: Sprint Review + Retrospective</strong>
+                                        <p>Demo completed work to stakeholders. Team reflects: What went well? What to improve?</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">💪</span>Agile Strengths</h3>
+                        <div class="card-inner">
+                            <div class="pros-cons">
+                                <div class="pros">
+                                    <strong class="pros-cons-title">Agile Wins</strong>
+                                    <ul>
+                                        <li>Responds to change quickly</li>
+                                        <li>Early, continuous delivery of value</li>
+                                        <li>Catches problems early (not at end)</li>
+                                        <li>High stakeholder engagement</li>
+                                        <li>Team morale often higher</li>
+                                        <li>Lower risk of total project failure</li>
+                                        <li>Priorities can shift mid-project</li>
+                                    </ul>
+                                </div>
+                                <div class="cons">
+                                    <strong class="pros-cons-title">Agile Challenges</strong>
+                                    <ul>
+                                        <li>Requires active stakeholder involvement</li>
+                                        <li>Harder to predict final cost/timeline</li>
+                                        <li>Can feel chaotic without discipline</li>
+                                        <li>Harder to scope fixed-price contracts</li>
+                                        <li>Technical debt can accumulate</li>
+                                        <li>Requires experienced, motivated team</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">👤</span>BA's Role in Agile</h3>
+                        <div class="card-inner">
+                            <ul class="info-list">
+                                <li>Create user stories with acceptance criteria</li>
+                                <li>Groom/refine backlog regularly</li>
+                                <li>Clarify requirements during sprints (available for questions)</li>
+                                <li>Accept completed work based on acceptance criteria</li>
+                                <li>Gather stakeholder feedback after each sprint review</li>
+                                <li>Help prioritize backlog for next sprint</li>
+                                <li>NOT typically a project manager (that's the Scrum Master)</li>
+                            </ul>
+                            
+                            <div class="ba-perspective">
+                                <div class="ba-perspective-title">💡 BA Pro Tip</div>
+                                <div class="ba-perspective-content">
+                                    In Agile, your job is NOT to have all the answers upfront. Your job is to keep asking good questions, 
+                                    stay available to the team, and help them understand "why" behind the features. You're a guide, not a planner.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- WATERFALL DEEP DIVE -->
+            <div id="waterfall-deep" class="methodology-section">
+                <div class="section-header">
+                    <h2>🏗️ Waterfall: The Deep Dive</h2>
+                    <p class="tagline">Understanding Waterfall philosophy, practices, and when it excels</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3><span class="card-icon">📅</span>Waterfall Phases (Typical 6-Month Project)</h3>
+                        <div class="card-inner">
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">1</div>
+                                    <div class="timeline-content">
+                                        <strong>Requirements (Month 1)</strong>
+                                        <p>Gather ALL requirements. Document completely. Get stakeholder sign-off. No ambiguity allowed.</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">2</div>
+                                    <div class="timeline-content">
+                                        <strong>Design (Month 1.5)</strong>
+                                        <p>Create detailed technical design. Database schema, APIs, architecture all planned.</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">3</div>
+                                    <div class="timeline-content">
+                                        <strong>Development (Months 2-4)</strong>
+                                        <p>Build exactly to spec. Developers follow design. No surprises expected.</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">4</div>
+                                    <div class="timeline-content">
+                                        <strong>Testing (Month 4.5)</strong>
+                                        <p>Comprehensive testing. QA validates against requirements. Bugs get fixed.</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">5</div>
+                                    <div class="timeline-content">
+                                        <strong>Deployment (Month 5)</strong>
+                                        <p>Release to production. Go-live. Operational support.</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">6</div>
+                                    <div class="timeline-content">
+                                        <strong>Maintenance (Ongoing)</strong>
+                                        <p>Support and minor updates. Major changes = new project.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">💪</span>Waterfall Strengths</h3>
+                        <div class="card-inner">
+                            <div class="pros-cons">
+                                <div class="pros">
+                                    <strong class="pros-cons-title">Waterfall Wins</strong>
+                                    <ul>
+                                        <li>Clear requirements upfront = clear scope</li>
+                                        <li>Predictable cost and timeline</li>
+                                        <li>Works well with fixed-price contracts</li>
+                                        <li>Comprehensive documentation</li>
+                                        <li>Easy to manage large teams</li>
+                                        <li>Great for regulated industries</li>
+                                        <li>Less stakeholder involvement needed</li>
+                                    </ul>
+                                </div>
+                                <div class="cons">
+                                    <strong class="pros-cons-title">Waterfall Challenges</strong>
+                                    <ul>
+                                        <li>Inflexible to change</li>
+                                        <li>Problems found late (expensive fixes)</li>
+                                        <li>Delivers value only at the very end</li>
+                                        <li>High risk: if design is wrong, whole project fails</li>
+                                        <li>Requirements often don't capture real needs</li>
+                                        <li>Testing happens too late</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">👤</span>BA's Role in Waterfall</h3>
+                        <div class="card-inner">
+                            <ul class="info-list">
+                                <li>Conduct extensive upfront analysis and discovery</li>
+                                <li>Create comprehensive requirements specification</li>
+                                <li>Get stakeholder sign-off on requirements</li>
+                                <li>Create detailed use cases and process flows</li>
+                                <li>Design detailed wireframes and mockups</li>
+                                <li>Participate in design review meetings</li>
+                                <li>Create test plans and test cases</li>
+                                <li>Execute UAT (User Acceptance Testing)</li>
+                                <li>Manage requirement changes (formal change control)</li>
+                            </ul>
+                            
+                            <div class="ba-perspective">
+                                <div class="ba-perspective-title">💡 BA Pro Tip</div>
+                                <div class="ba-perspective-content">
+                                    In Waterfall, your job is to get it RIGHT the first time. You must think through all edge cases, 
+                                    anticipate problems, and document everything. The more thorough you are upfront, the smoother the project.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- REAL EXAMPLES -->
+            <div id="real-examples" class="methodology-section">
+                <div class="section-header">
+                    <h2>🌍 Real-World Examples: When to Use Each</h2>
+                    <p class="tagline">Concrete scenarios showing where Agile and Waterfall shine</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3><span class="card-icon">🏥</span>Example 1: Healthcare Compliance System</h3>
+                        <div class="card-inner">
+                            <div class="scenario-box">
+                                <div class="scenario-title">🎯 Scenario</div>
+                                <div class="scenario-content">
+                                    Build a system to ensure a hospital meets HIPAA compliance requirements. 
+                                    Requirements are heavily regulated. One mistake could result in fines, lawsuits, patient harm.
+                                </div>
+                            </div>
+                            
+                            <p style="margin-top: 15px;"><strong>Best Approach: WATERFALL</strong></p>
+                            <ul class="info-list" style="margin-top: 10px;">
+                                <li>All compliance rules documented upfront (no guessing)</li>
+                                <li>Design reviewed by compliance team before development</li>
+                                <li>Comprehensive testing against regulations</li>
+                                <li>Formal documentation for audit trail</li>
+                                <li>Changes require formal change orders (compliance mandated)</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px; color: #555; font-size: 0.9em;"><strong>Why not Agile?</strong> You can't do "learn as you go" with HIPAA compliance. The rules are fixed. You can't partially deploy and iterate on compliance.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">📱</span>Example 2: Mobile App for Startup</h3>
+                        <div class="card-inner">
+                            <div class="scenario-box">
+                                <div class="scenario-title">🎯 Scenario</div>
+                                <div class="scenario-content">
+                                    Startup building a customer-facing mobile app. Market demands speed. 
+                                    Requirements aren't fully clear yet. Founders want to see working features and adjust based on user feedback.
+                                </div>
+                            </div>
+                            
+                            <p style="margin-top: 15px;"><strong>Best Approach: AGILE</strong></p>
+                            <ul class="info-list" style="margin-top: 10px;">
+                                <li>Sprint 1: Launch MVP with core features</li>
+                                <li>Get user feedback after Sprint 1</li>
+                                <li>Adjust roadmap based on what users actually want</li>
+                                <li>Continuous delivery = stay ahead of competitors</li>
+                                <li>Pivot quickly if market feedback changes priorities</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px; color: #555; font-size: 0.9em;"><strong>Why not Waterfall?</strong> Startup needs speed and flexibility. If you spend 2 months on upfront planning, competitors ship first. Users' needs might change. You need to adapt quickly.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">🏭</span>Example 3: Manufacturing Equipment System</h3>
+                        <div class="card-inner">
+                            <div class="scenario-box">
+                                <div class="scenario-title">🎯 Scenario</div>
+                                <div class="scenario-content">
+                                    Build an embedded system that controls manufacturing equipment. 
+                                    Hardware is expensive and must be ordered months in advance. Requirements are stable (equipment works the same way). Cost must be locked.
+                                </div>
+                            </div>
+                            
+                            <p style="margin-top: 15px;"><strong>Best Approach: WATERFALL</strong></p>
+                            <ul class="info-list" style="margin-top: 10px;">
+                                <li>Requirements for equipment behavior fully understood upfront</li>
+                                <li>Hardware ordered based on detailed specs (can't change mid-project)</li>
+                                <li>Cost locked (customer signed contract)</li>
+                                <li>Timeline fixed (equipment delivery dates set)</li>
+                                <li>Can't easily change requirements once hardware is ordered</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px; color: #555; font-size: 0.9em;"><strong>Why not Agile?</strong> Hardware dependencies make Agile difficult. You can't have a sprint without the equipment. You can't iterate when hardware costs thousands and takes months to get.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">🛒</span>Example 4: E-commerce Website Redesign</h3>
+                        <div class="card-inner">
+                            <div class="scenario-box">
+                                <div class="scenario-title">🎯 Scenario</div>
+                                <div class="scenario-content">
+                                    Redesign e-commerce website to increase conversions. Business goals are clear (increase revenue), 
+                                    but best approach is unclear. Want to A/B test different designs, get feedback from real users.
+                                </div>
+                            </div>
+                            
+                            <p style="margin-top: 15px;"><strong>Best Approach: AGILE</strong></p>
+                            <ul class="info-list" style="margin-top: 10px;">
+                                <li>Sprint 1: Redesign checkout flow, measure conversion improvement</li>
+                                <li>Sprint 2: Redesign product pages based on user feedback</li>
+                                <li>Continuous A/B testing and data analysis</li>
+                                <li>Fast iteration on what works and what doesn't</li>
+                                <li>Abandon features that don't move the needle</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px; color: #555; font-size: 0.9em;"><strong>Why not Waterfall?</strong> You don't know upfront which design will increase conversions. You need to test, learn, and iterate. Each sprint provides real data to guide the next sprint.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DECISION FRAMEWORK -->
+            <div id="decision" class="methodology-section">
+                <div class="section-header">
+                    <h2>🎯 Decision Framework: Which Should You Choose?</h2>
+                    <p class="tagline">A practical decision tree for BAs</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3><span class="card-icon">❓</span>Decision Questions</h3>
+                        <div class="card-inner">
+                            <div class="decision-tree">
+                                <div class="decision-question">Q1: Are requirements stable and well-understood?</div>
+                                <div class="decision-answer"><strong>YES:</strong> Leans toward Waterfall</div>
+                                <div class="decision-answer"><strong>NO:</strong> Leans toward Agile</div>
+                                
+                                <div class="decision-question" style="margin-top: 20px;">Q2: Is there a fixed, locked budget and timeline?</div>
+                                <div class="decision-answer"><strong>YES:</strong> Leans toward Waterfall (easier to control)</div>
+                                <div class="decision-answer"><strong>NO:</strong> Leans toward Agile (more flexible)</div>
+                                
+                                <div class="decision-question" style="margin-top: 20px;">Q3: Can stakeholders be involved continuously during the project?</div>
+                                <div class="decision-answer"><strong>YES:</strong> Leans toward Agile (they're available for feedback)</div>
+                                <div class="decision-answer"><strong>NO:</strong> Leans toward Waterfall (get requirements upfront)</div>
+                                
+                                <div class="decision-question" style="margin-top: 20px;">Q4: Is there high regulatory/compliance risk?</div>
+                                <div class="decision-answer"><strong>YES:</strong> Leans toward Waterfall (need to document everything)</div>
+                                <div class="decision-answer"><strong>NO:</strong> Leans toward Agile (more flexibility)</div>
+                                
+                                <div class="decision-question" style="margin-top: 20px;">Q5: Do you need to deliver value quickly?</div>
+                                <div class="decision-answer"><strong>YES:</strong> Leans toward Agile (deliver MVP fast)</div>
+                                <div class="decision-answer"><strong>NO:</strong> Either could work</div>
+                                
+                                <div class="decision-question" style="margin-top: 20px;">Q6: Is this a fixed-price contract?</div>
+                                <div class="decision-answer"><strong>YES:</strong> Leans toward Waterfall (scope is locked)</div>
+                                <div class="decision-answer"><strong>NO (T&M/Time & Materials):</strong> Leans toward Agile</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">✅</span>Quick Decision Matrix</h3>
+                        <div class="card-inner">
+                            <table class="comparison-table">
+                                <tr>
+                                    <th>Situation</th>
+                                    <th>Choose</th>
+                                    <th>Why</th>
+                                </tr>
+                                <tr>
+                                    <td>Stable requirements, fixed budget/timeline</td>
+                                    <td class="waterfall-row"><strong>Waterfall</strong></td>
+                                    <td>You can lock scope and deliver predictably</td>
+                                </tr>
+                                <tr>
+                                    <td>Uncertain requirements, need flexibility</td>
+                                    <td class="agile-row"><strong>Agile</strong></td>
+                                    <td>Learn as you go, adapt to changes</td>
+                                </tr>
+                                <tr>
+                                    <td>Regulatory/compliance critical</td>
+                                    <td class="waterfall-row"><strong>Waterfall</strong></td>
+                                    <td>Need thorough documentation and planning</td>
+                                </tr>
+                                <tr>
+                                    <td>Market pressure to go fast</td>
+                                    <td class="agile-row"><strong>Agile</strong></td>
+                                    <td>Deliver MVP quickly, iterate</td>
+                                </tr>
+                                <tr>
+                                    <td>Hardware/infrastructure dependencies</td>
+                                    <td class="waterfall-row"><strong>Waterfall</strong></td>
+                                    <td>Can't iterate without long lead times</td>
+                                </tr>
+                                <tr>
+                                    <td>Need user feedback to validate product</td>
+                                    <td class="agile-row"><strong>Agile</strong></td>
+                                    <td>Get feedback, adjust, repeat</td>
+                                </tr>
+                                <tr>
+                                    <td>Fixed-price contract</td>
+                                    <td class="waterfall-row"><strong>Waterfall</strong></td>
+                                    <td>Easier to manage scope and budget</td>
+                                </tr>
+                                <tr>
+                                    <td>Time & Materials contract (flexible)</td>
+                                    <td class="agile-row"><strong>Agile</strong></td>
+                                    <td>More freedom to iterate</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- HYBRID APPROACHES -->
+            <div id="hybrid" class="methodology-section">
+                <div class="section-header">
+                    <h2>🔄 Hybrid Approaches: Best of Both Worlds</h2>
+                    <p class="tagline">How to combine Agile and Waterfall for maximum effectiveness</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3><span class="card-icon">⚡</span>Approach 1: "Wagile" (Waterfall Planning + Agile Execution)</h3>
+                        <div class="card-inner">
+                            <p style="margin-bottom: 15px;"><strong>The Idea:</strong> Plan thoroughly upfront (Waterfall), execute with flexibility (Agile).</p>
+                            
+                            <div class="example-box">
+                                <div class="example-title">How It Works:</div>
+                                <ul class="info-list" style="margin-top: 8px;">
+                                    <li><strong>Phase 1 (Waterfall):</strong> Weeks 1-4 - Comprehensive discovery, detailed requirements, design review, stakeholder sign-off</li>
+                                    <li><strong>Phase 2 (Agile):</strong> Weeks 5-24 - Execute in 2-week sprints. Adapt based on testing and feedback.</li>
+                                    <li><strong>Phase 3 (Waterfall):</strong> Week 25 - Final validation, launch planning</li>
+                                </ul>
+                            </div>
+                            
+                            <p style="margin-top: 15px;"><strong>Best For:</strong> Projects with some uncertainty but also some fixed constraints. Example: Customer Portal Implementation (from our case study!)</p>
+                            
+                            <div class="ba-perspective">
+                                <div class="ba-perspective-title">💡 BA's Advantage</div>
+                                <div class="ba-perspective-content">
+                                    You get the best of both: Rigorous upfront planning reduces surprises, but Agile execution allows you to adapt as you learn. You have a clear vision but remain flexible on details.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">🎯</span>Approach 2: Agile with "Hardening Sprints"</h3>
+                        <div class="card-inner">
+                            <p style="margin-bottom: 15px;"><strong>The Idea:</strong> Do Agile sprints, but periodically do comprehensive documentation and testing sprints.</p>
+                            
+                            <div class="example-box">
+                                <div class="example-title">How It Works:</div>
+                                <ul class="info-list" style="margin-top: 8px;">
+                                    <li><strong>Sprints 1-4:</strong> Agile - build features, get feedback, iterate</li>
+                                    <li><strong>Sprint 5 (Hardening):</strong> Comprehensive testing, documentation, technical debt cleanup</li>
+                                    <li><strong>Sprints 6-9:</strong> More Agile development</li>
+                                    <li><strong>Sprint 10 (Hardening):</strong> Final documentation, compliance check, performance optimization</li>
+                                </ul>
+                            </div>
+                            
+                            <p style="margin-top: 15px;"><strong>Best For:</strong> Projects that need Agile's speed but also regulatory/documentation requirements. Example: Financial software systems</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">📊</span>Approach 3: Iterative Waterfall (Phases with Cycles)</h3>
+                        <div class="card-inner">
+                            <p style="margin-bottom: 15px;"><strong>The Idea:</strong> Break the project into phases, complete full Waterfall cycle in each phase.</p>
+                            
+                            <div class="example-box">
+                                <div class="example-title">How It Works:</div>
+                                <ul class="info-list" style="margin-top: 8px;">
+                                    <li><strong>Phase 1 (MVP):</strong> Requirements → Design → Development → Testing → Deploy simple version</li>
+                                    <li><strong>Phase 2 (Enhancement 1):</strong> New requirements → Design → Dev → Test → Deploy</li>
+                                    <li><strong>Phase 3 (Enhancement 2):</strong> Same cycle again</li>
+                                </ul>
+                            </div>
+                            
+                            <p style="margin-top: 15px;"><strong>Best For:</strong> Large projects with multiple releases, or regulated industries needing version control. Example: Major system upgrades</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">🤔</span>BA's Guide to Choosing Hybrid Approaches</h3>
+                        <div class="card-inner">
+                            <p style="margin-bottom: 15px;"><strong>Ask Yourself:</strong></p>
+                            <ul class="info-list">
+                                <li>Do we have some requirements fixed but others evolving? → Use Wagile</li>
+                                <li>Do we need Agile speed but regulatory documentation? → Use Agile + Hardening</li>
+                                <li>Is this a large project with multiple phases/versions? → Use Iterative Waterfall</li>
+                                <li>Do different parts need different approaches? → Use context-appropriate methodology</li>
+                            </ul>
+                            
+                            <div class="scenario-box" style="margin-top: 15px;">
+                                <div class="scenario-title">🎯 Real Example: Healthcare Data Platform</div>
+                                <div class="scenario-content">
+                                    • Core system (patient records): Waterfall - highly regulated, must be right<br/>
+                                    • Reporting features: Agile - requirements evolving based on user needs<br/>
+                                    • Integration layer: Wagile - requirements fixed, but implementation approach evolves<br/><br/>
+                                    Result: Different parts use different approaches based on their needs.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p><strong>Agile vs. Waterfall: Deep Dive</strong> | A comprehensive guide for Business Analysts</p>
+            <p>Understanding both methodologies, their strengths, weaknesses, and when to use each is essential for BA success. 
+            Most real-world projects use some combination of both approaches.</p>
+            <p>The key is understanding the principles behind each and making conscious decisions about which approach (or hybrid) 
+            best fits your specific project context.</p>
+        </footer>
+    </div>
+    
+    <script>
+        function showSection(section) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.methodology-section');
+            sections.forEach(s => s.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(section).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>

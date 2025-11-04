@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BA Mistakes to Avoid</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #b0c4de;
+            background: #0a1628;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            color: #0a1628;
+            padding: 50px 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        main {
+            padding: 40px 30px;
+        }
+        
+        .intro {
+            background: #e3f2fd;
+            border-left: 5px solid #00FFD9;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        
+        .intro strong {
+            color: #1565c0;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .mistake-section {
+            margin-bottom: 40px;
+            animation: slideIn 0.5s ease out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .mistake-number {
+            display: inline-block;
+            background: #d32f2f;
+            color: #0a1628;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+        
+        .mistake-title {
+            font-size: 1.8em;
+            color: #d32f2f;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .mistake-card {
+            background: #fff5f5;
+            border: 2px solid #ffcdd2;
+            border-radius: 8px;
+            padding: 25px;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            color: #0a1628;
+            padding: 3px 8px;
+            border-radius: 3px;
+            display: inline-block;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+        
+        .story-box {
+            background: white;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .story-title {
+            color: #e65100;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: block;
+            font-size: 0.95em;
+        }
+        
+        .story-content {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        
+        .what-happened {
+            background: #ffebee;
+            border-left: 4px solid #d32f2f;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .what-happened strong {
+            color: #d32f2f;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .lesson {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .lesson strong {
+            color: #2e7d32;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .prevention {
+            background: #f3e5f5;
+            border-left: 4px solid #7c4dff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .prevention strong {
+            color: #512da8;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .prevention ul {
+            margin-left: 20px;
+            margin-top: 8px;
+        }
+        
+        .prevention li {
+            margin-bottom: 6px;
+            color: #555;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #e0e0e0;
+            font-size: 0.95em;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            main {
+                padding: 20px 15px;
+            }
+            
+            .mistake-card {
+                padding: 15px;
+            }
+        }
+    
+        /* OMOJO COLOR HIERARCHY FIX */
+        /* Reduce lime intensity on learning modules */
+        
+        /* Headers: Bright cyan only */
+        header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%) !important;
+            color: #00FFD9 !important;
+        }
+        
+        header h1 {
+            color: #00FFD9 !important;
+        }
+        
+        header p {
+            color: #b0c4de !important;
+        }
+        
+        /* Category headers: Cyan + softer accent */
+        .category-header {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%) !important;
+            border: 2px solid #00FFD9 !important;
+        }
+        
+        .category-header h2 {
+            color: #00FFD9 !important;
+        }
+        
+        /* Body background: Dark navy */
+        body {
+            background: #0a1628 !important;
+            color: #b0c4de !important;
+        }
+        
+        .container {
+            background: #0a1628 !important;
+            color: #b0c4de !important;
+        }
+        
+        main {
+            background: #0a1628 !important;
+        }
+        
+        /* Cards: Dark with cyan border */
+        .skill-card, .component, .resource-card, .interview-card, .mistake-card {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%) !important;
+            border-left: 3px solid #00FFD9 !important;
+            color: #b0c4de !important;
+        }
+        
+        .skill-card h3, .component h3, .resource-card h3 {
+            color: #00FFD9 !important;
+        }
+        
+        /* Nav: Keep cyan border, dark background */
+        .nav-container {
+            background: #0a1628 !important;
+            border-bottom: 2px solid #00FFD9 !important;
+        }
+        
+        .nav-btn {
+            background: transparent !important;
+            border: 2px solid #00FFD9 !important;
+            color: #00FFD9 !important;
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            background: #00FFD9 !important;
+            color: #0a1628 !important;
+        }
+        
+        /* Buttons: Lime ONLY for CTAs */
+        button, .btn {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%) !important;
+            color: #0a1628 !important;
+        }
+        
+        /* Text: Light for readability */
+        p, li, span {
+            color: #b0c4de !important;
+        }
+        
+        h1, h2, h3, h4 {
+            color: #00FFD9 !important;
+        }
+
+</style>
+</head>
+<body>
+    <nav style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(10, 22, 40, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid #00FFD9;"><a href="index.html" style="font-size: 1.8em; font-weight: 700; color: #00FFD9; text-decoration: none; letter-spacing: 1px;">TheBAPortal</a><ul style="display: flex; gap: 30px; list-style: none;"><li><a href="index.html#features" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Learning</a></li><li><a href="index.htmlBA_Templates_Artifacts.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Templates</a></li><li><a href="BA_Career_Progression.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Career</a></li><li><a href="community-dashboard.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Community</a></li><li><a href="contact.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Contact</a></li></ul></nav>
+    <div class="container">
+        <header>
+            <h1>❌ BA Mistakes to Avoid</h1>
+            <p>Learn from Real Project Failures. Don't Make These.</p>
+        </header>
+        
+        <main>
+            <div class="intro">
+                <strong>Real Talk</strong>
+                <p>
+                    I've made every one of these mistakes. So have the best BAs I know. 
+                    The difference is we learned. The goal isn't to be perfect. It's to fail fast, learn, and never make the same mistake twice. 
+                    Here are the biggest ones, with real stories and how to avoid them.
+                </p>
+            </div>
+            
+            <!-- MISTAKE 1 -->
+            <div class="mistake-section">
+                <div class="mistake-number">1</div>
+                <div class="mistake-title">Assuming You Understand Before You Ask</div>
+                <div class="mistake-card">
+                    <span class="section-header">The Mistake</span>
+                    <p>
+                        You read an email from a stakeholder saying "we need a dashboard". You think "okay, a dashboard to show metrics". 
+                        You spend two weeks creating detailed requirements for a metrics dashboard. Then you show it to the stakeholder and they say 
+                        "This isn't what I wanted at all. I need a notifications dashboard."
+                    </p>
+                    
+                    <div class="story-box">
+                        <span class="story-title">Real Story from a Project</span>
+                        <div class="story-content">
+                            A healthcare client asked for an "improved reporting system". I assumed they wanted better visualizations. 
+                            Spent three weeks on requirements. Turns out they wanted to consolidate data from 5 different systems into one place. 
+                            Completely different scope. Had to restart.
+                        </div>
+                    </div>
+                    
+                    <div class="what-happened">
+                        <strong>What Happens</strong>
+                        Wasted time and effort. Stakeholders lose confidence in your ability to understand their needs. 
+                        Team gets frustrated building the wrong thing.
+                    </div>
+                    
+                    <div class="lesson">
+                        <strong>The Lesson</strong>
+                        Your assumptions are usually wrong. That's not your fault. It's the nature of communication. 
+                        Your job is to dig deeper before committing to a solution.
+                    </div>
+                    
+                    <div class="prevention">
+                        <strong>How to Prevent It</strong>
+                        <ul>
+                            <li>Ask "why" at least 3 times before you accept a requirement</li>
+                            <li>Never assume terminology means the same thing to everyone</li>
+                            <li>Clarify by repeating back what you heard, not what you think you heard</li>
+                            <li>Example: "So when you say dashboard, do you mean showing real time data, historical trends, or consolidating multiple sources?"</li>
+                            <li>Document your understanding and confirm with stakeholder before proceeding</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MISTAKE 2 -->
+            <div class="mistake-section">
+                <div class="mistake-number">2</div>
+                <div class="mistake-title">Not Managing Scope Creep Early</div>
+                <div class="mistake-card">
+                    <span class="section-header">The Mistake</span>
+                    <p>
+                        A small feature request comes in mid sprint. Seems easy. You say yes. Then another. Then another. 
+                        Suddenly the scope has doubled but nobody officially acknowledged it. The team is exhausted. The deadline is missed.
+                    </p>
+                    
+                    <div class="story-box">
+                        <span class="story-title">Real Story from a Project</span>
+                        <div class="story-content">
+                            Three week sprint. Day 5, Finance says "while you're at it, add export to Excel". Day 7, Sales says "also email capability". 
+                            Day 10, Customer success says "and integrate with Slack". Original scope was password reset. It turned into a whole feature set. 
+                            We shipped two weeks late.
+                        </div>
+                    </div>
+                    
+                    <div class="what-happened">
+                        <strong>What Happens</strong>
+                        Team burnout. Missed deadlines. Frustrated stakeholders because you said yes to everything but couldn't deliver it all. 
+                        Loss of credibility.
+                    </div>
+                    
+                    <div class="lesson">
+                        <strong>The Lesson</strong>
+                        Scope creep isn't malicious. It's natural. People see something starting and think "while we're here, let's add that too". 
+                        Your job is to be the guardian of scope. Say yes to the "why" but no to unplanned additions.
+                    </div>
+                    
+                    <div class="prevention">
+                        <strong>How to Prevent It</strong>
+                        <ul>
+                            <li>Define scope explicitly at project start. Document what's IN and OUT</li>
+                            <li>When new requests come in: "That's a great idea. Let me assess impact and we'll decide if it fits in this sprint"</li>
+                            <li>Create a "parking lot" for good ideas that don't fit now but might later</li>
+                            <li>Protect the team's commitment. Be the blocker. They'll thank you</li>
+                            <li>Use formal change requests if adding to scope. Make it visible, not invisible</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MISTAKE 3 -->
+            <div class="mistake-section">
+                <div class="mistake-number">3</div>
+                <div class="mistake-title">Writing Vague Requirements and Expecting Developers to Know What You Mean</div>
+                <div class="mistake-card">
+                    <span class="section-header">The Mistake</span>
+                    <p>
+                        You write a user story: "As a user I want to manage my settings so I can customize my experience". 
+                        Seems clear to you. Developers start coding. Mid sprint they realize they don't know which settings, how many, what default values, etc.
+                    </p>
+                    
+                    <div class="story-box">
+                        <span class="story-title">Real Story from a Project</span>
+                        <div class="story-content">
+                            User story: "Implement search functionality". Seemed straightforward. But did that mean: 
+                            exact match or fuzzy search? Real time as they type or on enter? Search everything or specific fields? 
+                            Include deleted records? We found out by coding the wrong thing and having to redo it.
+                        </div>
+                    </div>
+                    
+                    <div class="what-happened">
+                        <strong>What Happens</strong>
+                        Rework. Wasted development time. Developers get frustrated because they're blamed for "building the wrong thing" 
+                        when really you didn't specify it clearly. Quality suffers.
+                    </div>
+                    
+                    <div class="lesson">
+                        <strong>The Lesson</strong>
+                        Your job is to be specific enough that there's only ONE way to interpret what you're asking for. 
+                        If you leave gaps, the developer will fill them with their own assumptions. Good developers ask questions. 
+                        Great BAs prevent the need for questions by being clear.
+                    </div>
+                    
+                    <div class="prevention">
+                        <strong>How to Prevent It</strong>
+                        <ul>
+                            <li>Acceptance criteria must be testable and specific. "Must work" is not testable</li>
+                            <li>Use examples: "Acceptable input: email addresses, Unacceptable: phone numbers, special characters"</li>
+                            <li>Specify edge cases: "If user enters invalid data, show error message [specific text]"</li>
+                            <li>Define success: "Search returns results in < 2 seconds" not "search is fast"</li>
+                            <li>If you can't write it clearly, you don't understand it well enough yet. Go learn more</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MISTAKE 4 -->
+            <div class="mistake-section">
+                <div class="mistake-number">4</div>
+                <div class="mistake-title">Not Involving the Right Stakeholders Early</div>
+                <div class="mistake-card">
+                    <span class="section-header">The Mistake</span>
+                    <p>
+                        You gather requirements from Product and Design. Look perfect. Three weeks into development, 
+                        Finance says "wait, this needs to track costs". Compliance says "this doesn't meet regulations". 
+                        You have to redesign mid project.
+                    </p>
+                    
+                    <div class="story-box">
+                        <span class="story-title">Real Story from a Project</span>
+                        <div class="story-content">
+                            Built a whole user management system. Week 4, IT Security said "this doesn't have the encryption we need". 
+                            Week 5, Legal said "we need audit logs to meet GDPR". I hadn't talked to either of them during planning. 
+                            Massive rework needed.
+                        </div>
+                    </div>
+                    
+                    <div class="what-happened">
+                        <strong>What Happens</strong>
+                        Scope changes mid project. Timeline extends. Budget overruns. Stakeholders don't feel heard. 
+                        You get blamed for not thinking about compliance or security upfront.
+                    </div>
+                    
+                    <div class="lesson">
+                        <strong>The Lesson</strong>
+                        You need to identify ALL stakeholders who care about the outcome. Not just Product. Finance, IT, Compliance, 
+                        Operations, Support. Different people see different risks and requirements.
+                    </div>
+                    
+                    <div class="prevention">
+                        <strong>How to Prevent It</strong>
+                        <ul>
+                            <li>Before gathering requirements, ask "who else needs to be involved?"</li>
+                            <li>Think about different domains: financial, technical, compliance, operational, customer service</li>
+                            <li>Hold a stakeholder kickoff meeting with everyone. Get their perspective upfront</li>
+                            <li>Document who you talked to and who you didn't. Proactively fill gaps</li>
+                            <li>Create a RACI matrix early so everyone knows who decides what</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MISTAKE 5 -->
+            <div class="mistake-section">
+                <div class="mistake-number">5</div>
+                <div class="mistake-title">Being the Decider Instead of the Guide</div>
+                <div class="mistake-card">
+                    <span class="section-header">The Mistake</span>
+                    <p>
+                        Finance wants feature A. Sales wants feature B. They're arguing. You say "okay, we're doing B because it's better". 
+                        Finance feels unheard. Sales didn't get true buy in. Now when things go wrong, Finance blames you.
+                    </p>
+                    
+                    <div class="story-box">
+                        <span class="story-title">Real Story from a Project</span>
+                        <div class="story-content">
+                            Support wanted to build better reporting. Finance wanted automated billing. Product wanted new UI. 
+                            I was asked to prioritize. I just made a call. Everyone who didn't get their priority questioned my decision 
+                            for months. One stakeholder didn't trust me after that.
+                        </div>
+                    </div>
+                    
+                    <div class="what-happened">
+                        <strong>What Happens</strong>
+                        You own the decision instead of the stakeholder owning it. When it doesn't work out, they blame you. 
+                        You lose influence and credibility. Worst case, you become the bottleneck for every decision.
+                    </div>
+                    
+                    <div class="lesson">
+                        <strong>The Lesson</strong>
+                        Your power isn't in making decisions. It's in helping people make GOOD decisions. Big difference. 
+                        Get the data, present options, facilitate the conversation, but let them decide. Then they own the outcome.
+                    </div>
+                    
+                    <div class="prevention">
+                        <strong>How to Prevent It</strong>
+                        <ul>
+                            <li>When conflicts arise, don't decide. Ask "what data do we need to make this decision?"</li>
+                            <li>Gather the data. Present it neutrally. Show pros and cons of each option</li>
+                            <li>Facilitate conversation. Let stakeholders hear each other's perspective</li>
+                            <li>If there's a business priority (revenue > operations), use that framework to decide</li>
+                            <li>Once decided, document who decided and why. Ownership is clear</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MISTAKE 6 -->
+            <div class="mistake-section">
+                <div class="mistake-number">6</div>
+                <div class="mistake-title">Skipping UAT or Not Getting Real Users to Test</div>
+                <div class="mistake-card">
+                    <span class="section-header">The Mistake</span>
+                    <p>
+                        You test it internally. Looks great. You launch. Users say "this doesn't work the way we need it". 
+                        You realize you tested it wrong. Or you tested it with the wrong people (BAs and QA instead of actual users).
+                    </p>
+                    
+                    <div class="story-box">
+                        <span class="story-title">Real Story from a Project</span>
+                        <div class="story-content">
+                            Built a reporting feature. We tested it in the office and it worked perfectly. Launched to production. 
+                            Turns out the workflow assumed internet that was always available, but in the field (where actual users were), 
+                            internet was spotty. The feature was almost unusable. We hadn't talked to actual field users during testing.
+                        </div>
+                    </div>
+                    
+                    <div class="what-happened">
+                        <strong>What Happens</strong>
+                        Launch bugs. Unhappy users. Quick fixes needed. Your credibility takes a hit. Users lose trust in your team's ability to build things they actually need.
+                    </div>
+                    
+                    <div class="lesson">
+                        <strong>The Lesson</strong>
+                        Testing with yourself or QA is not UAT. Real UAT means real users in real scenarios doing real work. 
+                        Only then do you find out what actually breaks.
+                    </div>
+                    
+                    <div class="prevention">
+                        <strong>How to Prevent It</strong>
+                        <ul>
+                            <li>Plan UAT early. Budget time for it. Don't squeeze it into the last week</li>
+                            <li>Get real users. Not stakeholders. Not product managers. Actual people who'll use this</li>
+                            <li>Have them test in conditions similar to how they'll use it (their actual environment)</li>
+                            <li>Watch them use it. Don't help them. See where they struggle, get confused, or get stuck</li>
+                            <li>Document issues. Separate critical (blocks work) from minor (annoying but works)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MISTAKE 7 -->
+            <div class="mistake-section">
+                <div class="mistake-number">7</div>
+                <div class="mistake-title">Not Documenting Your Decisions and Why</div>
+                <div class="mistake-card">
+                    <span class="section-header">The Mistake</span>
+                    <p>
+                        Three months later, someone asks "why did we design it this way?" and you can't remember. 
+                        Turns out the original reason doesn't apply anymore. You end up redesigning something that didn't need redesigning because you didn't document the "why".
+                    </p>
+                    
+                    <div class="story-box">
+                        <span class="story-title">Real Story from a Project</span>
+                        <div class="story-content">
+                            We designed a feature to work a certain way. Made sense at the time. Six months later, a new PM wanted to change it. 
+                            I couldn't explain why we designed it that way because I hadn't written it down. Spent two weeks reworking something 
+                            that was fine, just because the original logic wasn't documented.
+                        </div>
+                    </div>
+                    
+                    <div class="what-happened">
+                        <strong>What Happens</strong>
+                        Rework that could have been avoided. Decisions get questioned because nobody understands the reasoning. 
+                        Future BAs on the project have to guess why things are the way they are.
+                    </div>
+                    
+                    <div class="lesson">
+                        <strong>The Lesson</strong>
+                        Document the "why" as much as the "what". Future you will be grateful. Future BAs will understand context. 
+                        When stakeholders ask "why", you have an answer ready.
+                    </div>
+                    
+                    <div class="prevention">
+                        <strong>How to Prevent It</strong>
+                        <ul>
+                            <li>In requirements doc: "We chose X because [reason]" not just "We chose X"</li>
+                            <li>In project wiki: Keep a "Decision Log" with decisions, date, who made it, and why</li>
+                            <li>In meetings: Capture action items, decisions, and the reasoning behind them</li>
+                            <li>When someone asks why, write it down. Even if it seems obvious now, it won't later</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MISTAKE 8 -->
+            <div class="mistake-section">
+                <div class="mistake-number">8</div>
+                <div class="mistake-title">Assuming Stakeholders Understand BA Terminology</div>
+                <div class="mistake-card">
+                    <span class="section-header">The Mistake</span>
+                    <p>
+                        You present requirements using BA terminology: "Here are the functional and non functional requirements based on the use cases I documented". 
+                        Stakeholders nod but have no idea what you said. Later they're confused about what's actually happening.
+                    </p>
+                    
+                    <div class="story-box">
+                        <span class="story-title">Real Story from a Project</span>
+                        <div class="story-content">
+                            I gave a presentation on system design with lots of technical BA terms. Everyone seemed engaged. 
+                            Later, in review meeting, it was clear nobody understood what I was talking about. They just didn't want to look stupid by asking questions. 
+                            I had to completely re explain everything in plain English.
+                        </div>
+                    </div>
+                    
+                    <div class="what-happened">
+                        <strong>What Happens</strong>
+                        Poor communication. Stakeholders don't truly understand the plan. They approve things they don't fully grasp. 
+                        Later confusion about scope and expectations.
+                    </div>
+                    
+                    <div class="lesson">
+                        <strong>The Lesson</strong>
+                        Your job is to translate complex ideas into language your stakeholders understand. Not to use fancy terminology. 
+                        If a business person doesn't understand "non functional requirements", explain it in plain English.
+                    </div>
+                    
+                    <div class="prevention">
+                        <strong>How to Prevent It</strong>
+                        <ul>
+                            <li>Know your audience. Business people ≠ Technical people. Use language they understand</li>
+                            <li>For business: Talk about impact, benefits, outcomes. Not technical details</li>
+                            <li>For technical: Use proper terminology. They appreciate precision</li>
+                            <li>Use examples and visuals instead of text. People understand pictures better than words</li>
+                            <li>After explaining, ask "does this make sense?" and actually listen for clarity</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MISTAKE 9 -->
+            <div class="mistake-section">
+                <div class="mistake-number">9</div>
+                <div class="mistake-title">Not Staying Close to the Team During Execution</div>
+                <div class="mistake-card">
+                    <span class="section-header">The Mistake</span>
+                    <p>
+                        You finish requirements and then disappear. Three weeks later you check in and find the team built something totally different 
+                        than what you specified because they encountered ambiguities and made their own decisions.
+                    </p>
+                    
+                    <div class="story-box">
+                        <span class="story-title">Real Story from a Project</span>
+                        <div class="story-content">
+                            I wrote detailed requirements and handed them off to the dev team. Thought I was done. Two weeks later I checked in. 
+                            They'd made 7 different assumptions about edge cases that I hadn't explicitly covered. The end result didn't match 
+                            what I had intended. Should have stayed involved throughout.
+                        </div>
+                    </div>
+                    
+                    <div class="what-happened">
+                        <strong>What Happens</strong>
+                        Misalignment. Team builds something that doesn't match the vision. Late discovery of gaps in requirements. 
+                        Rework needed because problems found too late in the cycle.
+                    </div>
+                    
+                    <div class="lesson">
+                        <strong>The Lesson</strong>
+                        Requirements are the start, not the finish. Your job is to be available during development to clarify, 
+                        answer questions, and adjust when necessary based on what the team learns.
+                    </div>
+                    
+                    <div class="prevention">
+                        <strong>How to Prevent It</strong>
+                        <ul>
+                            <li>Attend daily standups if Agile. Know what's happening, what blockers exist</li>
+                            <li>Make yourself available for quick questions. Don't wait for scheduled meetings</li>
+                            <li>Proactively check in: "How's the implementation going? Any questions on the requirements?"</li>
+                            <li>Test continuously. Don't wait until end to see if it matches the vision</li>
+                            <li>Be ready to adjust requirements when you learn new things during development</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MISTAKE 10 -->
+            <div class="mistake-section">
+                <div class="mistake-number">10</div>
+                <div class="mistake-title">Not Learning from Failures</div>
+                <div class="mistake-card">
+                    <span class="section-header">The Mistake</span>
+                    <p>
+                        Project goes wrong. You move on to the next one without reflecting on what went wrong. 
+                        Six months later you make the same mistake again because you never learned from it.
+                    </p>
+                    
+                    <div class="story-box">
+                        <span class="story-title">Real Story from a Project</span>
+                        <div class="story-content">
+                            Project 1: Bad scope management. Scope crept, timeline missed. Moved on to Project 2. 
+                            Same thing happened. Scope crept again, timeline missed again. I didn't stop to ask "why did that happen? 
+                            What could I have done differently?" So I repeated the mistake.
+                        </div>
+                    </div>
+                    
+                    <div class="what-happened">
+                        <strong>What Happens</strong>
+                        Repeated failures. You don't grow. Your reputation suffers. People lose confidence in your ability to learn and improve.
+                    </div>
+                    
+                    <div class="lesson">
+                        <strong>The Lesson</strong>
+                        Every project teaches you something. Great BAs reflect on failures and adjust. It's not about being perfect. 
+                        It's about getting better each time.
+                    </div>
+                    
+                    <div class="prevention">
+                        <strong>How to Prevent It</strong>
+                        <ul>
+                            <li>After every project, do a retrospective. Ask "what went well? What didn't? Why?"</li>
+                            <li>Document lessons learned. Don't just think about them, write them down</li>
+                            <li>On next project, review your lessons from the last one. See what applies</li>
+                            <li>Be honest about your mistakes. Don't blame others. Own it. Learn from it</li>
+                            <li>Share lessons with other BAs. Help the team improve together</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p><strong>BA Mistakes to Avoid</strong> Lessons learned the hard way</p>
+            <p>Every BA makes mistakes. That's part of the job. What separates good BAs from great ones is learning from them and not repeating them.</p>
+            <p style="margin-top: 15px; font-style: italic;">
+                Which of these have you made? Which do you want to avoid? Start with one. Get really good at preventing it. Then move to the next.
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

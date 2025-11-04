@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="Omojo's BA journey: Operations to Business Analyst across banking, energy, tech. Building BA community. Available for consulting & coaching.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Omojo - Business Analyst & BA Career Coach</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            background: #0a1628;
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #00FFD9;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #00FFD9;
+            text-decoration: none;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logo:hover {
+            color: #00FF66;
+            text-shadow: 0 0 15px rgba(0, 255, 217, 0.5);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            color: #b0c4de;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            color: #00FFD9;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.3;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3em;
+            color: #b0c4de;
+        }
+        
+        /* Section */
+        .section {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #00FFD9;
+            margin-bottom: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-icon {
+            font-size: 2em;
+        }
+        
+        .section-content {
+            color: #b0c4de;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        
+        .section-content p {
+            margin-bottom: 15px;
+        }
+        
+        .section-content ul {
+            list-style: none;
+            margin: 15px 0 15px 20px;
+        }
+        
+        .section-content li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .section-content li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #00FF66;
+            font-weight: 700;
+        }
+        
+        /* Credentials */
+        .credentials {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%);
+            border: 2px solid #00FFD9;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .credentials-title {
+            color: #00FFD9;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .credentials-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .credential-item {
+            background: rgba(0, 255, 217, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #00FF66;
+            font-size: 0.95em;
+            color: #b0c4de;
+        }
+        
+        /* Tagline */
+        .tagline {
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-top: 80px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #0a1628;
+            color: #b0c4de;
+            padding: 40px 30px;
+            text-align: center;
+            border-top: 2px solid #00FFD9;
+            margin-top: 80px;
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+        }
+        
+        footer a {
+            color: #00FFD9;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8em;
+            }
+            
+            .section-title {
+                font-size: 1.4em;
+            }
+            
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .container {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">TheBAPortal</a>
+        <ul class="nav-links">
+            <li><a href="index.html#features">Learning</a></li>
+            <li><a href="BA_Templates_Artifacts.html">Templates</a></li>
+            <li><a href="BA_Career_Progression.html">Career</a></li>
+            <li><a href="community-dashboard.html">Challenges</a></li>
+                        <li><a href="FAQ.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <!-- Hero -->
+        <section class="hero">
+            <h1>I Took the Long Road So You Don't Have To</h1>
+            <p class="hero-subtitle">TheBAPortal by Omojo</p>
+            <p class="hero-subtitle" style="font-size: 1em; margin-top: 20px;">From searching for clarity to helping others find theirs.</p>
+        </section>
+        
+        <!-- The Journey -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="section-icon">💡</span>
+                The Journey
+            </h2>
+            <div class="section-content">
+                <p>I've always been fascinated by how things work and why they don't. Systems. People. Processes. Somewhere between "how it should work" and "how it actually works," that's where I've always thrived.</p>
+                
+                <p>My career began in operations and project environments where I analyzed workflows, mapped processes, and fixed inefficiencies that others walked past. Over time, I realized what I enjoyed most wasn't the transactions. It was solving the underlying problems. Understanding pain points, clarifying needs, and translating ideas into actionable solutions. That's business analysis in its purest form.</p>
+                
+                <p>Across industries - banking, energy, technology - I led initiatives that improved efficiency, enabled automation, and turned complex stakeholder requirements into real outcomes. Each role gave me a new lens: technical systems from my computer science background, structured problem-solving from my MBA and PMP, and data-driven insight from analytics and Scrum methodologies.</p>
+            </div>
+        </section>
+        
+        <!-- The Realization -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="section-icon">🧭</span>
+                The Realization
+            </h2>
+            <div class="section-content">
+                <p>For years, I thought I was simply "good at fixing things." Then it clicked: that's what Business Analysts actually do. I'd been doing BA work all along. Identifying gaps, defining requirements, validating solutions, and guiding implementation. The title just hadn't caught up to the work.</p>
+                
+                <p>That shift changed everything. It reframed my experience, reconnected my skills, and gave me language for what I'd always done intuitively: turn chaos into clarity.</p>
+            </div>
+        </section>
+        
+        <!-- Why This Portal -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="section-icon">🚀</span>
+                Why I Built This Portal
+            </h2>
+            <div class="section-content">
+                <p>TheBAPortal exists for professionals like me - people with solid experience who feel unseen or "stuck" because their titles don't match their capabilities.</p>
+                
+                <p>I built this space to help you bridge that gap:</p>
+                <ul>
+                    <li>Translate your existing work into BA-aligned achievements</li>
+                    <li>Learn to communicate value beyond your job title</li>
+                    <li>Gain clarity on frameworks, documentation, and practical tools that accelerate your BA career</li>
+                </ul>
+                
+                <p>Real experience. Real strategies. No fluff.</p>
+            </div>
+        </section>
+        
+        <!-- Outside Work -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="section-icon">❤️</span>
+                Outside Work
+            </h2>
+            <div class="section-content">
+                <p>Beyond business analysis, I support families with special-needs children through respite care. That experience keeps me grounded. It's taught me empathy, active listening, and how to uncover what people truly need before jumping to solutions. Those same principles shape how I approach business analysis. At its core, BA work is about people: understanding them, supporting them, and building systems that make their work easier.</p>
+            </div>
+        </section>
+        
+        <!-- Real Talk -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="section-icon">🎯</span>
+                Real Talk
+            </h2>
+            <div class="section-content">
+                <p>If you've ever felt overqualified but under-recognized, this space is for you. You don't need to start over. You just need to reframe your story.</p>
+                
+                <p>Business Analysis isn't a job title. It's a mindset that turns experience into impact. That's what TheBAPortal is about. And that's what I help you do.</p>
+            </div>
+        </section>
+        
+        <!-- Tagline -->
+        <section class="tagline">
+            Your experience matters. Your story matters. Let's make sure the world sees it.
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <p><strong>TheBAPortal</strong> by Omojo - The BA Learning Portal</p>
+        <p>Professional development for Business Analysts at every stage</p>
+        <p>
+            <a href="About_the_Author.html">About</a> | 
+            <a href="contact.html">Contact</a> | 
+            <a href="community-dashboard.html">Challenges</a>
+        </p>
+    </footer>
+</body>
+</html>

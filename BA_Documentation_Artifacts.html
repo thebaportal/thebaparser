@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="Master BA artifacts: requirements docs, use cases, wireframes, process flows. Learn documentation every business analyst needs.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BA Documentation & Artifacts | Requirements, Use Cases, Wireframes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #b0c4de;
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            color: #0a1628;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .nav-container {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-bottom: 2px solid #00FFD9;
+        }
+        
+        .nav-title {
+            font-size: 0.9em;
+            color: #00FFD9;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-btn {
+            padding: 10px 16px;
+            background: white;
+            border: 2px solid #00FFD9;
+            color: #00FFD9;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.85em;
+        }
+        
+        .nav-btn:hover {
+            background: #00FFD9;
+            color: #0a1628;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn.active {
+            background: #00FFD9;
+            color: #0a1628;
+        }
+        
+        main {
+            padding: 40px 30px;
+        }
+        
+        .artifact-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .artifact-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .artifact-header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            color: #0a1628;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .artifact-header h2 {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+        
+        .artifact-header .tagline {
+            font-size: 1.05em;
+            opacity: 0.95;
+        }
+        
+        .artifact-icon {
+            font-size: 2.5em;
+            margin-right: 15px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        
+        .info-card {
+            border-left: 5px solid #00FFD9;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .info-card h3 {
+            color: #00FFD9;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-icon {
+            width: 35px;
+            height: 35px;
+            background: #00FFD9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a1628;
+            font-weight: bold;
+            font-size: 1.1em;
+            flex-shrink: 0;
+        }
+        
+        .info-card-inner {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .purpose-section {
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            color: #00FF66;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .example-box {
+            background: #0a1628;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+        
+        .example-box-title {
+            color: #00FF66;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        table th {
+            background: #00FFD9;
+            color: #0a1628;
+            padding: 10px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            background: white;
+        }
+        
+        table tr:nth-child(even) td {
+            background: #f9f9f9;
+        }
+        
+        .use-cases {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .use-cases li {
+            margin-bottom: 12px;
+            padding: 12px;
+            background: #e8eaf6;
+            border-left: 3px solid #00FFD9;
+            border-radius: 3px;
+        }
+        
+        .use-cases li strong {
+            color: #00FF66;
+        }
+        
+        .key-points {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .key-points li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+        }
+        
+        .key-points li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00FFD9;
+            font-weight: bold;
+        }
+        
+        .template-section {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .template-label {
+            color: #00FF66;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+            font-size: 0.9em;
+        }
+        
+        .wireframe {
+            background: #0a1628;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            padding: 20px;
+            margin-top: 10px;
+        }
+        
+        .wireframe-box {
+            background: white;
+            border: 1px solid #999;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 3px;
+        }
+        
+        .wireframe-header {
+            background: #00FFD9;
+            color: #0a1628;
+            padding: 10px;
+            margin: -20px -20px 15px -20px;
+            border-radius: 3px 3px 0 0;
+            font-weight: 600;
+        }
+        
+        .wireframe-content {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .ba-tips {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            border-radius: 3px;
+            margin-top: 15px;
+        }
+        
+        .ba-tips-title {
+            color: #e65100;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .ba-tips ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .ba-tips li {
+            margin-bottom: 6px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.9em;
+            color: #555;
+        }
+        
+        .ba-tips li:before {
+            content: "💡";
+            position: absolute;
+            left: 0;
+        }
+        
+        .artifact-usage {
+            background: #e3f2fd;
+            border-left: 4px solid #00FFD9;
+            padding: 15px;
+            border-radius: 3px;
+            margin-top: 15px;
+        }
+        
+        .artifact-usage-title {
+            color: #1565c0;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .artifact-usage p {
+            font-size: 0.95em;
+            color: #555;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #e0e0e0;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            nav {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            main {
+                padding: 20px 15px;
+            }
+            
+            .info-card {
+                padding: 15px;
+            }
+            
+            .artifact-header h2 {
+                font-size: 1.6em;
+            }
+        }
+    
+        /* OMOJO COLOR HIERARCHY FIX */
+        /* Reduce lime intensity on learning modules */
+        
+        /* Headers: Bright cyan only */
+        header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%) !important;
+            color: #00FFD9 !important;
+        }
+        
+        header h1 {
+            color: #00FFD9 !important;
+        }
+        
+        header p {
+            color: #b0c4de !important;
+        }
+        
+        /* Category headers: Cyan + softer accent */
+        .category-header {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%) !important;
+            border: 2px solid #00FFD9 !important;
+        }
+        
+        .category-header h2 {
+            color: #00FFD9 !important;
+        }
+        
+        /* Body background: Dark navy */
+        body {
+            background: #0a1628 !important;
+            color: #b0c4de !important;
+        }
+        
+        .container {
+            background: #0a1628 !important;
+            color: #b0c4de !important;
+        }
+        
+        main {
+            background: #0a1628 !important;
+        }
+        
+        /* Cards: Dark with cyan border */
+        .skill-card, .component, .resource-card, .interview-card, .mistake-card {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%) !important;
+            border-left: 3px solid #00FFD9 !important;
+            color: #b0c4de !important;
+        }
+        
+        .skill-card h3, .component h3, .resource-card h3 {
+            color: #00FFD9 !important;
+        }
+        
+        /* Nav: Keep cyan border, dark background */
+        .nav-container {
+            background: #0a1628 !important;
+            border-bottom: 2px solid #00FFD9 !important;
+        }
+        
+        .nav-btn {
+            background: transparent !important;
+            border: 2px solid #00FFD9 !important;
+            color: #00FFD9 !important;
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            background: #00FFD9 !important;
+            color: #0a1628 !important;
+        }
+        
+        /* Buttons: Lime ONLY for CTAs */
+        button, .btn {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%) !important;
+            color: #0a1628 !important;
+        }
+        
+        /* Text: Light for readability */
+        p, li, span {
+            color: #b0c4de !important;
+        }
+        
+        h1, h2, h3, h4 {
+            color: #00FFD9 !important;
+        }
+
+</style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "BA Documentation & Artifacts",
+      "description": "Master business analysis documentation including requirements, use cases, wireframes, and process flows.",
+      "provider": {
+        "@type": "Organization",
+        "name": "TheBAPortal"
+      }
+    }
+    </script>
+</head>
+<body>
+    <nav style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(10, 22, 40, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid #00FFD9;"><a href="index.html" style="font-size: 1.8em; font-weight: 700; color: #00FFD9; text-decoration: none; letter-spacing: 1px;">TheBAPortal</a><ul style="display: flex; gap: 30px; list-style: none;"><li><a href="index.html#features" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Learning</a></li><li><a href="index.htmlBA_Templates_Artifacts.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Templates</a></li><li><a href="BA_Career_Progression.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Career</a></li><li><a href="community-dashboard.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Community</a></li><li><a href="contact.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Contact</a></li></ul></nav>
+    <div class="container">
+        <header>
+            <h1>📋 BA Documentation & Artifacts</h1>
+            <p>Understanding the Key Deliverables Business Analysts Create</p>
+        </header>
+        
+        <div class="nav-container">
+            <div class="nav-title">Select an Artifact Type</div>
+            <nav>
+                <button class="nav-btn active" onclick="showArtifact('user-stories')">User Stories</button>
+                <button class="nav-btn" onclick="showArtifact('use-cases')">Use Cases</button>
+                <button class="nav-btn" onclick="showArtifact('requirements')">Requirements Doc</button>
+                <button class="nav-btn" onclick="showArtifact('wireframes')">Wireframes</button>
+                <button class="nav-btn" onclick="showArtifact('process-flows')">Process Flows</button>
+                <button class="nav-btn" onclick="showArtifact('business-rules')">Business Rules</button>
+                <button class="nav-btn" onclick="showArtifact('test-plan')">Test Plans</button>
+                <button class="nav-btn" onclick="showArtifact('stakeholder-analysis')">Stakeholder Analysis</button>
+            </nav>
+        </div>
+        
+        <main>
+            <!-- USER STORIES -->
+            <div id="user-stories" class="artifact-section active">
+                <div class="artifact-header">
+                    <h2><span class="artifact-icon">📖</span>User Stories</h2>
+                    <p class="tagline">Short, simple descriptions of a feature from the user's perspective</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="info-card">
+                        <h3><span class="card-icon">?</span>What It Is</h3>
+                        <div class="info-card-inner">
+                            <p>A user story is a brief, informal description of a feature told from the perspective of the person using it. It focuses on the "who," "what," and "why" rather than technical details. User stories are the foundation of Agile development and drive sprint planning.</p>
+                            <div class="artifact-usage">
+                                <div class="artifact-usage-title">When It's Used</div>
+                                <p>Agile/Scrum projects, backlog refinement, sprint planning, development sprints</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">📝</span>Standard Format</h3>
+                        <div class="info-card-inner">
+                            <div class="template-section">
+                                <span class="template-label">Basic Template:</span>
+                                <div class="example-box">
+                                    <div class="example-box-title">As a [user type],</div>
+                                    I want to [perform an action],<br/>
+                                    So that [business value/benefit].
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">💼</span>Real Example</h3>
+                        <div class="info-card-inner">
+                            <p><strong>Context:</strong> Building an e-commerce website</p>
+                            <div class="example-box">
+                                <div class="example-box-title">User Story:</div>
+                                As a <strong>customer shopping online</strong>,<br/>
+                                I want to <strong>save items to a wishlist</strong>,<br/>
+                                So that <strong>I can review them later before purchasing</strong>.
+                            </div>
+                            <div class="ba-tips">
+                                <div class="ba-tips-title">BA Pro Tips:</div>
+                                <ul>
+                                    <li>Keep stories small enough to complete in one sprint (2-5 days)</li>
+                                    <li>Add "Acceptance Criteria" to clarify what "done" looks like</li>
+                                    <li>Use simple, non-technical language</li>
+                                    <li>Focus on user value, not implementation details</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">✅</span>Acceptance Criteria Example</h3>
+                        <div class="info-card-inner">
+                            <p><strong>For the wishlist story above:</strong></p>
+                            <div class="example-box">
+                                <div class="example-box-title">Acceptance Criteria:</div>
+                                ✓ User can click "Add to Wishlist" button on product page<br/>
+                                ✓ Item appears in user's wishlist immediately<br/>
+                                ✓ User can view their wishlist at any time<br/>
+                                ✓ User can remove items from wishlist<br/>
+                                ✓ Wishlist persists even if user logs out<br/>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">🎯</span>BA's Role</h3>
+                        <div class="info-card-inner">
+                            <ul class="key-points">
+                                <li>Gather user needs through interviews and research</li>
+                                <li>Write clear, concise user stories</li>
+                                <li>Define acceptance criteria with the team</li>
+                                <li>Prioritize stories in the backlog</li>
+                                <li>Answer clarification questions during development</li>
+                                <li>Validate completed stories against acceptance criteria</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- USE CASES -->
+            <div id="use-cases" class="artifact-section">
+                <div class="artifact-header">
+                    <h2><span class="artifact-icon">🎬</span>Use Cases</h2>
+                    <p class="tagline">Detailed scenarios showing how users interact with a system</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="info-card">
+                        <h3><span class="card-icon">?</span>What It Is</h3>
+                        <div class="info-card-inner">
+                            <p>A use case is a detailed, step-by-step description of how a user (actor) interacts with a system to accomplish a goal. Use cases show both the "happy path" (everything goes right) and alternative scenarios (what happens when things go wrong).</p>
+                            <div class="artifact-usage">
+                                <div class="artifact-usage-title">When It's Used</div>
+                                <p>Waterfall projects, complex business processes, system design, stakeholder communication, test planning</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">📋</span>Key Components</h3>
+                        <div class="info-card-inner">
+                            <ul class="key-points">
+                                <li><strong>Actor:</strong> The user or external system</li>
+                                <li><strong>Preconditions:</strong> What must be true before the use case starts</li>
+                                <li><strong>Main Flow:</strong> The successful path (step-by-step)</li>
+                                <li><strong>Alternative Flows:</strong> What happens if something goes wrong</li>
+                                <li><strong>Postconditions:</strong> The state after the use case completes</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">💼</span>Real Example</h3>
+                        <div class="info-card-inner">
+                            <p><strong>Context:</strong> Bank ATM system</p>
+                            <div class="example-box">
+                                <div class="example-box-title">Use Case: Withdraw Cash from ATM</div>
+                                <strong>Actor:</strong> Customer<br/>
+                                <strong>Preconditions:</strong> Customer has valid ATM card; ATM has cash<br/><br/>
+                                
+                                <strong>Main Flow (Happy Path):</strong><br/>
+                                1. Customer inserts ATM card<br/>
+                                2. System validates card<br/>
+                                3. Customer enters PIN<br/>
+                                4. System verifies PIN is correct<br/>
+                                5. Customer selects "Withdraw Cash"<br/>
+                                6. Customer enters amount ($100)<br/>
+                                7. System verifies sufficient balance<br/>
+                                8. System dispenses cash<br/>
+                                9. System returns card<br/>
+                                10. Transaction complete; customer leaves<br/><br/>
+                                
+                                <strong>Alternative Flow (Insufficient Funds):</strong><br/>
+                                At step 7: If customer doesn't have enough balance:<br/>
+                                7a. System displays "Insufficient funds" error<br/>
+                                7b. System prompts customer to enter different amount<br/>
+                                7c. Return to step 6
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">🎯</span>BA's Role</h3>
+                        <div class="info-card-inner">
+                            <ul class="key-points">
+                                <li>Identify all actors and their interactions with the system</li>
+                                <li>Document the main success scenario in detail</li>
+                                <li>Identify and document alternative/error scenarios</li>
+                                <li>Validate use cases with stakeholders and developers</li>
+                                <li>Use use cases as basis for test plan development</li>
+                                <li>Ensure complete system coverage across all use cases</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- REQUIREMENTS DOCUMENT -->
+            <div id="requirements" class="artifact-section">
+                <div class="artifact-header">
+                    <h2><span class="artifact-icon">📄</span>Requirements Document</h2>
+                    <p class="tagline">Comprehensive specification of what the system must do</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="info-card">
+                        <h3><span class="card-icon">?</span>What It Is</h3>
+                        <div class="info-card-inner">
+                            <p>A requirements document is a formal specification that details all functional and non-functional requirements for a system. It serves as the contract between business stakeholders and development teams, defining what will be built and how it will behave.</p>
+                            <div class="artifact-usage">
+                                <div class="artifact-usage-title">When It's Used</div>
+                                <p>Waterfall/traditional projects, complex systems, formal contracts, regulatory compliance, traceability requirements</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">📋</span>Typical Sections</h3>
+                        <div class="info-card-inner">
+                            <ul class="key-points">
+                                <li><strong>Executive Summary:</strong> High-level overview and business goals</li>
+                                <li><strong>Functional Requirements:</strong> What the system must do</li>
+                                <li><strong>Non-Functional Requirements:</strong> Performance, security, scalability</li>
+                                <li><strong>User Requirements:</strong> User roles and permissions</li>
+                                <li><strong>System Requirements:</strong> Technical specifications</li>
+                                <li><strong>Constraints:</strong> Limitations and dependencies</li>
+                                <li><strong>Assumptions:</strong> What we're assuming is true</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">💼</span>Requirements Matrix Example</h3>
+                        <div class="info-card-inner">
+                            <p><strong>Context:</strong> New customer portal for a bank</p>
+                            <table>
+                                <tr>
+                                    <th>Req ID</th>
+                                    <th>Requirement</th>
+                                    <th>Type</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                </tr>
+                                <tr>
+                                    <td>FR-001</td>
+                                    <td>User must be able to log in with username/password</td>
+                                    <td>Functional</td>
+                                    <td>High</td>
+                                    <td>Complete</td>
+                                </tr>
+                                <tr>
+                                    <td>FR-002</td>
+                                    <td>User must be able to view account balance</td>
+                                    <td>Functional</td>
+                                    <td>High</td>
+                                    <td>Complete</td>
+                                </tr>
+                                <tr>
+                                    <td>FR-003</td>
+                                    <td>User must be able to transfer funds between accounts</td>
+                                    <td>Functional</td>
+                                    <td>High</td>
+                                    <td>In Progress</td>
+                                </tr>
+                                <tr>
+                                    <td>NFR-001</td>
+                                    <td>System must load account page in less than 2 seconds</td>
+                                    <td>Non-Functional</td>
+                                    <td>Medium</td>
+                                    <td>Testing</td>
+                                </tr>
+                                <tr>
+                                    <td>NFR-002</td>
+                                    <td>All transactions must be encrypted with SSL/TLS</td>
+                                    <td>Non-Functional</td>
+                                    <td>High</td>
+                                    <td>Complete</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">📝</span>Sample Requirement Write-up</h3>
+                        <div class="info-card-inner">
+                            <div class="example-box">
+                                <div class="example-box-title">FR-003: Fund Transfer Functionality</div>
+                                <strong>Description:</strong> Users shall be able to transfer funds from one account to another within the same bank.<br/><br/>
+                                
+                                <strong>Requirements:</strong><br/>
+                                • User must select source and destination accounts<br/>
+                                • User must enter transfer amount<br/>
+                                • System must validate sufficient balance exists<br/>
+                                • System must display confirmation screen<br/>
+                                • User must confirm transfer<br/>
+                                • System must process transfer immediately<br/>
+                                • System must display receipt/confirmation<br/><br/>
+                                
+                                <strong>Constraints:</strong><br/>
+                                • Transfer limit: $10,000 per transaction<br/>
+                                • Transfer daily limit: $50,000<br/>
+                                • Transfers between accounts of same customer only
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">🎯</span>BA's Role</h3>
+                        <div class="info-card-inner">
+                            <ul class="key-points">
+                                <li>Gather all requirements from stakeholders</li>
+                                <li>Organize and document requirements systematically</li>
+                                <li>Ensure requirements are clear, complete, and testable</li>
+                                <li>Manage requirement traceability (track changes)</li>
+                                <li>Obtain stakeholder approval and sign-off</li>
+                                <li>Manage requirement changes throughout project</li>
+                                <li>Ensure requirements map to test cases</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- WIREFRAMES -->
+            <div id="wireframes" class="artifact-section">
+                <div class="artifact-header">
+                    <h2><span class="artifact-icon">🎨</span>Wireframes & Mockups</h2>
+                    <p class="tagline">Visual representations of system layout and user interface</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="info-card">
+                        <h3><span class="card-icon">?</span>What It Is</h3>
+                        <div class="info-card-inner">
+                            <p>Wireframes are low-fidelity visual sketches of a system's user interface. They show page layout, navigation, buttons, and where content goes—without worrying about colors or detailed design. Mockups are higher-fidelity versions that look more like the final product.</p>
+                            <div class="artifact-usage">
+                                <div class="artifact-usage-title">When It's Used</div>
+                                <p>UI/UX design, requirements clarification, stakeholder reviews, developer handoff, user testing</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">🎯</span>Purpose</h3>
+                        <div class="info-card-inner">
+                            <ul class="key-points">
+                                <li>Communicate user interface concepts visually</li>
+                                <li>Get stakeholder feedback before development</li>
+                                <li>Clarify user flows and navigation</li>
+                                <li>Document screen layouts and components</li>
+                                <li>Support user testing and validation</li>
+                                <li>Serve as design reference for developers</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">💼</span>Example Wireframe</h3>
+                        <div class="info-card-inner">
+                            <p><strong>Context:</strong> E-commerce product page</p>
+                            <div class="wireframe">
+                                <div class="wireframe-header">Product Page Layout</div>
+                                <div class="wireframe-box">
+                                    <div style="background: #ddd; padding: 10px; margin-bottom: 10px; text-align: center;">
+                                        HEADER / NAVIGATION BAR
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                        <div>
+                                            <div style="background: #ddd; padding: 40px; margin-bottom: 10px; text-align: center;">
+                                                PRODUCT IMAGE
+                                            </div>
+                                            <div style="background: #ddd; padding: 20px; margin-bottom: 10px; text-align: center;">
+                                                THUMBNAIL IMAGES
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div style="background: #e0e0e0; padding: 10px; margin-bottom: 10px;">
+                                                Product Name
+                                            </div>
+                                            <div style="background: #e0e0e0; padding: 10px; margin-bottom: 10px;">
+                                                ⭐⭐⭐⭐⭐ (142 Reviews)
+                                            </div>
+                                            <div style="background: #e0e0e0; padding: 10px; margin-bottom: 10px;">
+                                                Price: $XX.XX
+                                            </div>
+                                            <div style="background: #e0e0e0; padding: 10px; margin-bottom: 10px;">
+                                                Stock Status
+                                            </div>
+                                            <div style="background: #e0e0e0; padding: 10px; margin-bottom: 10px;">
+                                                Quantity: [___]  [Add to Cart]
+                                            </div>
+                                            <div style="background: #e0e0e0; padding: 10px;">
+                                                [Add to Wishlist]  [Share]
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">📝</span>Wireframe Annotations</h3>
+                        <div class="info-card-inner">
+                            <p><strong>BAs add detailed notes explaining:</strong></p>
+                            <div class="example-box">
+                                • What each section does<br/>
+                                • User interactions (click, scroll, etc.)<br/>
+                                • Conditional logic (show/hide elements)<br/>
+                                • Data sources (where info comes from)<br/>
+                                • Navigation flows (where clicking leads)<br/>
+                                • Validation rules (for form fields)
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">🎯</span>BA's Role</h3>
+                        <div class="info-card-inner">
+                            <ul class="key-points">
+                                <li>Understand user needs and user flows</li>
+                                <li>Collaborate with designers on layout and navigation</li>
+                                <li>Create or review wireframes for all key screens</li>
+                                <li>Add annotations explaining functionality and logic</li>
+                                <li>Facilitate stakeholder reviews and feedback</li>
+                                <li>Iterate wireframes based on feedback</li>
+                                <li>Hand off wireframes to designers and developers</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PROCESS FLOWS -->
+            <div id="process-flows" class="artifact-section">
+                <div class="artifact-header">
+                    <h2><span class="artifact-icon">🔄</span>Process Flow Templates</h2>
+                    <p class="tagline">Visual representation of how work moves through a business process</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="info-card">
+                        <h3><span class="card-icon">?</span>What It Is</h3>
+                        <div class="info-card-inner">
+                            <p>A process flow diagram (also called a flowchart) shows the sequence of steps in a business process. It uses shapes to represent different types of activities and diamonds to show decision points. Process flows help teams understand how work currently flows and how it should flow in the future.</p>
+                            <div class="artifact-usage">
+                                <div class="artifact-usage-title">When It's Used</div>
+                                <p>Process improvement projects, system design, documentation, training, automation initiatives</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">📊</span>Flowchart Symbols</h3>
+                        <div class="info-card-inner">
+                            <table>
+                                <tr>
+                                    <th>Symbol</th>
+                                    <th>Meaning</th>
+                                    <th>Example</th>
+                                </tr>
+                                <tr>
+                                    <td>⭕ (Oval)</td>
+                                    <td>Start/End</td>
+                                    <td>Start Process, End Process</td>
+                                </tr>
+                                <tr>
+                                    <td>▭ (Rectangle)</td>
+                                    <td>Activity/Task</td>
+                                    <td>Submit Order, Verify Payment</td>
+                                </tr>
+                                <tr>
+                                    <td>◇ (Diamond)</td>
+                                    <td>Decision Point</td>
+                                    <td>Is order approved?</td>
+                                </tr>
+                                <tr>
+                                    <td>▭ (Parallelogram)</td>
+                                    <td>Input/Output</td>
+                                    <td>Receive order form</td>
+                                </tr>
+                                <tr>
+                                    <td>→ (Arrow)</td>
+                                    <td>Flow Direction</td>
+                                    <td>Connect steps</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">💼</span>Example: Customer Order Process</h3>
+                        <div class="info-card-inner">
+                            <p><strong>Context:</strong> E-commerce order fulfillment</p>
+                            <div class="example-box">
+                                <div class="example-box-title">Simplified Flow:</div>
+                                START<br/>
+                                  ↓<br/>
+                                Customer Places Order<br/>
+                                  ↓<br/>
+                                System Validates Payment ◇ (Payment OK?)<br/>
+                                  ↓ Yes              ↓ No<br/>
+                                Send Confirmation    Send Failure Email<br/>
+                                  ↓                  ↓<br/>
+                                Pick Items          [END]<br/>
+                                  ↓<br/>
+                                Pack Order<br/>
+                                  ↓<br/>
+                                Generate Shipping Label<br/>
+                                  ↓<br/>
+                                Hand to Carrier<br/>
+                                  ↓<br/>
+                                Send Tracking Info to Customer<br/>
+                                  ↓<br/>
+                                [END]
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">🎯</span>BA's Role</h3>
+                        <div class="info-card-inner">
+                            <ul class="key-points">
+                                <li>Interview process owners to understand current state</li>
+                                <li>Map existing process flows (AS-IS)</li>
+                                <li>Identify inefficiencies and bottlenecks</li>
+                                <li>Design improved process flows (TO-BE)</li>
+                                <li>Use tools like Visio, Lucidchart, or Draw.io</li>
+                                <li>Validate flows with stakeholders</li>
+                                <li>Use flows as basis for system automation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- BUSINESS RULES -->
+            <div id="business-rules" class="artifact-section">
+                <div class="artifact-header">
+                    <h2><span class="artifact-icon">⚖️</span>Business Rules</h2>
+                    <p class="tagline">The specific policies and constraints that govern system behavior</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="info-card">
+                        <h3><span class="card-icon">?</span>What It Is</h3>
+                        <div class="info-card-inner">
+                            <p>Business rules are specific policies, constraints, or conditions that define how the business operates and how the system should behave. They answer questions like "What discount percentage should apply?" or "What's the maximum transaction amount?" Business rules are critical for developers to implement correctly.</p>
+                            <div class="artifact-usage">
+                                <div class="artifact-usage-title">When It's Used</div>
+                                <p>All project types, especially where business logic is complex, when rules change frequently, compliance/regulatory requirements</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">📋</span>Types of Business Rules</h3>
+                        <div class="info-card-inner">
+                            <ul class="key-points">
+                                <li><strong>Calculations:</strong> How to compute values (discounts, taxes, fees)</li>
+                                <li><strong>Validations:</strong> What data is acceptable (email format, age limits)</li>
+                                <li><strong>Constraints:</strong> Limits on values or actions</li>
+                                <li><strong>Conditions:</strong> If-then logic (if order &gt; $500, then apply discount)</li>
+                                <li><strong>Policies:</strong> Business procedures (approval workflows, approval limits)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">💼</span>Examples from E-commerce</h3>
+                        <div class="info-card-inner">
+                            <div class="example-box">
+                                <div class="example-box-title">Business Rules:</div>
+                                BR-001: If order total exceeds $100, apply 10% discount<br/>
+                                BR-002: If order total exceeds $500, apply 15% discount<br/>
+                                BR-003: Customer must be at least 18 years old to purchase<br/>
+                                BR-004: Free shipping if order total exceeds $75<br/>
+                                BR-005: Sales tax applies only to orders shipped to certain states<br/>
+                                BR-006: Customers can return items within 30 days of purchase<br/>
+                                BR-007: Restocking fee of 15% applies to returns (except defective items)<br/>
+                                BR-008: Only customers with 'Premium' membership can use priority shipping<br/>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">📝</span>Detailed Business Rule</h3>
+                        <div class="info-card-inner">
+                            <div class="example-box">
+                                <div class="example-box-title">BR-001: Discount Calculation</div>
+                                <strong>Rule ID:</strong> BR-001<br/>
+                                <strong>Rule Name:</strong> Quantity Discount<br/>
+                                <strong>Description:</strong> Apply tiered discounts based on order quantity<br/><br/>
+                                
+                                <strong>Logic:</strong><br/>
+                                IF order quantity 1-10: NO discount<br/>
+                                IF order quantity 11-25: Apply 5% discount<br/>
+                                IF order quantity 26-50: Apply 10% discount<br/>
+                                IF order quantity 50+: Apply 15% discount<br/><br/>
+                                
+                                <strong>Affected Screens:</strong> Order Entry, Cart, Confirmation<br/>
+                                <strong>Source System:</strong> Pricing Database<br/>
+                                <strong>Exception Handling:</strong> Contact sales manager for additional discounts
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">🎯</span>BA's Role</h3>
+                        <div class="info-card-inner">
+                            <ul class="key-points">
+                                <li>Interview business stakeholders to identify all business rules</li>
+                                <li>Document rules clearly and unambiguously</li>
+                                <li>Identify rule exceptions and special cases</li>
+                                <li>Organize rules in searchable documents or tools</li>
+                                <li>Ensure developers understand and implement rules correctly</li>
+                                <li>Include business rules in test plans</li>
+                                <li>Manage rule changes as business evolves</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TEST PLANS -->
+            <div id="test-plan" class="artifact-section">
+                <div class="artifact-header">
+                    <h2><span class="artifact-icon">✅</span>Test Plans & Test Cases</h2>
+                    <p class="tagline">Specifications for validating that the system works as intended</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="info-card">
+                        <h3><span class="card-icon">?</span>What It Is</h3>
+                        <div class="info-card-inner">
+                            <p>A test plan outlines the testing strategy for a project—what will be tested, how it will be tested, and who will do the testing. Test cases are specific scenarios that verify individual requirements or features work correctly. Together they ensure quality before release.</p>
+                            <div class="artifact-usage">
+                                <div class="artifact-usage-title">When It's Used</div>
+                                <p>All projects, especially before go-live, regression testing, quality assurance</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">📋</span>Test Plan Contents</h3>
+                        <div class="info-card-inner">
+                            <ul class="key-points">
+                                <li><strong>Scope:</strong> What's included/excluded from testing</li>
+                                <li><strong>Approach:</strong> Types of testing (functional, integration, UAT, etc.)</li>
+                                <li><strong>Schedule:</strong> Testing timeline and phases</li>
+                                <li><strong>Resources:</strong> Who's involved (testers, BA, etc.)</li>
+                                <li><strong>Deliverables:</strong> What outputs testing produces</li>
+                                <li><strong>Risk & Exit Criteria:</strong> When testing is complete</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">💼</span>Test Case Example</h3>
+                        <div class="info-card-inner">
+                            <p><strong>Context:</strong> Testing login functionality</p>
+                            <table>
+                                <tr>
+                                    <th>Test Case ID</th>
+                                    <th>Scenario</th>
+                                    <th>Steps</th>
+                                    <th>Expected Result</th>
+                                    <th>Status</th>
+                                </tr>
+                                <tr>
+                                    <td>TC-001</td>
+                                    <td>Valid Login</td>
+                                    <td>1. Enter valid username<br/>2. Enter valid password<br/>3. Click Login</td>
+                                    <td>User is logged in and directed to dashboard</td>
+                                    <td>✓ Pass</td>
+                                </tr>
+                                <tr>
+                                    <td>TC-002</td>
+                                    <td>Invalid Password</td>
+                                    <td>1. Enter valid username<br/>2. Enter incorrect password<br/>3. Click Login</td>
+                                    <td>Error message: "Invalid credentials"</td>
+                                    <td>✓ Pass</td>
+                                </tr>
+                                <tr>
+                                    <td>TC-003</td>
+                                    <td>Locked Account</td>
+                                    <td>1. Enter username for locked account<br/>2. Enter password<br/>3. Click Login</td>
+                                    <td>Error message: "Account locked. Contact support."</td>
+                                    <td>✓ Pass</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">🎯</span>BA's Role</h3>
+                        <div class="info-card-inner">
+                            <ul class="key-points">
+                                <li>Develop overall test plan strategy</li>
+                                <li>Create test cases based on requirements and use cases</li>
+                                <li>Define test data needs</li>
+                                <li>Map test cases to requirements (traceability)</li>
+                                <li>Execute or oversee User Acceptance Testing (UAT)</li>
+                                <li>Document test results and issues</li>
+                                <li>Manage defect resolution and retesting</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- STAKEHOLDER ANALYSIS -->
+            <div id="stakeholder-analysis" class="artifact-section">
+                <div class="artifact-header">
+                    <h2><span class="artifact-icon">👥</span>Stakeholder Analysis & RACI</h2>
+                    <p class="tagline">Identifying who's involved and their roles and responsibilities</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="info-card">
+                        <h3><span class="card-icon">?</span>What It Is</h3>
+                        <div class="info-card-inner">
+                            <p>Stakeholder analysis identifies everyone affected by or involved in a project—their interests, influence, and concerns. A RACI matrix clarifies roles: who's Responsible, Accountable, Consulted, and Informed. This prevents confusion and ensures smooth project execution.</p>
+                            <div class="artifact-usage">
+                                <div class="artifact-usage-title">When It's Used</div>
+                                <p>Project kickoff, complex projects with many stakeholders, governance, decision-making processes</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">📊</span>RACI Definitions</h3>
+                        <div class="info-card-inner">
+                            <ul class="key-points">
+                                <li><strong>R (Responsible):</strong> Does the work; executes tasks</li>
+                                <li><strong>A (Accountable):</strong> Final authority; approves work (only one per task)</li>
+                                <li><strong>C (Consulted):</strong> Provides input and expertise; asked for feedback</li>
+                                <li><strong>I (Informed):</strong> Kept in loop; receives updates</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">💼</span>RACI Matrix Example</h3>
+                        <div class="info-card-inner">
+                            <p><strong>Context:</strong> CRM System Implementation</strong></p>
+                            <table>
+                                <tr>
+                                    <th>Task</th>
+                                    <th>Project Manager</th>
+                                    <th>Business Analyst</th>
+                                    <th>Sales VP</th>
+                                    <th>IT Manager</th>
+                                    <th>End Users</th>
+                                </tr>
+                                <tr>
+                                    <td>Gather Requirements</td>
+                                    <td>I</td>
+                                    <td>R/A</td>
+                                    <td>C</td>
+                                    <td>C</td>
+                                    <td>C</td>
+                                </tr>
+                                <tr>
+                                    <td>System Configuration</td>
+                                    <td>I</td>
+                                    <td>C</td>
+                                    <td>I</td>
+                                    <td>R/A</td>
+                                    <td>I</td>
+                                </tr>
+                                <tr>
+                                    <td>UAT Execution</td>
+                                    <td>I</td>
+                                    <td>C</td>
+                                    <td>A</td>
+                                    <td>I</td>
+                                    <td>R</td>
+                                </tr>
+                                <tr>
+                                    <td>Go-Live Decision</td>
+                                    <td>C</td>
+                                    <td>C</td>
+                                    <td>A</td>
+                                    <td>C</td>
+                                    <td>I</td>
+                                </tr>
+                                <tr>
+                                    <td>User Training</td>
+                                    <td>I</td>
+                                    <td>R</td>
+                                    <td>A</td>
+                                    <td>I</td>
+                                    <td>R</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">📝</span>Stakeholder Profile</h3>
+                        <div class="info-card-inner">
+                            <div class="example-box">
+                                <div class="example-box-title">Example Stakeholder Profile:</div>
+                                <strong>Name:</strong> Jane (Sales VP)<br/>
+                                <strong>Role:</strong> Department Head<br/>
+                                <strong>Interest:</strong> Wants system to improve team efficiency<br/>
+                                <strong>Influence:</strong> HIGH - makes final go/no-go decision<br/>
+                                <strong>Concerns:</strong> Training timeline, disruption to sales<br/>
+                                <strong>Communication Plan:</strong> Weekly status updates; monthly executive briefing<br/>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><span class="card-icon">🎯</span>BA's Role</h3>
+                        <div class="info-card-inner">
+                            <ul class="key-points">
+                                <li>Identify all stakeholders early in project</li>
+                                <li>Assess their interests, influence, and impact</li>
+                                <li>Create and maintain RACI matrix</li>
+                                <li>Develop stakeholder communication plan</li>
+                                <li>Manage expectations across groups</li>
+                                <li>Address conflicts between stakeholders</li>
+                                <li>Keep stakeholders engaged and informed</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p><strong>BA Documentation & Artifacts Guide</strong> | Comprehensive reference for key deliverables Business Analysts create</p>
+            <p>This guide covers 8 major artifact types: User Stories, Use Cases, Requirements Documents, Wireframes, Process Flows, Business Rules, Test Plans, and Stakeholder Analysis</p>
+            <p>Real examples show how each artifact is created and used in actual projects. Understanding these deliverables is essential for BA success.</p>
+        </footer>
+    </div>
+    
+    <script>
+        function showArtifact(artifactType) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.artifact-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(artifactType).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>

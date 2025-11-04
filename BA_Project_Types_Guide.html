@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BA Project Types & Methodologies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #b0c4de;
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            color: #0a1628;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .nav-container {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-bottom: 2px solid #00FFD9;
+        }
+        
+        .nav-title {
+            font-size: 0.9em;
+            color: #00FFD9;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-btn {
+            padding: 10px 18px;
+            background: white;
+            border: 2px solid #00FFD9;
+            color: #00FFD9;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+        
+        .nav-btn:hover {
+            background: #00FFD9;
+            color: #0a1628;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn.active {
+            background: #00FFD9;
+            color: #0a1628;
+        }
+        
+        main {
+            padding: 40px 30px;
+        }
+        
+        .project-type-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .project-type-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .project-header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            color: #0a1628;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .project-header h2 {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+        
+        .project-header .tagline {
+            font-size: 1.05em;
+            opacity: 0.95;
+        }
+        
+        .project-icon {
+            font-size: 2.5em;
+            margin-right: 15px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        
+        .content-card {
+            border-left: 5px solid #00FFD9;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .content-card h3 {
+            color: #00FFD9;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-icon {
+            width: 35px;
+            height: 35px;
+            background: #00FFD9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a1628;
+            font-weight: bold;
+            font-size: 1.1em;
+            flex-shrink: 0;
+        }
+        
+        .content-card-inner {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .subsection {
+            margin-bottom: 20px;
+        }
+        
+        .subsection-title {
+            color: #00FF66;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .item-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .item-list li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            color: #555;
+            font-size: 0.95em;
+        }
+        
+        .item-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #00FFD9;
+            font-weight: bold;
+        }
+        
+        .timeline {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .timeline-item:not(:last-child):before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 40px;
+            width: 2px;
+            height: 20px;
+            background: #00FFD9;
+        }
+        
+        .timeline-marker {
+            width: 32px;
+            height: 32px;
+            background: #00FFD9;
+            border-radius: 50%;
+            color: #0a1628;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85em;
+            flex-shrink: 0;
+            margin-right: 15px;
+        }
+        
+        .timeline-content {
+            flex: 1;
+        }
+        
+        .timeline-content strong {
+            color: #00FF66;
+            display: block;
+            margin-bottom: 3px;
+        }
+        
+        .timeline-content p {
+            color: #555;
+            font-size: 0.9em;
+            margin: 0;
+        }
+        
+        .ba-role {
+            background: #e8eaf6;
+            border-left: 4px solid #00FF66;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .ba-role-title {
+            color: #00FF66;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .ba-role-content {
+            color: #555;
+            font-size: 0.95em;
+        }
+        
+        .ba-role-content ul {
+            list-style: none;
+            padding-left: 15px;
+            margin-top: 10px;
+        }
+        
+        .ba-role-content li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .ba-role-content li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00FF66;
+            font-weight: bold;
+        }
+        
+        .difficulty-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .difficulty-low {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+        
+        .difficulty-medium {
+            background: #ffe0b2;
+            color: #e65100;
+        }
+        
+        .difficulty-high {
+            background: #ffccbc;
+            color: #d84315;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #e0e0e0;
+            font-size: 0.9em;
+        }
+        
+        .key-characteristics {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        
+        .key-characteristics strong {
+            color: #00FF66;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+        
+        .key-char-list {
+            list-style: none;
+            padding-left: 15px;
+        }
+        
+        .key-char-list li {
+            margin-bottom: 6px;
+            color: #555;
+            font-size: 0.9em;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        .key-char-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #00FFD9;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            nav {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            main {
+                padding: 20px 15px;
+            }
+            
+            .content-card {
+                padding: 15px;
+            }
+            
+            .project-header {
+                padding: 20px;
+            }
+            
+            .project-header h2 {
+                font-size: 1.6em;
+            }
+        }
+    
+        /* OMOJO COLOR HIERARCHY FIX */
+        /* Reduce lime intensity on learning modules */
+        
+        /* Headers: Bright cyan only */
+        header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%) !important;
+            color: #00FFD9 !important;
+        }
+        
+        header h1 {
+            color: #00FFD9 !important;
+        }
+        
+        header p {
+            color: #b0c4de !important;
+        }
+        
+        /* Category headers: Cyan + softer accent */
+        .category-header {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%) !important;
+            border: 2px solid #00FFD9 !important;
+        }
+        
+        .category-header h2 {
+            color: #00FFD9 !important;
+        }
+        
+        /* Body background: Dark navy */
+        body {
+            background: #0a1628 !important;
+            color: #b0c4de !important;
+        }
+        
+        .container {
+            background: #0a1628 !important;
+            color: #b0c4de !important;
+        }
+        
+        main {
+            background: #0a1628 !important;
+        }
+        
+        /* Cards: Dark with cyan border */
+        .skill-card, .component, .resource-card, .interview-card, .mistake-card {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%) !important;
+            border-left: 3px solid #00FFD9 !important;
+            color: #b0c4de !important;
+        }
+        
+        .skill-card h3, .component h3, .resource-card h3 {
+            color: #00FFD9 !important;
+        }
+        
+        /* Nav: Keep cyan border, dark background */
+        .nav-container {
+            background: #0a1628 !important;
+            border-bottom: 2px solid #00FFD9 !important;
+        }
+        
+        .nav-btn {
+            background: transparent !important;
+            border: 2px solid #00FFD9 !important;
+            color: #00FFD9 !important;
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            background: #00FFD9 !important;
+            color: #0a1628 !important;
+        }
+        
+        /* Buttons: Lime ONLY for CTAs */
+        button, .btn {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%) !important;
+            color: #0a1628 !important;
+        }
+        
+        /* Text: Light for readability */
+        p, li, span {
+            color: #b0c4de !important;
+        }
+        
+        h1, h2, h3, h4 {
+            color: #00FFD9 !important;
+        }
+
+</style>
+</head>
+<body>
+    <nav style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(10, 22, 40, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid #00FFD9;"><a href="index.html" style="font-size: 1.8em; font-weight: 700; color: #00FFD9; text-decoration: none; letter-spacing: 1px;">TheBAPortal</a><ul style="display: flex; gap: 30px; list-style: none;"><li><a href="index.html#features" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Learning</a></li><li><a href="index.htmlBA_Templates_Artifacts.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Templates</a></li><li><a href="BA_Career_Progression.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Career</a></li><li><a href="community-dashboard.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Community</a></li><li><a href="contact.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Contact</a></li></ul></nav>
+    <div class="container">
+        <header>
+            <h1>📊 BA Project Types & Methodologies</h1>
+            <p>Understanding the Different Categories of Business Analysis Work</p>
+        </header>
+        
+        <div class="nav-container">
+            <div class="nav-title">Select a Project Type</div>
+            <nav>
+                <button class="nav-btn active" onclick="showProjectType('new-system')">New System Implementation</button>
+                <button class="nav-btn" onclick="showProjectType('cots')">COTS</button>
+                <button class="nav-btn" onclick="showProjectType('migration')">Data Migration</button>
+                <button class="nav-btn" onclick="showProjectType('upgrade')">System Upgrade</button>
+                <button class="nav-btn" onclick="showProjectType('process')">Process Improvement</button>
+                <button class="nav-btn" onclick="showProjectType('integration')">System Integration</button>
+                <button class="nav-btn" onclick="showProjectType('legacy')">Legacy Modernization</button>
+                <button class="nav-btn" onclick="showProjectType('maintenance')">Maintenance & Support</button>
+            </nav>
+        </div>
+        
+        <main>
+            <!-- NEW SYSTEM IMPLEMENTATION -->
+            <div id="new-system" class="project-type-section active">
+                <div class="project-header">
+                    <h2><span class="project-icon">🆕</span>New System Implementation</h2>
+                    <p class="tagline">Building a system from the ground up to meet new business needs</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3><span class="card-icon">📌</span>What It Is</h3>
+                        <div class="content-card-inner">
+                            <p>A new system implementation is a project where an organization builds or deploys a completely new system to address previously unmet business needs. This could be a new customer-facing application, an internal tool, a mobile app, or an enterprise platform that didn't exist before.</p>
+                            <div class="key-characteristics">
+                                <strong>Key Characteristics:</strong>
+                                <ul class="key-char-list">
+                                    <li>No existing system to replace</li>
+                                    <li>Creates entirely new capabilities</li>
+                                    <li>Often driven by business growth or new market opportunities</li>
+                                    <li>Requires defining processes from scratch</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">⚙️</span>What's Involved</h3>
+                        <div class="content-card-inner">
+                            <div class="subsection">
+                                <div class="subsection-title">Project Phases</div>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">1</div>
+                                        <div class="timeline-content">
+                                            <strong>Discovery & Planning</strong>
+                                            <p>Define business goals, gather requirements, plan scope</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">2</div>
+                                        <div class="timeline-content">
+                                            <strong>Design</strong>
+                                            <p>Design system architecture, workflows, and user experience</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">3</div>
+                                        <div class="timeline-content">
+                                            <strong>Development</strong>
+                                            <p>Build the system iteratively with continuous feedback</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">4</div>
+                                        <div class="timeline-content">
+                                            <strong>Testing & Launch</strong>
+                                            <p>Conduct comprehensive testing and deploy to production</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">5</div>
+                                        <div class="timeline-content">
+                                            <strong>Post-Launch Support</strong>
+                                            <p>Monitor performance and provide training to users</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">👤</span>BA Role & Responsibilities</h3>
+                        <div class="content-card-inner">
+                            <div class="ba-role">
+                                <div class="ba-role-title">
+                                    <span>💼</span>
+                                    What the BA Does
+                                </div>
+                                <div class="ba-role-content">
+                                    <ul>
+                                        <li>Conducts stakeholder interviews to understand business needs and pain points</li>
+                                        <li>Documents functional and non-functional requirements</li>
+                                        <li>Creates use cases, user stories, and process flows</li>
+                                        <li>Designs wireframes and prototypes for user experience</li>
+                                        <li>Facilitates workshops and meetings between business and technical teams</li>
+                                        <li>Manages scope creep and requirement changes</li>
+                                        <li>Develops test plans and validates system functionality</li>
+                                        <li>Creates training materials and change management plans</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">📈</span>Difficulty & Duration</h3>
+                        <div class="content-card-inner">
+                            <p><span class="difficulty-badge difficulty-high">High Complexity</span></p>
+                            <ul class="item-list">
+                                <li>Typical Duration: 6-24+ months depending on scope</li>
+                                <li>Team Size: Medium to large (developers, BAs, testers, architects)</li>
+                                <li>Risk Level: High - new systems have many unknowns</li>
+                                <li>Stakeholder Involvement: Very High - active participation essential</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- COTS -->
+            <div id="cots" class="project-type-section">
+                <div class="project-header">
+                    <h2><span class="project-icon">📦</span>COTS (Commercial Off-The-Shelf)</h2>
+                    <p class="tagline">Implementing and configuring existing software solutions</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3><span class="card-icon">📌</span>What It Is</h3>
+                        <div class="content-card-inner">
+                            <p>COTS projects involve selecting, implementing, and customizing existing commercial software products to meet organizational needs. Rather than building from scratch, you're adapting pre-built solutions like Salesforce, SAP, Workday, or Microsoft Dynamics.</p>
+                            <div class="key-characteristics">
+                                <strong>Key Characteristics:</strong>
+                                <ul class="key-char-list">
+                                    <li>Pre-built software solution</li>
+                                    <li>Configuration over customization (ideally)</li>
+                                    <li>Faster time to value than custom development</li>
+                                    <li>Limited ability to change core functionality</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">⚙️</span>What's Involved</h3>
+                        <div class="content-card-inner">
+                            <div class="subsection">
+                                <div class="subsection-title">Project Phases</div>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">1</div>
+                                        <div class="timeline-content">
+                                            <strong>Vendor Selection</strong>
+                                            <p>Evaluate vendors and select the best-fit COTS solution</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">2</div>
+                                        <div class="timeline-content">
+                                            <strong>Gap Analysis</strong>
+                                            <p>Document gaps between business needs and system capabilities</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">3</div>
+                                        <div class="timeline-content">
+                                            <strong>Configuration & Customization</strong>
+                                            <p>Configure system settings; custom code only when necessary</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">4</div>
+                                        <div class="timeline-content">
+                                            <strong>Integration</strong>
+                                            <p>Connect COTS to other systems and data sources</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">5</div>
+                                        <div class="timeline-content">
+                                            <strong>Testing & Deployment</strong>
+                                            <p>Test configured system and go live with proper cutover</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">👤</span>BA Role & Responsibilities</h3>
+                        <div class="content-card-inner">
+                            <div class="ba-role">
+                                <div class="ba-role-title">
+                                    <span>💼</span>
+                                    What the BA Does
+                                </div>
+                                <div class="ba-role-content">
+                                    <ul>
+                                        <li>Participates in vendor selection and RFP (Request for Proposal) evaluation</li>
+                                        <li>Documents current business processes and desired future state</li>
+                                        <li>Conducts gap analysis between system capabilities and requirements</li>
+                                        <li>Works with functional consultants to configure the system</li>
+                                        <li>Identifies which requirements require custom development vs. configuration</li>
+                                        <li>Creates detailed process and system documentation</li>
+                                        <li>Develops training plans and end-user documentation</li>
+                                        <li>Manages stakeholder expectations around system limitations</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">📈</span>Difficulty & Duration</h3>
+                        <div class="content-card-inner">
+                            <p><span class="difficulty-badge difficulty-high">Medium-High Complexity</span></p>
+                            <ul class="item-list">
+                                <li>Typical Duration: 6-18 months depending on system and customization</li>
+                                <li>Team Size: Medium (consultant partner + internal resources)</li>
+                                <li>Risk Level: Medium - known product but configuration complexity</li>
+                                <li>Learning Curve: Steep - teams must learn the COTS tool</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DATA MIGRATION -->
+            <div id="migration" class="project-type-section">
+                <div class="project-header">
+                    <h2><span class="project-icon">📊</span>Data Migration</h2>
+                    <p class="tagline">Moving data from old systems to new systems reliably</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3><span class="card-icon">📌</span>What It Is</h3>
+                        <div class="content-card-inner">
+                            <p>Data migration projects focus on transferring data from legacy or old systems to new systems while ensuring data integrity, completeness, and accuracy. This could be migrating customer data to a new CRM, financial records to a new ERP, or patient data to a new healthcare system.</p>
+                            <div class="key-characteristics">
+                                <strong>Key Characteristics:</strong>
+                                <ul class="key-char-list">
+                                    <li>Data-centric focus</li>
+                                    <li>High risk of data loss or corruption</li>
+                                    <li>Complex data mapping and transformation</li>
+                                    <li>Requires extensive validation and reconciliation</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">⚙️</span>What's Involved</h3>
+                        <div class="content-card-inner">
+                            <div class="subsection">
+                                <div class="subsection-title">Project Phases</div>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">1</div>
+                                        <div class="timeline-content">
+                                            <strong>Data Assessment</strong>
+                                            <p>Audit source data: volume, quality, structure, and issues</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">2</div>
+                                        <div class="timeline-content">
+                                            <strong>Mapping & Design</strong>
+                                            <p>Define how source data maps to target system</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">3</div>
+                                        <div class="timeline-content">
+                                            <strong>Data Cleansing</strong>
+                                            <p>Fix data quality issues, standardize formats</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">4</div>
+                                        <div class="timeline-content">
+                                            <strong>Test Migrations</strong>
+                                            <p>Run pilots and test migrations to validate processes</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">5</div>
+                                        <div class="timeline-content">
+                                            <strong>Production Migration & Validation</strong>
+                                            <p>Execute final migration and verify all data integrity</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">👤</span>BA Role & Responsibilities</h3>
+                        <div class="content-card-inner">
+                            <div class="ba-role">
+                                <div class="ba-role-title">
+                                    <span>💼</span>
+                                    What the BA Does
+                                </div>
+                                <div class="ba-role-content">
+                                    <ul>
+                                        <li>Conducts initial data assessment and quality audit</li>
+                                        <li>Documents source and target data structures</li>
+                                        <li>Creates detailed data mapping specifications</li>
+                                        <li>Identifies data quality issues and remediation strategies</li>
+                                        <li>Develops test plans for data validation</li>
+                                        <li>Executes reconciliation and variance analysis</li>
+                                        <li>Documents migration procedures and rollback plans</li>
+                                        <li>Coordinates with stakeholders on data cutover timing</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">📈</span>Difficulty & Duration</h3>
+                        <div class="content-card-inner">
+                            <p><span class="difficulty-badge difficulty-high">High Complexity</span></p>
+                            <ul class="item-list">
+                                <li>Typical Duration: 2-12 months depending on data volume</li>
+                                <li>Team Size: Medium (data engineers, BAs, DBAs)</li>
+                                <li>Risk Level: Very High - data integrity is critical</li>
+                                <li>Attention to Detail: Critical - small errors can have large impact</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SYSTEM UPGRADE -->
+            <div id="upgrade" class="project-type-section">
+                <div class="project-header">
+                    <h2><span class="project-icon">⬆️</span>System Upgrade</h2>
+                    <p class="tagline">Upgrading existing systems to newer versions</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3><span class="card-icon">📌</span>What It Is</h3>
+                        <div class="content-card-inner">
+                            <p>System upgrade projects involve moving from one version of existing software to a newer version. This could be upgrading from Salesforce Spring 2023 to Winter 2024, or upgrading SAP from version 6.0 to 7.0. The core system remains the same, but functionality and capabilities change.</p>
+                            <div class="key-characteristics">
+                                <strong>Key Characteristics:</strong>
+                                <ul class="key-char-list">
+                                    <li>Incremental change to existing system</li>
+                                    <li>New features and capabilities introduced</li>
+                                    <li>Compatibility and backward compatibility concerns</li>
+                                    <li>Often includes security patches and performance improvements</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">⚙️</span>What's Involved</h3>
+                        <div class="content-card-inner">
+                            <div class="subsection">
+                                <div class="subsection-title">Project Phases</div>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">1</div>
+                                        <div class="timeline-content">
+                                            <strong>Impact Assessment</strong>
+                                            <p>Identify what changes and what might break</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">2</div>
+                                        <div class="timeline-content">
+                                            <strong>Planning & Preparation</strong>
+                                            <p>Plan upgrade path and prepare test environments</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">3</div>
+                                        <div class="timeline-content">
+                                            <strong>Testing</strong>
+                                            <p>Test existing customizations and configurations</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">4</div>
+                                        <div class="timeline-content">
+                                            <strong>Execution</strong>
+                                            <p>Perform upgrade in controlled manner with rollback plan</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">5</div>
+                                        <div class="timeline-content">
+                                            <strong>Validation & Training</strong>
+                                            <p>Verify functionality and train users on new features</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">👤</span>BA Role & Responsibilities</h3>
+                        <div class="content-card-inner">
+                            <div class="ba-role">
+                                <div class="ba-role-title">
+                                    <span>💼</span>
+                                    What the BA Does
+                                </div>
+                                <div class="ba-role-content">
+                                    <ul>
+                                        <li>Documents current system configuration and customizations</li>
+                                        <li>Identifies new features and how they could benefit the organization</li>
+                                        <li>Conducts impact analysis on existing processes</li>
+                                        <li>Tests system changes and validates functionality</li>
+                                        <li>Identifies incompatibilities or breaking changes</li>
+                                        <li>Creates communication plans for user awareness</li>
+                                        <li>Develops training on new features and changed functionality</li>
+                                        <li>Manages cutover and supports users post-upgrade</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">📈</span>Difficulty & Duration</h3>
+                        <div class="content-card-inner">
+                            <p><span class="difficulty-badge difficulty-medium">Medium Complexity</span></p>
+                            <ul class="item-list">
+                                <li>Typical Duration: 2-6 months depending on customization level</li>
+                                <li>Team Size: Small to medium</li>
+                                <li>Risk Level: Medium - known system but version differences</li>
+                                <li>Disruption: Lower than new implementations due to familiarity</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PROCESS IMPROVEMENT -->
+            <div id="process" class="project-type-section">
+                <div class="project-header">
+                    <h2><span class="project-icon">🔄</span>Process Improvement</h2>
+                    <p class="tagline">Optimizing existing business processes for efficiency</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3><span class="card-icon">📌</span>What It Is</h3>
+                        <div class="content-card-inner">
+                            <p>Process improvement projects focus on making existing business processes more efficient, effective, or cost-effective. This might involve streamlining workflows, reducing manual work, eliminating bottlenecks, or applying methodologies like Lean or Six Sigma. Technology may or may not be involved.</p>
+                            <div class="key-characteristics">
+                                <strong>Key Characteristics:</strong>
+                                <ul class="key-char-list">
+                                    <li>Process-focused rather than system-focused</li>
+                                    <li>Often uses Lean, Six Sigma, or continuous improvement methods</li>
+                                    <li>Can involve technology changes or be purely procedural</li>
+                                    <li>Focus on metrics and measurable improvements</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">⚙️</span>What's Involved</h3>
+                        <div class="content-card-inner">
+                            <div class="subsection">
+                                <div class="subsection-title">Project Phases</div>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">1</div>
+                                        <div class="timeline-content">
+                                            <strong>Define & Measure</strong>
+                                            <p>Map current processes and establish baseline metrics</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">2</div>
+                                        <div class="timeline-content">
+                                            <strong>Analyze</strong>
+                                            <p>Identify bottlenecks, waste, and improvement opportunities</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">3</div>
+                                        <div class="timeline-content">
+                                            <strong>Design Future State</strong>
+                                            <p>Redesign processes for efficiency and effectiveness</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">4</div>
+                                        <div class="timeline-content">
+                                            <strong>Pilot & Test</strong>
+                                            <p>Test redesigned processes with a small group first</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">5</div>
+                                        <div class="timeline-content">
+                                            <strong>Implement & Monitor</strong>
+                                            <p>Roll out changes organization-wide and track results</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">👤</span>BA Role & Responsibilities</h3>
+                        <div class="content-card-inner">
+                            <div class="ba-role">
+                                <div class="ba-role-title">
+                                    <span>💼</span>
+                                    What the BA Does
+                                </div>
+                                <div class="ba-role-content">
+                                    <ul>
+                                        <li>Facilitates process mapping workshops with stakeholders</li>
+                                        <li>Creates process flow diagrams (current and future state)</li>
+                                        <li>Identifies metrics and KPIs to measure improvement</li>
+                                        <li>Conducts root cause analysis on process inefficiencies</li>
+                                        <li>Designs optimized process workflows</li>
+                                        <li>Coordinates pilot testing with select users</li>
+                                        <li>Develops documentation and training on new processes</li>
+                                        <li>Tracks and reports on improvement results</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">📈</span>Difficulty & Duration</h3>
+                        <div class="content-card-inner">
+                            <p><span class="difficulty-badge difficulty-medium">Medium Complexity</span></p>
+                            <ul class="item-list">
+                                <li>Typical Duration: 2-6 months</li>
+                                <li>Team Size: Small (BAs, process experts, key stakeholders)</li>
+                                <li>Risk Level: Low to Medium - focused on processes</li>
+                                <li>ROI: Often quick wins and visible improvements</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SYSTEM INTEGRATION -->
+            <div id="integration" class="project-type-section">
+                <div class="project-header">
+                    <h2><span class="project-icon">🔗</span>System Integration</h2>
+                    <p class="tagline">Connecting multiple systems to work together seamlessly</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3><span class="card-icon">📌</span>What It Is</h3>
+                        <div class="content-card-inner">
+                            <p>System integration projects connect different software systems so they can communicate and share data. For example, integrating a CRM with accounting software, or connecting an e-commerce platform with inventory management. The goal is creating a unified system ecosystem.</p>
+                            <div class="key-characteristics">
+                                <strong>Key Characteristics:</strong>
+                                <ul class="key-char-list">
+                                    <li>Multiple systems involved</li>
+                                    <li>Data flows between systems</li>
+                                    <li>Real-time or batch-based synchronization</li>
+                                    <li>Requires careful data mapping and error handling</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">⚙️</span>What's Involved</h3>
+                        <div class="content-card-inner">
+                            <div class="subsection">
+                                <div class="subsection-title">Project Phases</div>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">1</div>
+                                        <div class="timeline-content">
+                                            <strong>Requirements & Design</strong>
+                                            <p>Define what data flows between systems and how</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">2</div>
+                                        <div class="timeline-content">
+                                            <strong>Integration Design</strong>
+                                            <p>Design integration architecture and data mapping</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">3</div>
+                                        <div class="timeline-content">
+                                            <strong>Development</strong>
+                                            <p>Build APIs, middleware, or use integration tools</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">4</div>
+                                        <div class="timeline-content">
+                                            <strong>Testing</strong>
+                                            <p>Test data flows and error scenarios</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">5</div>
+                                        <div class="timeline-content">
+                                            <strong>Deployment & Monitoring</strong>
+                                            <p>Deploy integration and monitor for issues</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">👤</span>BA Role & Responsibilities</h3>
+                        <div class="content-card-inner">
+                            <div class="ba-role">
+                                <div class="ba-role-title">
+                                    <span>💼</span>
+                                    What the BA Does
+                                </div>
+                                <div class="ba-role-content">
+                                    <ul>
+                                        <li>Documents requirements for system integration</li>
+                                        <li>Maps data fields between source and target systems</li>
+                                        <li>Identifies business rules and transformation logic</li>
+                                        <li>Defines error handling and exception processes</li>
+                                        <li>Specifies data validation rules</li>
+                                        <li>Creates test scenarios for data flows</li>
+                                        <li>Develops user documentation and support procedures</li>
+                                        <li>Monitors integration performance and issues post-deployment</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">📈</span>Difficulty & Duration</h3>
+                        <div class="content-card-inner">
+                            <p><span class="difficulty-badge difficulty-high">Medium-High Complexity</span></p>
+                            <ul class="item-list">
+                                <li>Typical Duration: 3-9 months depending on scope</li>
+                                <li>Team Size: Medium (BAs, developers, DBAs)</li>
+                                <li>Risk Level: Medium - depends on integration complexity</li>
+                                <li>Ongoing Support: Integration monitoring and maintenance required</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- LEGACY MODERNIZATION -->
+            <div id="legacy" class="project-type-section">
+                <div class="project-header">
+                    <h2><span class="project-icon">🏛️</span>Legacy System Modernization</h2>
+                    <p class="tagline">Replacing or refactoring outdated systems with modern solutions</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3><span class="card-icon">📌</span>What It Is</h3>
+                        <div class="content-card-inner">
+                            <p>Legacy modernization projects replace or significantly refactor old, outdated systems that are no longer maintainable or cost-effective. This could mean moving from a 30-year-old mainframe system to cloud-based software, or rewriting old code with modern architecture.</p>
+                            <div class="key-characteristics">
+                                <strong>Key Characteristics:</strong>
+                                <ul class="key-char-list">
+                                    <li>Old systems (often 10+ years old)</li>
+                                    <li>High maintenance costs and technical debt</li>
+                                    <li>Difficulty finding skilled maintainers</li>
+                                    <li>Often complex, undocumented systems</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">⚙️</span>What's Involved</h3>
+                        <div class="content-card-inner">
+                            <div class="subsection">
+                                <div class="subsection-title">Project Phases</div>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">1</div>
+                                        <div class="timeline-content">
+                                            <strong>Assessment</strong>
+                                            <p>Understand current system and identify pain points</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">2</div>
+                                        <div class="timeline-content">
+                                            <strong>Business Case & Strategy</strong>
+                                            <p>Define modernization approach (build new, refactor, or replace)</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">3</div>
+                                        <div class="timeline-content">
+                                            <strong>Parallel Run & Testing</strong>
+                                            <p>Run new and old systems in parallel to validate</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">4</div>
+                                        <div class="timeline-content">
+                                            <strong>Migration & Cutover</strong>
+                                            <p>Migrate data and transition to new system</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">5</div>
+                                        <div class="timeline-content">
+                                            <strong>Decommissioning</strong>
+                                            <p>Turn off legacy system and provide post-support</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">👤</span>BA Role & Responsibilities</h3>
+                        <div class="content-card-inner">
+                            <div class="ba-role">
+                                <div class="ba-role-title">
+                                    <span>💼</span>
+                                    What the BA Does
+                                </div>
+                                <div class="ba-role-content">
+                                    <ul>
+                                        <li>Documents current legacy system functionality (often requires reverse engineering)</li>
+                                        <li>Identifies business requirements for modernized system</li>
+                                        <li>Assesses what functionality to keep, change, or eliminate</li>
+                                        <li>Creates detailed data migration specifications</li>
+                                        <li>Manages stakeholder communication about change</li>
+                                        <li>Develops comprehensive testing and validation plans</li>
+                                        <li>Creates extensive training for new system</li>
+                                        <li>Manages complex cutover with back-out procedures</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">📈</span>Difficulty & Duration</h3>
+                        <div class="content-card-inner">
+                            <p><span class="difficulty-badge difficulty-high">Very High Complexity</span></p>
+                            <ul class="item-list">
+                                <li>Typical Duration: 12-36+ months</li>
+                                <li>Team Size: Large (multiple specialists required)</li>
+                                <li>Risk Level: Very High - mission-critical system replacement</li>
+                                <li>Cost: Typically very expensive project</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MAINTENANCE & SUPPORT -->
+            <div id="maintenance" class="project-type-section">
+                <div class="project-header">
+                    <h2><span class="project-icon">🔧</span>Maintenance & Support</h2>
+                    <p class="tagline">Ongoing improvements and issue resolution for existing systems</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3><span class="card-icon">📌</span>What It Is</h3>
+                        <div class="content-card-inner">
+                            <p>Maintenance and support work involves ongoing enhancements, bug fixes, and issue resolution for systems already in production. This is often continuous rather than a defined project with a start and end date. It includes maintenance releases, patches, and minor feature enhancements.</p>
+                            <div class="key-characteristics">
+                                <strong>Key Characteristics:</strong>
+                                <ul class="key-char-list">
+                                    <li>Ongoing, not project-based</li>
+                                    <li>Mix of planned and reactive work</li>
+                                    <li>Typically lower impact changes</li>
+                                    <li>Continuous improvement mindset</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">⚙️</span>What's Involved</h3>
+                        <div class="content-card-inner">
+                            <div class="subsection">
+                                <div class="subsection-title">Activities</div>
+                                <ul class="item-list">
+                                    <li>Bug fixes and issue resolution from user reports</li>
+                                    <li>Performance tuning and optimization</li>
+                                    <li>Security patches and vulnerability fixes</li>
+                                    <li>Minor feature enhancements and user requests</li>
+                                    <li>System monitoring and preventive maintenance</li>
+                                    <li>Production support and troubleshooting</li>
+                                    <li>Documentation updates and user support</li>
+                                </ul>
+                            </div>
+                            <div class="subsection">
+                                <div class="subsection-title">Work Tracking</div>
+                                <ul class="item-list">
+                                    <li>Ticketing system for issue tracking</li>
+                                    <li>Priority levels for issue resolution</li>
+                                    <li>SLA (Service Level Agreements) for response times</li>
+                                    <li>Release management for deployment</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">👤</span>BA Role & Responsibilities</h3>
+                        <div class="content-card-inner">
+                            <div class="ba-role">
+                                <div class="ba-role-title">
+                                    <span>💼</span>
+                                    What the BA Does
+                                </div>
+                                <div class="ba-role-content">
+                                    <ul>
+                                        <li>Gathers and documents user requests and bug reports</li>
+                                        <li>Prioritizes issues based on business impact</li>
+                                        <li>Works with support teams to understand user issues</li>
+                                        <li>Creates clear requirements for bug fixes and enhancements</li>
+                                        <li>Validates and accepts completed work</li>
+                                        <li>Coordinates release schedules and communications</li>
+                                        <li>Provides ongoing system improvements and optimization suggestions</li>
+                                        <li>Maintains system documentation as changes are made</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3><span class="card-icon">📈</span>Difficulty & Duration</h3>
+                        <div class="content-card-inner">
+                            <p><span class="difficulty-badge difficulty-low">Low-Medium Complexity</span></p>
+                            <ul class="item-list">
+                                <li>Typical Duration: Ongoing (continuous operation)</li>
+                                <li>Team Size: Small (dedicated support team)</li>
+                                <li>Risk Level: Low to Medium - routine changes</li>
+                                <li>Resource Allocation: Usually 20-40% of total development capacity</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p><strong>BA Project Types & Methodologies Guide</strong> | A comprehensive reference for understanding different types of business analysis work</p>
+            <p>This guide covers eight major project categories: New System Implementation, COTS, Data Migration, System Upgrade, Process Improvement, System Integration, Legacy Modernization, and Maintenance & Support</p>
+            <p>Each project type requires different BA skills, approaches, and mindsets. Understanding these distinctions helps BAs navigate their careers effectively.</p>
+        </footer>
+    </div>
+    
+    <script>
+        function showProjectType(projectType) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.project-type-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(projectType).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>

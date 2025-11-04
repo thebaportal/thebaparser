@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BA Artifact Templates - TheBAPortal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            background: #0a1628;
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #00FFD9;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #00FFD9;
+            text-decoration: none;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logo:hover {
+            color: #00FF66;
+            text-shadow: 0 0 15px rgba(0, 255, 217, 0.5);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            color: #b0c4de;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            color: #00FFD9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+        
+        /* Hero */
+        .hero {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 1.2em;
+            color: #b0c4de;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Templates Grid */
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .template-card {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%);
+            border: 2px solid #00FFD9;
+            border-radius: 10px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .template-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 255, 217, 0.2);
+            border-color: #00FF66;
+        }
+        
+        .template-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .template-card h3 {
+            font-size: 1.5em;
+            color: #00FFD9;
+            margin-bottom: 12px;
+        }
+        
+        .template-card p {
+            color: #b0c4de;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%);
+            color: #0a1628;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 255, 217, 0.3);
+        }
+        
+        .coming-soon {
+            background: rgba(0, 255, 102, 0.1);
+            color: #00FF66;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 700;
+            display: inline-block;
+        }
+        
+        /* Info Section */
+        .info-section {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%);
+            border: 2px solid #00FFD9;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .info-section h2 {
+            font-size: 1.8em;
+            color: #00FFD9;
+            margin-bottom: 20px;
+        }
+        
+        .info-section p {
+            font-size: 1.1em;
+            color: #b0c4de;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Footer */
+        footer {
+            background: #0a1628;
+            color: #b0c4de;
+            padding: 40px 30px;
+            text-align: center;
+            border-top: 2px solid #00FFD9;
+            margin-top: 80px;
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+        }
+        
+        footer a {
+            color: #00FFD9;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8em;
+            }
+            
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .container {
+                padding: 40px 20px;
+            }
+        }
+    
+        /* OMOJO COLOR HIERARCHY FIX */
+        /* Reduce lime intensity on learning modules */
+        
+        /* Headers: Bright cyan only */
+        header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%) !important;
+            color: #00FFD9 !important;
+        }
+        
+        header h1 {
+            color: #00FFD9 !important;
+        }
+        
+        header p {
+            color: #b0c4de !important;
+        }
+        
+        /* Category headers: Cyan + softer accent */
+        .category-header {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%) !important;
+            border: 2px solid #00FFD9 !important;
+        }
+        
+        .category-header h2 {
+            color: #00FFD9 !important;
+        }
+        
+        /* Body background: Dark navy */
+        body {
+            background: #0a1628 !important;
+            color: #b0c4de !important;
+        }
+        
+        .container {
+            background: #0a1628 !important;
+            color: #b0c4de !important;
+        }
+        
+        main {
+            background: #0a1628 !important;
+        }
+        
+        /* Cards: Dark with cyan border */
+        .skill-card, .component, .resource-card, .interview-card, .mistake-card {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%) !important;
+            border-left: 3px solid #00FFD9 !important;
+            color: #b0c4de !important;
+        }
+        
+        .skill-card h3, .component h3, .resource-card h3 {
+            color: #00FFD9 !important;
+        }
+        
+        /* Nav: Keep cyan border, dark background */
+        .nav-container {
+            background: #0a1628 !important;
+            border-bottom: 2px solid #00FFD9 !important;
+        }
+        
+        .nav-btn {
+            background: transparent !important;
+            border: 2px solid #00FFD9 !important;
+            color: #00FFD9 !important;
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            background: #00FFD9 !important;
+            color: #0a1628 !important;
+        }
+        
+        /* Buttons: Lime ONLY for CTAs */
+        button, .btn {
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a52 100%) !important;
+            color: #0a1628 !important;
+        }
+        
+        /* Text: Light for readability */
+        p, li, span {
+            color: #b0c4de !important;
+        }
+        
+        h1, h2, h3, h4 {
+            color: #00FFD9 !important;
+        }
+
+</style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">TheBAPortal</a>
+        <ul class="nav-links">
+            <li><a href="index.html#features">Learning</a></li>
+            <li><a href="BA_Templates_Library.html">Templates</a></li>
+            <li><a href="BA_Career_Progression.html">Career</a></li>
+            <li><a href="community-dashboard.html">Challenges</a></li>
+                        <li><a href="FAQ.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <!-- Hero -->
+        <section class="hero">
+            <h1>BA Artifact Templates</h1>
+            <p>Ready-to-use templates for the most common BA deliverables. Download, customize, and use on your next project.</p>
+        </section>
+        
+        <!-- Templates Grid -->
+        <section class="templates-grid">
+            <div class="template-card">
+                <div class="template-icon">📋</div>
+                <h3>Requirements Document</h3>
+                <p>Comprehensive template for documenting functional and non-functional requirements with acceptance criteria.</p>
+                <a href="contact.html" class="download-btn">Download Template</a>
+            </div>
+            
+            <div class="template-card">
+                <div class="template-icon">👥</div>
+                <h3>Stakeholder Analysis</h3>
+                <p>Matrix and guide for identifying, analyzing, and managing stakeholders throughout your project.</p>
+                <a href="contact.html" class="download-btn">Download Template</a>
+            </div>
+            
+            <div class="template-card">
+                <div class="template-icon">📊</div>
+                <h3>Use Case Diagram</h3>
+                <p>Visual representation of system actors, use cases, and interactions with detailed descriptions.</p>
+                <a href="contact.html" class="download-btn">Download Template</a>
+            </div>
+            
+            <div class="template-card">
+                <div class="template-icon">🔄</div>
+                <h3>Process Flow Diagram</h3>
+                <p>Template for mapping business processes, identifying steps, decisions, and stakeholders involved.</p>
+                <a href="contact.html" class="download-btn">Download Template</a>
+            </div>
+            
+            <div class="template-card">
+                <div class="template-icon">📈</div>
+                <h3>Business Case Template</h3>
+                <p>Full business case framework including problem statement, solutions, ROI, and recommendations.</p>
+                <a href="contact.html" class="download-btn">Download Template</a>
+            </div>
+            
+            <div class="template-card">
+                <div class="template-icon">🎯</div>
+                <h3>User Story Format</h3>
+                <p>Collection of well-written user story examples with proper acceptance criteria and test cases.</p>
+                <a href="contact.html" class="download-btn">Download Template</a>
+            </div>
+            
+            <div class="template-card">
+                <div class="template-icon">📝</div>
+                <h3>Meeting Minutes Template</h3>
+                <p>Structured template for documenting meeting discussions, decisions, and action items.</p>
+                <a href="contact.html" class="download-btn">Download Template</a>
+            </div>
+            
+            <div class="template-card">
+                <div class="template-icon">🗓️</div>
+                <h3>Project Schedule</h3>
+                <p>Gantt chart template for planning BA activities, milestones, and dependencies.</p>
+                <a href="contact.html" class="download-btn">Download Template</a>
+            </div>
+            
+            <div class="template-card">
+                <div class="template-icon">💬</div>
+                <h3>Interview Guide</h3>
+                <p>Interview framework and question templates for gathering requirements from stakeholders.</p>
+                <a href="contact.html" class="download-btn">Download Template</a>
+            </div>
+        </section>
+        
+        <!-- Info Section -->
+        <section class="info-section">
+            <h2>How to Use These Templates</h2>
+            <p>
+                Each template is designed to be customized for your specific project context. 
+                Download, fill in your details, and adapt as needed for your organization's standards. 
+                All templates follow BA best practices and real-world requirements.
+            </p>
+            <p style="margin-top: 20px;">
+                Need help with a specific template? <a href="contact.html" style="color: #00FFD9;">Get in touch</a>
+            </p>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <p><strong>TheBAPortal</strong> - The BA Learning Portal</p>
+        <p>Professional development for Business Analysts at every stage</p>
+        <p>
+            <a href="About_the_Author.html">About</a> | 
+            <a href="contact.html">Contact</a> | 
+            <a href="community-dashboard.html">Challenges</a>
+        </p>
+    </footer>
+</body>
+</html>

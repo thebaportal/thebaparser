@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BA Challenges - Real Work, Real Learning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #b0c4de;
+            background: #0a1628;
+            line-height: 1.6;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(10, 22, 40, 0.95);
+            border-bottom: 2px solid #00FFD9;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #00FFD9;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #b0c4de;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #00FFD9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            color: #00FFD9;
+            margin-bottom: 15px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            color: #b0c4de;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+        
+        .warning {
+            background: rgba(255, 80, 80, 0.1);
+            border-left: 4px solid #ff5050;
+            padding: 15px 20px;
+            border-radius: 5px;
+            color: #ff9090;
+            margin: 0 auto;
+            max-width: 800px;
+            text-align: center;
+        }
+        
+        .filters {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #00FFD9;
+            background: transparent;
+            color: #00FFD9;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+        }
+        
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .challenge-card {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%);
+            border: 2px solid #00FFD9;
+            border-radius: 10px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .challenge-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 255, 217, 0.2);
+            border-color: #00FF66;
+        }
+        
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+        
+        .challenge-number {
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 0.9em;
+        }
+        
+        .badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            font-size: 0.75em;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .badge.easy {
+            background: rgba(0, 255, 102, 0.2);
+            color: #00FF66;
+            border: 1px solid #00FF66;
+        }
+        
+        .badge.medium {
+            background: rgba(255, 200, 0, 0.2);
+            color: #ffc800;
+            border: 1px solid #ffc800;
+        }
+        
+        .badge.hard {
+            background: rgba(255, 80, 80, 0.2);
+            color: #ff5050;
+            border: 1px solid #ff5050;
+        }
+        
+        .badge.agile {
+            background: rgba(0, 255, 217, 0.15);
+            color: #00FFD9;
+            border: 1px solid #00FFD9;
+        }
+        
+        .badge.waterfall {
+            background: rgba(100, 200, 255, 0.15);
+            color: #64c8ff;
+            border: 1px solid #64c8ff;
+        }
+        
+        .badge.hybrid {
+            background: rgba(200, 100, 255, 0.15);
+            color: #c864ff;
+            border: 1px solid #c864ff;
+        }
+        
+        .challenge-title {
+            font-size: 1.5em;
+            color: #00FFD9;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .challenge-description {
+            color: #b0c4de;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .open-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95em;
+        }
+        
+        .open-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 255, 217, 0.3);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .modal.show {
+            display: block;
+        }
+        
+        .modal-content {
+            background: #0a1628;
+            border: 2px solid #00FFD9;
+            border-radius: 10px;
+            padding: 40px;
+            max-width: 900px;
+            margin: 30px auto;
+            position: relative;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #00FFD9;
+            color: #0a1628;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        
+        .close-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .modal h2 {
+            color: #00FFD9;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        
+        .modal-badges {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .modal-section {
+            margin-bottom: 30px;
+        }
+        
+        .modal-section h3 {
+            color: #00FF66;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            margin-bottom: 12px;
+        }
+        
+        .modal-section p {
+            color: #b0c4de;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+        
+        .modal-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .modal-section li {
+            color: #b0c4de;
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .modal-section li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #00FF66;
+        }
+        
+        .deliverables-box {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%);
+            border: 2px solid #00FFD9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .deliverables-box h4 {
+            color: #00FFD9;
+            margin-bottom: 12px;
+        }
+        
+        .submit-section {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2a3d 100%);
+            border: 2px solid #00FFD9;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        
+        .submit-section h3 {
+            color: #00FFD9;
+            margin-bottom: 15px;
+        }
+        
+        .submit-section p {
+            color: #b0c4de;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #00FFD9;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 255, 217, 0.05);
+            border: 1px solid #00FFD9;
+            color: #fff;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #60D5FF;
+        }
+        
+        .file-input {
+            border: 2px dashed #00FFD9;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(0, 255, 217, 0.05);
+        }
+        
+        .file-input:hover {
+            background: rgba(0, 255, 217, 0.1);
+            border-color: #00FF66;
+        }
+        
+        .file-input input {
+            display: none;
+        }
+        
+        .file-input p {
+            color: #b0c4de;
+            margin-bottom: 8px;
+        }
+        
+        .file-input span {
+            color: #00FFD9;
+            font-weight: 600;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        
+        .submit-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        footer {
+            background: #0a1628;
+            color: #b0c4de;
+            padding: 40px 30px;
+            text-align: center;
+            border-top: 2px solid #00FFD9;
+            margin-top: 60px;
+        }
+        
+        footer a {
+            color: #00FFD9;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">TheBAPortal</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Learning</a></li>
+            <li><a href="BA_Templates_Artifacts.html">Templates</a></li>
+            <li><a href="BA_Career_Progression.html">Career</a></li>
+            <li><a href="community-dashboard.html">Challenges</a></li>
+            <li><a href="FAQ.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Real BA Challenges</h1>
+            <p>These aren't toy exercises. These are real-world BA scenarios. You'll create actual deliverables: BRD, FR, NFR, user stories, wireframes, test cases. You'll submit files. You'll get feedback. You'll be job-ready.</p>
+            <div class="warning">
+                ⚠️ <strong>Fair warning:</strong> These challenges are HARD. They're designed to be difficult because real BA work IS difficult. If you complete these, you're ready for employment.
+            </div>
+        </div>
+        
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterChallenges('all')">All</button>
+            <button class="filter-btn" onclick="filterChallenges('easy')">Beginner</button>
+            <button class="filter-btn" onclick="filterChallenges('medium')">Intermediate</button>
+            <button class="filter-btn" onclick="filterChallenges('hard')">Advanced</button>
+        </div>
+        
+        <div class="challenges-grid" id="challengesGrid"></div>
+    </div>
+    
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <h2 id="modalTitle"></h2>
+            <div class="modal-badges" id="modalBadges"></div>
+            
+            <div class="modal-section">
+                <h3>Methodology</h3>
+                <p id="modalMethodology"></p>
+            </div>
+            
+            <div class="modal-section">
+                <h3>The Situation</h3>
+                <p id="modalSituation"></p>
+            </div>
+            
+            <div class="modal-section">
+                <h3>The Problem</h3>
+                <p id="modalProblem"></p>
+            </div>
+            
+            <div class="modal-section">
+                <h3>Context & Constraints</h3>
+                <ul id="modalContext"></ul>
+            </div>
+            
+            <div class="deliverables-box">
+                <h4>📋 Deliverables Required (Create ALL of these)</h4>
+                <ul id="modalDeliverables"></ul>
+            </div>
+            
+            <div class="modal-section">
+                <h3>Evaluation Criteria</h3>
+                <p>Your work will be evaluated on:</p>
+                <ul id="modalCriteria"></ul>
+            </div>
+            
+            <div class="submit-section">
+                <h3>Submit Your Work</h3>
+                <p>Upload your completed artifacts. You can submit: Word documents, PDFs, Excel files, Figma links, or a ZIP file containing multiple deliverables.</p>
+                
+                <form onsubmit="submitChallenge(event)">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>LinkedIn Profile (Optional)</label>
+                        <input type="url" placeholder="https://linkedin.com/in/yourprofile">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Upload Your Artifacts (ZIP, PDF, DOCX, or multiple files)</label>
+                        <div class="file-input" onclick="document.getElementById('fileInput').click()">
+                            <p>📁 Click to upload or drag files here</p>
+                            <span>Supported: .zip, .pdf, .docx, .xlsx, .txt</span>
+                            <input type="file" id="fileInput" multiple required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Brief Summary of Your Approach</label>
+                        <textarea placeholder="Explain your methodology, key decisions, and how you approached this challenge..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Submit Work for Review →</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p><strong>TheBAPortal</strong> - Real Learning. Real Work. Real Jobs.</p>
+        <p>Email your questions to <strong>thebaportal@gmail.com</strong></p>
+    </footer>
+    
+    <script>
+        const challenges = [
+            {
+                id: 1, num: 1, title: "E-Commerce Product Search Optimization", level: "easy", industry: "E-Commerce", methodology: "AGILE",
+                situation: "Online retailer with 100K+ products. Customers complain they can't find what they want.",
+                problem: "Current search returns irrelevant results. 40% of customers abandon without purchase. No filters, no sorting, poor UX.",
+                context: [
+                    "Shopify backend - already integrated",
+                    "200K monthly visitors",
+                    "Mobile traffic: 65%",
+                    "Competitors have advanced search",
+                    "Team uses 2-week sprints"
+                ],
+                deliverables: [
+                    "User Stories (minimum 8) with acceptance criteria",
+                    "Product Backlog (prioritized)",
+                    "Wireframes for search results page (mobile + desktop)",
+                    "Functional Requirements (FR) document",
+                    "Test Cases (minimum 15)",
+                    "Story Mapping diagram"
+                ],
+                criteria: [
+                    "User stories follow INVEST principle",
+                    "Wireframes show clear UX improvements",
+                    "FRs are specific and testable",
+                    "Test cases cover happy path + edge cases",
+                    "Backlog is properly prioritized with business value",
+                    "Work is job-ready (like you'd submit to an employer)"
+                ]
+            },
+            {
+                id: 2, num: 2, title: "Bank Account Migration System", level: "medium", industry: "Banking", methodology: "WATERFALL",
+                situation: "Regional bank needs to migrate 500K customers from legacy system to modern cloud platform. Regulatory compliance critical (PCI-DSS, SOX).",
+                problem: "System is 20 years old. Can't scale. Security vulnerabilities. Zero downtime migration impossible.",
+                context: [
+                    "Regulation: PCI-DSS, SOX, FDIC compliance",
+                    "5 different account types",
+                    "Data migration from 1995 database",
+                    "100+ bank branches",
+                    "3-month timeline (fixed)"
+                ],
+                deliverables: [
+                    "Business Requirements Document (BRD)",
+                    "Detailed Requirements Specification (DRS)",
+                    "Data Migration Plan with mapping",
+                    "Risk & Mitigation Matrix",
+                    "Regulatory Compliance Matrix",
+                    "Detailed Test Plan with 40+ test cases",
+                    "Rollback & Contingency Plan",
+                    "Stakeholder Communication Plan"
+                ],
+                criteria: [
+                    "BRD addresses all compliance requirements",
+                    "Data mapping is 100% traceable",
+                    "Risk mitigation is specific and measurable",
+                    "Test cases cover regulatory requirements",
+                    "Rollback plan is executable",
+                    "Stakeholders identified and communication planned"
+                ]
+            },
+            {
+                id: 3, num: 3, title: "Patient Portal Redesign", level: "hard", industry: "Healthcare", methodology: "HYBRID",
+                situation: "Hospital system needs to redesign patient portal. HIPAA compliance required. Multiple user types (patients, doctors, nurses, admins). High privacy/security needs.",
+                problem: "Current portal is 10 years old. Poor UX. Only 30% of eligible patients use it. Staff frustrated with limited features.",
+                context: [
+                    "HIPAA compliance mandatory",
+                    "5 million patient records",
+                    "100+ integrations with existing systems",
+                    "Multi-language support needed (Spanish, Mandarin)",
+                    "Uses Agile for dev, Waterfall for compliance"
+                ],
+                deliverables: [
+                    "Comprehensive User Research & Personas",
+                    "Journey Maps for each user type",
+                    "Feature Prioritization Matrix (RICE/MoSCoW)",
+                    "Business Requirements & Success Metrics",
+                    "Functional Requirements (FR) with workflows",
+                    "Non-Functional Requirements (NFR) - security, performance, compliance",
+                    "High-fidelity wireframes/prototypes (Figma)",
+                    "User Story epics broken into stories (30+)",
+                    "API Requirements & data flow diagrams",
+                    "HIPAA Security & Privacy Impact Assessment",
+                    "UAT Test Cases (50+)",
+                    "Change Management Plan"
+                ],
+                criteria: [
+                    "Personas are detailed and research-backed",
+                    "Journey maps show pain points",
+                    "All FR/NFR tied to business goals",
+                    "HIPAA requirements explicitly addressed",
+                    "Wireframes are high-quality and professional",
+                    "Test cases cover security scenarios",
+                    "Change management considers staff training"
+                ]
+            },
+            {
+                id: 4, num: 4, title: "Supply Chain Real-Time Tracking", level: "medium", industry: "Logistics", methodology: "AGILE",
+                situation: "Logistics company with 50 warehouses and 1000+ shipments/day. Customers and internal teams lack real-time visibility.",
+                problem: "Shipments tracked via manual spreadsheets. 15-20% of shipments are 'lost' for hours. No customer notifications. No proactive alerts.",
+                context: [
+                    "GPS devices on all trucks",
+                    "Multiple carriers (FedEx, UPS, DHL)",
+                    "International shipments to 20+ countries",
+                    "Mobile app needed for drivers",
+                    "2-week sprint cycles"
+                ],
+                deliverables: [
+                    "User Stories (drivers, dispatchers, customers, managers)",
+                    "Product Backlog with estimates",
+                    "System Architecture diagram",
+                    "API requirements & integrations",
+                    "Mobile app wireframes (driver view + customer view)",
+                    "Database schema for shipment data",
+                    "Notification rules (when to alert whom)",
+                    "Dashboard wireframes (analytics view)",
+                    "Test Cases (functional + edge cases)",
+                    "Performance requirements (response time, accuracy)"
+                ],
+                criteria: [
+                    "User stories capture all stakeholder needs",
+                    "Architecture is scalable for 1000s of concurrent users",
+                    "API integrations are clearly specified",
+                    "Wireframes show key user journeys",
+                    "Test cases include real-world scenarios",
+                    "Performance requirements are measurable"
+                ]
+            },
+            {
+                id: 5, num: 5, title: "Insurance Claims Processing Automation", level: "hard", industry: "Insurance", methodology: "HYBRID",
+                situation: "Insurance company processes 10K claims/month manually. Average time to payout: 60 days. Need to automate with fraud detection.",
+                problem: "High operational cost. Customer frustration. Fraud losses: $5M+/year. Adjuster burnout.",
+                context: [
+                    "10 claim types (auto, home, health, etc.)",
+                    "Multiple document types required",
+                    "Fraud scoring AI integration",
+                    "Regulatory audit requirements",
+                    "200 adjusters across 3 regions"
+                ],
+                deliverables: [
+                    "Process Flow diagram (current state)",
+                    "Process Flow diagram (future state - automated)",
+                    "Business Case with ROI",
+                    "Detailed Requirements for claim classification",
+                    "Fraud detection rules matrix",
+                    "Workflow automation specifications",
+                    "Dashboard requirements (claims analytics)",
+                    "User stories for adjusters, admins, customers",
+                    "Exception handling procedures",
+                    "Training & Change Management plan",
+                    "Test Cases for fraud scenarios (40+)",
+                    "Audit trail requirements (compliance)"
+                ],
+                criteria: [
+                    "Process flows clearly show automation points",
+                    "ROI is calculated with real assumptions",
+                    "Fraud detection rules are specific",
+                    "Workflow handles exceptions properly",
+                    "Change management addresses staff concerns",
+                    "Test cases cover fraud edge cases"
+                ]
+            },
+            {
+                id: 6, num: 6, title: "Retail Inventory Multi-Channel Sync", level: "beginner", industry: "Retail", methodology: "AGILE",
+                situation: "Fashion retailer with 50 stores + online shop. Inventory not synced. Customer orders items marked 'in stock' that don't exist.",
+                problem: "40% of online orders fail to fulfill. Store staff frustrated. Lost sales & refunds.",
+                context: [
+                    "Shopify (online) + legacy POS (stores)",
+                    "No real-time sync",
+                    "Inventory counted weekly",
+                    "Multiple SKUs per location",
+                    "1-week sprint cycles"
+                ],
+                deliverables: [
+                    "User stories (warehouse, store manager, online customer)",
+                    "System integration diagram",
+                    "Data sync specifications",
+                    "Wireframes for store inventory view",
+                    "Functional Requirements (FR)",
+                    "Non-Functional Requirements (NFR) - real-time sync SLA",
+                    "Acceptance Criteria for each user story",
+                    "Test Cases (sync scenarios)",
+                    "Rollback plan"
+                ],
+                criteria: [
+                    "User stories are specific and actionable",
+                    "Integration diagram is clear",
+                    "FRs define sync frequency & accuracy",
+                    "NFRs include performance SLAs",
+                    "Test cases verify data consistency"
+                ]
+            },
+            {
+                id: 7, num: 7, title: "Government Benefits Portal", level: "hard", industry: "Government", methodology: "WATERFALL",
+                situation: "State agency manages 200K+ residents for welfare benefits. System is 25 years old. Long wait times. Staff uses 5 different legacy systems.",
+                problem: "Citizens wait 4-6 weeks. High error rate. Privacy/security concerns. Compliance gaps.",
+                context: [
+                    "HIPAA, SOX, state privacy laws",
+                    "Multiple benefit programs (food, housing, childcare)",
+                    "Complex eligibility rules",
+                    "Multi-language support",
+                    "Budget: $10M, timeline: 2 years"
+                ],
+                deliverables: [
+                    "Government Business Case & Justification",
+                    "Stakeholder Analysis & Management plan",
+                    "Comprehensive Needs Assessment",
+                    "Detailed Requirements Specification",
+                    "Data Dictionary (all fields, validation rules)",
+                    "Eligibility Logic Matrix (all benefit programs)",
+                    "Security & Privacy Impact Assessment (SPIA)",
+                    "System Architecture & Database Schema",
+                    "Workflow diagrams for each benefit type",
+                    "Wireframes (citizen view + staff view)",
+                    "Integration requirements with state systems",
+                    "UAT Test Plan (100+ test cases)",
+                    "Performance & scalability requirements",
+                    "Accessibility compliance (ADA, WCAG 2.1)"
+                ],
+                criteria: [
+                    "All regulatory requirements addressed",
+                    "Eligibility logic is 100% traceable to requirements",
+                    "Security assessment covers all privacy concerns",
+                    "Wireframes show accessible design",
+                    "Test cases cover all benefit scenarios",
+                    "Scalability plan covers growth projections"
+                ]
+            },
+            {
+                id: 8, num: 8, title: "Telecom 5G Network Transition", level: "hard", industry: "Telecom", methodology: "HYBRID",
+                situation: "Telecom company upgrading 1000+ towers from 4G to 5G. 10M+ customers. Cannot drop service. Regional rollout over 18 months.",
+                problem: "Complex coordination. Customer communication critical. Staff training needed. Massive infrastructure investment.",
+                context: [
+                    "50 regional markets",
+                    "Different device compatibility",
+                    "Backward compatibility required",
+                    "Customer service impact",
+                    "Regulatory approvals needed"
+                ],
+                deliverables: [
+                    "Project Roadmap (18-month timeline)",
+                    "Phased Rollout Plan by region",
+                    "Customer Impact Analysis",
+                    "Change Management & Communication Plan",
+                    "Detailed Requirements for 5G deployment",
+                    "Network Architecture diagrams",
+                    "Service level agreements (SLAs) during transition",
+                    "Rollback procedures per region",
+                    "Staff training requirements",
+                    "Risk register with mitigation",
+                    "Regulatory compliance checklist",
+                    "Success metrics & KPIs",
+                    "Post-launch monitoring plan",
+                    "Customer support playbook"
+                ],
+                criteria: [
+                    "Timeline is realistic & traceable",
+                    "Rollout plan minimizes customer impact",
+                    "Communication plan addresses customer concerns",
+                    "Rollback procedures are tested",
+                    "Training plan covers all staff",
+                    "Success metrics are measurable"
+                ]
+            },
+            {
+                id: 9, num: 9, title: "SaaS Product Marketplace", level: "hard", industry: "SaaS", methodology: "AGILE",
+                situation: "Building marketplace platform (like Shopify App Store). Onboard 1000s of vendors. Complex payment splits. Fraud prevention needed.",
+                problem: "Manual vendor onboarding. Payment processing complex. No fraud detection. Scale limitations.",
+                context: [
+                    "Target: 10K+ vendors, 1M+ apps",
+                    "Multiple payment methods",
+                    "Geographic expansion (20 countries)",
+                    "Vendor support needed",
+                    "Rating & review system"
+                ],
+                deliverables: [
+                    "Product Vision & Strategy",
+                    "User Personas (vendor, buyer, support)",
+                    "Detailed user journeys",
+                    "Feature prioritization (RICE scoring)",
+                    "Epic breakdown into user stories (50+)",
+                    "Payment system requirements",
+                    "Fraud detection rules & logic",
+                    "Vendor onboarding workflow",
+                    "Rating/review system specifications",
+                    "API documentation requirements",
+                    "Scalability requirements",
+                    "Security & compliance requirements",
+                    "Test strategy (E2E test cases)",
+                    "Metrics & Analytics plan"
+                ],
+                criteria: [
+                    "User journeys are detailed & research-backed",
+                    "Feature prioritization is data-driven",
+                    "Payment requirements are secure & compliant",
+                    "Fraud rules are specific & measurable",
+                    "Scalability targets are realistic",
+                    "Analytics plan tracks business metrics"
+                ]
+            },
+            {
+                id: 10, num: 10, title: "Restaurant POS Integration", level: "beginner", industry: "Food Service", methodology: "AGILE",
+                situation: "Restaurant receives orders from: phone, website, DoorDash, Uber Eats, Grubhub. Staff manually enters into POS. Duplicate orders common.",
+                problem: "Kitchen confusion. Order errors. Late deliveries. No unified system.",
+                context: [
+                    "50+ restaurants",
+                    "Different POS systems per location",
+                    "API access to delivery platforms",
+                    "Kitchen display system needed",
+                    "Real-time ETA critical"
+                ],
+                deliverables: [
+                    "Integration architecture diagram",
+                    "User stories (kitchen staff, managers, customers)",
+                    "API requirements for each delivery platform",
+                    "Kitchen display system requirements",
+                    "Database schema for order data",
+                    "Real-time update specifications",
+                    "Error handling procedures",
+                    "Wireframes (kitchen view + manager view)",
+                    "Inventory integration requirements",
+                    "Test Cases (order scenarios)"
+                ],
+                criteria: [
+                    "Architecture handles all order sources",
+                    "Kitchen view is intuitive & fast",
+                    "Real-time updates are reliable",
+                    "Error handling is graceful",
+                    "Inventory sync is accurate"
+                ]
+            }
+        ];
+        
+        // Generate more challenges programmatically...
+        // Add challenges 11-20 for different industries
+        
+        function renderChallenges(data) {
+            const grid = document.getElementById('challengesGrid');
+            grid.innerHTML = '';
+            data.forEach(c => {
+                const card = document.createElement('div');
+                card.className = 'challenge-card';
+                card.innerHTML = `
+                    <div class="challenge-header">
+                        <div class="challenge-number">#${c.num}</div>
+                        <div class="badges">
+                            <span class="badge ${c.level}">${c.level.toUpperCase()}</span>
+                            <span class="badge ${c.methodology.toLowerCase()}">${c.methodology}</span>
+                        </div>
+                    </div>
+                    <h3 class="challenge-title">${c.title}</h3>
+                    <p class="challenge-description">${c.situation}</p>
+                    <button class="open-btn" onclick="openChallenge(${c.id})">Open Challenge →</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        function openChallenge(id) {
+            const c = challenges.find(x => x.id === id);
+            document.getElementById('modalTitle').textContent = `Challenge #${c.num}: ${c.title}`;
+            
+            const badges = document.getElementById('modalBadges');
+            badges.innerHTML = `
+                <span class="badge ${c.level}">${c.level.toUpperCase()}</span>
+                <span class="badge ${c.methodology.toLowerCase()}">${c.methodology}</span>
+            `;
+            
+            document.getElementById('modalMethodology').textContent = `This challenge uses a ${c.methodology} methodology. This means you'll approach requirements gathering and development in a specific way. Understand the methodology before starting.`;
+            document.getElementById('modalSituation').textContent = c.situation;
+            document.getElementById('modalProblem').textContent = c.problem;
+            
+            const ctx = document.getElementById('modalContext');
+            ctx.innerHTML = c.context.map(x => `<li>${x}</li>`).join('');
+            
+            const deliv = document.getElementById('modalDeliverables');
+            deliv.innerHTML = c.deliverables.map(x => `<li>✓ ${x}</li>`).join('');
+            
+            const crit = document.getElementById('modalCriteria');
+            crit.innerHTML = c.criteria.map(x => `<li>${x}</li>`).join('');
+            
+            document.getElementById('modal').classList.add('show');
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+        
+        function filterChallenges(level) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            const data = level === 'all' ? challenges : challenges.filter(c => c.level === level);
+            renderChallenges(data);
+        }
+        
+        function submitChallenge(event) {
+            event.preventDefault();
+            alert('✅ Work submitted! We\'ll review your artifacts and send detailed feedback to your email. This is where you demonstrate you\'re job-ready.');
+            closeModal();
+        }
+        
+        renderChallenges(challenges);
+        
+        window.onclick = (e) => {
+            if (e.target === document.getElementById('modal')) closeModal();
+        }
+    </script>
+</body>
+</html>

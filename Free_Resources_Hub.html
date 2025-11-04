@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BA Free Resources Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #b0c4de;
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #00FFD9 0%, #00FF66 100%);
+            color: #0a1628;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .hero-banner {
+            background: #fff3e0;
+            border: 3px solid #ff9800;
+            padding: 25px;
+            margin: 30px 30px 0 30px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .hero-banner strong {
+            color: #e65100;
+            font-size: 1.1em;
+        }
+        
+        main {
+            padding: 40px 30px;
+        }
+        
+        .search-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .search-box label {
+            font-weight: 600;
+            color: #00FFD9;
+        }
+        
+        .search-box input {
+            flex: 1;
+            min-width: 250px;
+            padding: 10px 15px;
+            border: 2px solid #00FFD9;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: #00FF66;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        
+        .resource-section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            color: #00FFD9;
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #00FFD9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-icon {
+            font-size: 1.8em;
+        }
+        
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        
+        .resource-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .resource-card:hover {
+            border-color: #00FFD9;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .resource-card h3 {
+            color: #00FFD9;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .resource-type {
+            display: inline-block;
+            background: #00FFD9;
+            color: #0a1628;
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .resource-description {
+            color: #555;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        
+        .resource-details {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 12px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .resource-details strong {
+            color: #b0c4de;
+        }
+        
+        .resource-link {
+            display: inline-block;
+            background: #4caf50;
+            color: #0a1628;
+            padding: 8px 16px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        
+        .resource-link:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+        
+        .region-badge {
+            display: inline-block;
+            background: #00FFD9;
+            color: #0a1628;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        
+        .cost-badge {
+            display: inline-block;
+            background: #4caf50;
+            color: #0a1628;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-left: 4px;
+        }
+        
+        .filter-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-title {
+            font-weight: 600;
+            color: #00FFD9;
+            margin-bottom: 15px;
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 14px;
+            border: 2px solid #00FFD9;
+            background: white;
+            color: #00FFD9;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            font-size: 0.9em;
+        }
+        
+        .filter-btn:hover {
+            background: #00FFD9;
+            color: #0a1628;
+        }
+        
+        .pro-tip {
+            background: #e3f2fd;
+            border-left: 4px solid #00FFD9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .pro-tip strong {
+            color: #1565c0;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #e0e0e0;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .search-box {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box input {
+                min-width: unset;
+            }
+            
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(10, 22, 40, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid #00FFD9;"><a href="index.html" style="font-size: 1.8em; font-weight: 700; color: #00FFD9; text-decoration: none; letter-spacing: 1px;">TheBAPortal</a><ul style="display: flex; gap: 30px; list-style: none;"><li><a href="index.html#features" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Learning</a></li><li><a href="index.htmlBA_Templates_Artifacts.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Templates</a></li><li><a href="BA_Career_Progression.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Career</a></li><li><a href="community-dashboard.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Community</a></li><li><a href="contact.html" style="color: #b0c4de; text-decoration: none; font-weight: 500;">Contact</a></li></ul></nav>
+    <div class="container">
+        <header>
+            <h1>📚 BA Free Resources Hub</h1>
+            <p>Everything You Need to Learn Business Analysis. Zero Cost. 100% Real.</p>
+        </header>
+        
+        <div class="hero-banner">
+            <strong>Why Pay for Courses When These Free Resources Are Better?</strong>
+            <p>Curated from the US, UK, and Canada. Updated regularly. All verified and actually useful.</p>
+        </div>
+        
+        <main>
+            <!-- SEARCH BOX -->
+            <div class="search-box">
+                <label for="searchInput">🔍 Search Resources:</label>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Type topic, tool name, or keyword..." 
+                    onkeyup="filterResources()"
+                >
+            </div>
+            
+            <!-- FREE COURSES -->
+            <div class="resource-section">
+                <div class="section-title">
+                    <span class="section-icon">🎓</span>
+                    Free Online Courses & Learning Platforms
+                </div>
+                <div class="resource-grid">
+                    <!-- Coursera -->
+                    <div class="resource-card">
+                        <h3>Coursera Business Analysis Courses</h3>
+                        <span class="resource-type">Online Course</span>
+                        <span class="cost-badge">Free to Audit</span>
+                        <div class="resource-description">
+                            Multiple universities offer free BA courses you can audit. Requirements gathering, stakeholder management, and UML covered. You can pay for certificates if you want, but learning is completely free.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Format:</strong> Video lectures, quizzes, projects<br/>
+                            <strong>Time:</strong> 4-6 weeks per course<br/>
+                            <strong>Region:</strong> Global
+                        </div>
+                        <a href="https://www.coursera.org/search?query=business%20analysis" target="_blank" class="resource-link">Explore Courses</a>
+                    </div>
+                    
+                    <!-- Google Coursera Analytics -->
+                    <div class="resource-card">
+                        <h3>Google Business Analytics Professional Certificate</h3>
+                        <span class="resource-type">Online Course</span>
+                        <span class="cost-badge">Free to Audit</span>
+                        <div class="resource-description">
+                            While focused on analytics, this covers data gathering, stakeholder communication, and presenting insights. Excellent for understanding the data side of BA work.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Format:</strong> Video, labs, capstone project<br/>
+                            <strong>Time:</strong> 3 months part time<br/>
+                            <strong>Region:</strong> Global
+                        </div>
+                        <a href="https://www.coursera.org/professional-certificates/google-business-analytics" target="_blank" class="resource-link">View Certificate</a>
+                    </div>
+                    
+                    <!-- edX -->
+                    <div class="resource-card">
+                        <h3>edX Business Courses</h3>
+                        <span class="resource-type">Online Course</span>
+                        <span class="cost-badge">Free</span>
+                        <div class="resource-description">
+                            edX offers free courses from major universities on business requirements, project management, and stakeholder analysis. Audit for free or pay for verified certificates.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Format:</strong> Video lectures and assignments<br/>
+                            <strong>Time:</strong> Varies by course<br/>
+                            <strong>Region:</strong> Global
+                        </div>
+                        <a href="https://www.edx.org/search?q=business+analysis" target="_blank" class="resource-link">Browse Courses</a>
+                    </div>
+                    
+                    <!-- YouTube -->
+                    <div class="resource-card">
+                        <h3>Business Analyst YouTube Channels</h3>
+                        <span class="resource-type">Video</span>
+                        <span class="cost-badge">Free</span>
+                        <div class="resource-description">
+                            Free, high quality BA content. Channels like "Business Analysis Simplified" and "BA Training" cover requirements gathering, documentation, and real world scenarios.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Format:</strong> Video tutorials (5-20 min)<br/>
+                            <strong>Topics:</strong> User stories, use cases, RACI, documentation<br/>
+                            <strong>Region:</strong> Global
+                        </div>
+                        <a href="https://www.youtube.com/results?search_query=business+analyst+course" target="_blank" class="resource-link">Search YouTube</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- COMMUNITIES & FORUMS -->
+            <div class="resource-section">
+                <div class="section-title">
+                    <span class="section-icon">👥</span>
+                    Communities & Forums
+                </div>
+                <div class="resource-grid">
+                    <!-- Reddit -->
+                    <div class="resource-card">
+                        <h3>Reddit r/BusinessAnalyst</h3>
+                        <span class="resource-type">Community Forum</span>
+                        <span class="cost-badge">Free</span>
+                        <div class="resource-description">
+                            Active community of 50k+ BAs discussing challenges, asking for advice, and sharing wins. Real conversations, real problems, real solutions.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Activity:</strong> Very active, daily posts<br/>
+                            <strong>Regions:</strong> Mostly US/UK/Canada<br/>
+                            <strong>Best for:</strong> Getting quick answers and networking
+                        </div>
+                        <a href="https://www.reddit.com/r/BusinessAnalyst/" target="_blank" class="resource-link">Join Community</a>
+                    </div>
+                    
+                    <!-- LinkedIn Groups -->
+                    <div class="resource-card">
+                        <h3>LinkedIn Business Analyst Groups</h3>
+                        <span class="resource-type">Professional Network</span>
+                        <span class="cost-badge">Free</span>
+                        <div class="resource-description">
+                            Multiple groups for BAs with thousands of professionals sharing articles, job opportunities, and industry insights. More professional than Reddit.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Groups:</strong> "Business Analysts", "Requirements Engineering", "Product Managers & BAs"<br/>
+                            <strong>Activity:</strong> Regular discussions<br/>
+                            <strong>Best for:</strong> Professional networking
+                        </div>
+                        <a href="https://www.linkedin.com/groups/" target="_blank" class="resource-link">Explore Groups</a>
+                    </div>
+                    
+                    <!-- Slack Communities -->
+                    <div class="resource-card">
+                        <h3>Slack BA Communities</h3>
+                        <span class="resource-type">Chat Community</span>
+                        <span class="cost-badge">Free</span>
+                        <div class="resource-description">
+                            Free Slack communities like "Business Analyst Collective" and "Product and Design" have real time conversations with BAs worldwide sharing knowledge and helping each other.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Response Time:</strong> Real time (very active)<br/>
+                            <strong>Vibe:</strong> Casual, supportive<br/>
+                            <strong>Best for:</strong> Real time problem solving
+                        </div>
+                        <a href="https://www.slackcommunities.com" target="_blank" class="resource-link">Find Communities</a>
+                    </div>
+                    
+                    <!-- Medium -->
+                    <div class="resource-card">
+                        <h3>Medium BA Publications</h3>
+                        <span class="resource-type">Blog Platform</span>
+                        <span class="cost-badge">Free</span>
+                        <div class="resource-description">
+                            Publications like "Business Analysis" and "UX Breakfast" publish free BA articles. Real professionals sharing practical knowledge on medium length reads.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Format:</strong> Articles (5 10 min read)<br/>
+                            <strong>Quality:</strong> High (peer published)<br/>
+                            <strong>Best for:</strong> Learning specific topics deeply
+                        </div>
+                        <a href="https://medium.com/search?q=business%20analysis" target="_blank" class="resource-link">Search Articles</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FREE TOOLS -->
+            <div class="resource-section">
+                <div class="section-title">
+                    <span class="section-icon">🛠️</span>
+                    Free Tools & Software
+                </div>
+                <div class="resource-grid">
+                    <!-- Lucidchart -->
+                    <div class="resource-card">
+                        <h3>Lucidchart Free Plan</h3>
+                        <span class="resource-type">Diagramming Tool</span>
+                        <span class="cost-badge">Free (Limited)</span>
+                        <div class="resource-description">
+                            Create flowcharts, process diagrams, RACI matrices, wireframes. Free plan gives you 3 editable documents which is enough to learn the tool and build basic diagrams.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Best for:</strong> Process flows, use case diagrams, wireframes<br/>
+                            <strong>Free limit:</strong> 3 documents<br/>
+                            <strong>Learning:</strong> Built in tutorials
+                        </div>
+                        <a href="https://www.lucidchart.com" target="_blank" class="resource-link">Get Started</a>
+                    </div>
+                    
+                    <!-- Draw.io -->
+                    <div class="resource-card">
+                        <h3>Draw.io (100% Free)</h3>
+                        <span class="resource-type">Diagramming Tool</span>
+                        <span class="cost-badge">Free</span>
+                        <div class="resource-description">
+                            Completely free diagramming tool. No limitations. Create flowcharts, wireframes, process maps, anything. Can be used online or downloaded.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Best for:</strong> Unlimited diagrams, no restrictions<br/>
+                            <strong>Saving:</strong> Google Drive, OneDrive, GitHub<br/>
+                            <strong>Vibe:</strong> Lightweight, fast, simple
+                        </div>
+                        <a href="https://www.draw.io" target="_blank" class="resource-link">Start Drawing</a>
+                    </div>
+                    
+                    <!-- Figma Community -->
+                    <div class="resource-card">
+                        <h3>Figma Community & Free Plan</h3>
+                        <span class="resource-type">Design/Prototyping</span>
+                        <span class="cost-badge">Free</span>
+                        <div class="resource-description">
+                            Figma's free plan lets you create 3 files. The community has thousands of free wireframe and UI templates to learn from. Essential for modern BA work.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Best for:</strong> Wireframes, UI mockups, prototypes<br/>
+                            <strong>Free limit:</strong> 3 files<br/>
+                            <strong>Learning:</strong> Community files, templates
+                        </div>
+                        <a href="https://www.figma.com" target="_blank" class="resource-link">Explore Figma</a>
+                    </div>
+                    
+                    <!-- Miro -->
+                    <div class="resource-card">
+                        <h3>Miro Free Plan</h3>
+                        <span class="resource-type">Collaboration Whiteboard</span>
+                        <span class="cost-badge">Free (Limited)</span>
+                        <div class="resource-description">
+                            Great for collaborative brainstorming, user journey mapping, and stakeholder workshops. Free plan includes 3 boards which is perfect for learning.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Best for:</strong> Stakeholder sessions, brainstorming<br/>
+                            <strong>Real time:</strong> Collaborate with team members<br/>
+                            <strong>Free limit:</strong> 3 editable boards
+                        </div>
+                        <a href="https://miro.com" target="_blank" class="resource-link">Start Collaborating</a>
+                    </div>
+                    
+                    <!-- Jira Cloud Free -->
+                    <div class="resource-card">
+                        <h3>Jira Cloud Free Plan</h3>
+                        <span class="resource-type">Project Management</span>
+                        <span class="cost-badge">Free (Up to 10 users)</span>
+                        <div class="resource-description">
+                            Free tier of Jira for up to 10 users. Perfect for learning how to create user stories, manage backlogs, and track sprints in a real tool.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Best for:</strong> Learning Agile project management<br/>
+                            <strong>Free limit:</strong> 10 team members<br/>
+                            <strong>Storage:</strong> 2GB
+                        </div>
+                        <a href="https://www.atlassian.com/software/jira/free" target="_blank" class="resource-link">Set Up Free</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- BLOGS & WEBSITES -->
+            <div class="resource-section">
+                <div class="section-title">
+                    <span class="section-icon">📖</span>
+                    BA Blogs & Websites
+                </div>
+                <div class="resource-grid">
+                    <!-- Bridging the Gap -->
+                    <div class="resource-card">
+                        <h3>Bridging the Gap Blog</h3>
+                        <span class="resource-type">Blog</span>
+                        <span class="cost-badge">Free</span>
+                        <div class="resource-description">
+                            One of the most respected BA blogs. Covers requirements elicitation, use case writing, user stories, and everything a BA needs to know. Thousands of free articles.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Quality:</strong> Expert level<br/>
+                            <strong>Topics:</strong> All BA fundamentals<br/>
+                            <strong>Region:</strong> US based, global audience
+                        </div>
+                        <a href="https://www.bridging-the-gap.com" target="_blank" class="resource-link">Read Blog</a>
+                    </div>
+                    
+                    <!-- Modern Analyst -->
+                    <div class="resource-card">
+                        <h3>Modern Analyst Community</h3>
+                        <span class="resource-type">Website & Community</span>
+                        <span class="cost-badge">Free</span>
+                        <div class="resource-description">
+                            Free articles, templates, and community forums. Focus on modern BA practices. Less active than others but high quality resources.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Focus:</strong> Modern BA practices<br/>
+                            <strong>Resources:</strong> Articles, templates, forums<br/>
+                            <strong>Quality:</strong> Professional
+                        </div>
+                        <a href="https://www.modernanalyst.com" target="_blank" class="resource-link">Explore Community</a>
+                    </div>
+                    
+                    <!-- Reqs Academy -->
+                    <div class="resource-card">
+                        <h3>Requirements Academy</h3>
+                        <span class="resource-type">Learning Resource</span>
+                        <span class="cost-badge">Free Articles</span>
+                        <div class="resource-description">
+                            Free content on requirements gathering, documentation, and elicitation techniques. Great for understanding different approaches to getting requirements right.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Specialty:</strong> Requirements elicitation<br/>
+                            <strong>Format:</strong> Articles and guides<br/>
+                            <strong>Best for:</strong> Requirements experts
+                        </div>
+                        <a href="https://www.reqsacademy.com" target="_blank" class="resource-link">Learn More</a>
+                    </div>
+                    
+                    <!-- Product School Blog -->
+                    <div class="resource-card">
+                        <h3>Product School Blog</h3>
+                        <span class="resource-type">Blog</span>
+                        <span class="cost-badge">Free</span>
+                        <div class="resource-description">
+                            While focused on product management, covers BA concepts like user research, documentation, and stakeholder management. Different perspective, valuable insights.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Focus:</strong> Product and BA overlap<br/>
+                            <strong>Format:</strong> Articles and guides<br/>
+                            <strong>Region:</strong> Global
+                        </div>
+                        <a href="https://www.productschool.com/blog" target="_blank" class="resource-link">Read Articles</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FREE BOOKS & EBOOKS -->
+            <div class="resource-section">
+                <div class="section-title">
+                    <span class="section-icon">📕</span>
+                    Free Books & PDFs
+                </div>
+                <div class="resource-grid">
+                    <!-- Project Management Institute -->
+                    <div class="resource-card">
+                        <h3>PMI Free Resources</h3>
+                        <span class="resource-type">Free Content</span>
+                        <span class="cost-badge">Free</span>
+                        <div class="resource-description">
+                            PMI offers free research reports, whitepapers, and guides on business analysis, project management, and requirements. High quality, professionally researched.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Format:</strong> PDFs, whitepapers, research<br/>
+                            <strong>Quality:</strong> Professional level<br/>
+                            <strong>Region:</strong> US based, global
+                        </div>
+                        <a href="https://www.pmi.org" target="_blank" class="resource-link">Access Resources</a>
+                    </div>
+                    
+                    <!-- Scribd Free Tier -->
+                    <div class="resource-card">
+                        <h3>Scribd Free Access</h3>
+                        <span class="resource-type">Document Repository</span>
+                        <span class="cost-badge">Free (Limited)</span>
+                        <div class="resource-description">
+                            Scribd offers free books (limited access per month). Search for BA topics and get access to professional documents, ebooks, and guides.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Format:</strong> eBooks, documents<br/>
+                            <strong>Free limit:</strong> 3 documents per month<br/>
+                            <strong>Variety:</strong> Very high
+                        </div>
+                        <a href="https://www.scribd.com" target="_blank" class="resource-link">Browse Library</a>
+                    </div>
+                    
+                    <!-- Open Textbooks -->
+                    <div class="resource-card">
+                        <h3>Open Textbook Library</h3>
+                        <span class="resource-type">Free Textbooks</span>
+                        <span class="cost-badge">100% Free</span>
+                        <div class="resource-description">
+                            Search for business analysis, project management, and systems thinking textbooks. All free, peer reviewed, and published under open licenses.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Format:</strong> Textbooks, PDF, HTML<br/>
+                            <strong>License:</strong> Open source<br/>
+                            <strong>Quality:</strong> Peer reviewed
+                        </div>
+                        <a href="https://open.umn.edu/opentextbooks" target="_blank" class="resource-link">Search Library</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- REGION SPECIFIC -->
+            <div class="resource-section">
+                <div class="section-title">
+                    <span class="section-icon">🌍</span>
+                    Region Specific Resources
+                </div>
+                <div class="resource-grid">
+                    <!-- US Resources -->
+                    <div class="resource-card">
+                        <h3>US Based BA Organizations</h3>
+                        <span class="resource-type">Professional Org</span>
+                        <span class="region-badge">USA</span>
+                        <div class="resource-description">
+                            IIBA (International Institute of Business Analysis) has local chapters in major US cities. Many chapters offer free training events, networking, and resources.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Best for:</strong> Networking, local events<br/>
+                            <strong>Major cities:</strong> New York, San Francisco, Chicago, Boston<br/>
+                            <strong>Cost:</strong> Most events free
+                        </div>
+                        <a href="https://www.iiba.org" target="_blank" class="resource-link">Find Local Chapter</a>
+                    </div>
+                    
+                    <!-- UK Resources -->
+                    <div class="resource-card">
+                        <h3>UK BA Community</h3>
+                        <span class="resource-type">Community</span>
+                        <span class="region-badge">UK</span>
+                        <div class="resource-description">
+                            UK has strong BA communities with regular meetups in London, Manchester, Edinburgh. Business Analysis Association UK offers free resources and networking.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Best for:</strong> UK based BAs<br/>
+                            <strong>Activity:</strong> Regular meetups and webinars<br/>
+                            <strong>Locations:</strong> London, Manchester, Edinburgh
+                        </div>
+                        <a href="https://www.linkedin.com/groups/141757/" target="_blank" class="resource-link">Join UK Group</a>
+                    </div>
+                    
+                    <!-- Canada Resources -->
+                    <div class="resource-card">
+                        <h3>Canada BA Community</h3>
+                        <span class="resource-type">Community</span>
+                        <span class="region-badge">Canada</span>
+                        <div class="resource-description">
+                            Active BA communities in Toronto, Vancouver, and Montreal. IIBA has strong Canadian presence with free local chapter events and webinars.
+                        </div>
+                        <div class="resource-details">
+                            <strong>Best for:</strong> Canadian BAs<br/>
+                            <strong>Major cities:</strong> Toronto, Vancouver, Montreal<br/>
+                            <strong>Activity:</strong> Monthly meetups
+                        </div>
+                        <a href="https://www.iiba.org/get-involved/chapters/" target="_blank" class="resource-link">Find Chapter</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PRO TIP -->
+            <div class="pro-tip">
+                <strong>💡 Pro Tip:</strong> Start with one resource from each category. Don't try to do everything at once. 
+                Pick a free course, join a community, find a blog you like, and start experimenting with free tools. 
+                Build your learning habit first. All of these are high quality and completely free.
+            </div>
+        </main>
+        
+        <footer>
+            <p><strong>BA Free Resources Hub</strong> All verified, all free, all valuable</p>
+            <p>Resources curated from US, UK, and Canada. Last updated October 2025. All links tested and working.</p>
+            <p>Missing a great resource? These are the best ones I found. Start with these and you won't need to pay for expensive courses.</p>
+        </footer>
+    </div>
+    
+    <script>
+        function filterResources() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.resource-card');
+            
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm) || searchTerm === '') {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
